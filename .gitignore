@@ -1,4 +1,5 @@
 node_modules/
-.next/
-.env*
-.vercel/
+app/config.php
+storage/
+public/uploads/*
+!public/uploads/.htaccess

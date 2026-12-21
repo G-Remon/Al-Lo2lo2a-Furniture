@@ -1,18 +1,10 @@
 {
-  "name": "al-lo2lo2a-showroom",
-  "version": "1.0.0",
+  "name": "alloloa-furniture",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "build": "esbuild src/site.js --bundle --minify --format=iife --target=es2020 --outfile=public/assets/site.js",
+    "dev": "php -S localhost:8000 -t public public/index.php"
   },
-  "dependencies": {
-    "next": "^16.0.10",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3"
-  },
-  "engines": {
-    "node": ">=20.9.0"
-  }
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.188.0" }
 }

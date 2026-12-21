@@ -1,0 +1,12 @@
+<div class="row"><h1><?= $p ? 'تعديل' : 'منتج جديد' ?> <?php if ($p): ?><bdi><?= e($p['code']) ?></bdi><?php endif ?></h1><?php if ($p && $p['visible']): ?><a href="/p/<?= e($p['code']) ?>" target="_blank">شوفه في الموقع</a><?php endif ?></div>
+<form method="post" enctype="multipart/form-data" class="box"><?= csrf() ?>
+<label class="drop">الصور<input type="file" name="photos[]" id="photos" accept="image/*" multiple><small>اختار صورة أو أكتر، والموقع هيصغّرها لوحده.</small></label><div id="prev" class="ph"></div>
+<?php if ($images): ?><div class="ph"><?php foreach ($images as $n => $i): ?><figure><img src="/uploads/s-<?= e($i['file']) ?>.webp" alt=""><?php if ($n): ?><button name="do" value="cover:<?= $i['id'] ?>" formnovalidate>اعملها الغلاف</button><?php else: ?><b>الغلاف</b><?php endif ?><button name="do" value="del:<?= $i['id'] ?>" formnovalidate data-sure="تأكيد المسح">امسح</button></figure><?php endforeach ?></div><?php endif ?>
+<label>اسم المنتج<input name="name" required maxlength="160" value="<?= e($p['name'] ?? '') ?>"></label>
+<label>القسم<select name="category_id"><?php foreach ($cats as $c): ?><option value="<?= $c['id'] ?>"<?= ($p['category_id'] ?? (int)($_GET['c'] ?? 0)) == $c['id'] ? ' selected' : '' ?>><?= e($c['name']) ?></option><?php endforeach ?></select></label>
+<div class="pair"><label>السعر بالجنيه<input name="price" inputmode="numeric" value="<?= e($p['price'] ?? '') ?>" placeholder="فاضي = اسأل عن السعر"></label><label>قبل الخصم<input name="old_price" inputmode="numeric" value="<?= e($p['old_price'] ?? '') ?>"></label></div>
+<label class="chk"><input type="checkbox" name="price_from"<?= !empty($p['price_from']) ? ' checked' : '' ?>>اكتب "يبدأ من" قبل السعر</label>
+<div class="pair"><label>المقاس<input name="dims" value="<?= e($p['dims'] ?? '') ?>"></label><label>الخامة<input name="material" value="<?= e($p['material'] ?? '') ?>"></label></div>
+<label>الوصف<textarea name="description" rows="4"><?= e($p['description'] ?? '') ?></textarea></label>
+<label class="chk"><input type="checkbox" name="visible"<?= $p === null || $p['visible'] ? ' checked' : '' ?>>ظاهر في الموقع</label><label class="chk"><input type="checkbox" name="featured"<?= !empty($p['featured']) ? ' checked' : '' ?>>يظهر في الصفحة الرئيسية</label>
+<div class="save"><button class="btn" name="do" value="save"><?= $p ? 'احفظ' : 'ضيف المنتج' ?></button><?php if ($p): ?><button class="ghost red" name="do" value="delete" formnovalidate data-sure="تأكيد: امسح المنتج نهائي">امسح المنتج</button><?php endif ?></div></form>

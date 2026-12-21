@@ -1,0 +1,3 @@
+<form method="post" class="box login"><img src="/assets/img/logo.webp" alt="" width="90" height="90"><h1><?= !empty($setup) ? 'اعمل حساب الداشبورد' : 'ادخل للداشبورد' ?></h1><?php if ($err): ?><p class="flash bad" role="alert"><?= e($err) ?></p><?php endif ?><?= csrf() ?>
+<?php if (!empty($setup)): ?><label>كلمة التركيب<input name="key" autocomplete="off" required></label><?php endif ?>
+<label>اسم المستخدم<input name="name" autocomplete="username" required></label><label>الباسورد<input type="password" name="pass" autocomplete="<?= !empty($setup) ? 'new-password' : 'current-password' ?>" required></label><button class="btn"><?= !empty($setup) ? 'اعمل الحساب' : 'دخول' ?></button></form>
