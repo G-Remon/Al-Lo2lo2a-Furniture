@@ -1,4 +1,4 @@
-// "ادخل المعرض": مشهد الصدفة ثم شقة من ثلاث غرف تتركّب قطعها مع النزول في الصفحة
+// "ادخل المعرض": كرسي اللوجو الدهبي ثم شقة من ثلاث غرف تتركّب قطعها مع النزول في الصفحة
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -75,27 +75,36 @@ export function createTour(canvas, opts = {}) {
     mirror: std({ color: '#efe6d6', metalness: 1, roughness: .05 }), cap: std({ color: '#3a2316', roughness: .8 }), led: new T.MeshBasicMaterial({ color: '#fff0cc' }), sky: new T.MeshBasicMaterial({ map: canvasTex(64, 256, (g, w, h) => { const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, '#9cc3de'); l.addColorStop(.65, '#f3dfbf'); l.addColorStop(1, '#d9b98d'); g.fillStyle = l; g.fillRect(0, 0, w, h); }) }),
   };
 
-  /* ---------- مشهد الصدفة ---------- */
-  const sea = new T.Scene(); sea.environment = env; sea.environmentIntensity = .55; sea.background = new T.Color('#2a180e');
-  const key = new T.SpotLight('#ffdca0', 60, 14, .7, .9); key.position.set(-2.2, 4, 3); sea.add(key, key.target);
-  const rim = new T.PointLight('#c59a45', 14, 10); rim.position.set(2.6, 1.2, -1.8); sea.add(rim);
-  function shellGeo(sign) {
-    const A = 104, R = 26, pos = [], uv = [], ix = [], col = [], c0 = new T.Color('#fff1e2'), c1 = new T.Color('#e9b9a0'), c2 = new T.Color('#a86f35'), cc = new T.Color();
-    for (let i = 0; i <= A; i++) for (let j = 0; j <= R; j++) {
-      const s = i / A * 2 - 1, th = s * 1.42, t = j / R, rib = Math.cos(s * Math.PI * 13);
-      const r = 1.5 * t * (1 - .16 * s ** 4) * (1 + .025 * rib * t * t);
-      const dep = .5 * Math.sin(Math.PI * Math.min(1, t ** .75 * .96 + .02)) * (1 - .45 * s * s) + .034 * rib * t;
-      pos.push(r * Math.sin(th), sign * dep, r * Math.cos(th)); uv.push(i / A, t); cc.copy(c0).lerp(c1, clamp(t * 1.5)).lerp(c2, clamp((t - .55) * 1.7)); cc.multiplyScalar(.86 + .14 * rib); col.push(cc.r, cc.g, cc.b);
-      if (i < A && j < R) { const a = i * (R + 1) + j, b = a + R + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); }
-    }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setIndex(ix); g.computeVertexNormals(); return g;
+  /* ---------- كرسي اللوجو ---------- */
+  const sea = new T.Scene(); sea.background = new T.Color('#2a180e');
+  { // استوديو تصوير: شرايط نور ناعمة بتنعكس على الدهب
+    const st = new T.Scene(); st.background = new T.Color('#6b4a2a');
+    for (const [w, h, x, y, z, c, k] of [[2.2, 7, -5, 2, 3, '#fff0d4', 7], [1.1, 7, 5.4, 1.5, 1.5, '#ffd9a0', 9], [7, 1.6, 0, 6, 1, '#fff6e6', 6], [9, 6, 1.5, 2.5, 8, '#e9c08a', 1.35], [4, 5, 1, 1, -7, '#d9a868', 2], [9, 4, 0, -5, 2, '#8a6038', 1]]) { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); st.add(m); }
+    sea.environment = pm.fromScene(st, .035).texture;
   }
-  const nacre = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: .3, metalness: .12, iridescence: 1, iridescenceIOR: 1.6, iridescenceThicknessRange: [180, 520], clearcoat: .7, clearcoatRoughness: .25, side: T.DoubleSide });
-  const shell = new T.Group(), lid = new T.Group(); shell.add(new T.Mesh(shellGeo(-1), nacre), lid); lid.add(new T.Mesh(shellGeo(1), nacre));
-  shell.children[0].position.z = lid.position.z = -.75;
-  const pearl = new T.Mesh(new T.SphereGeometry(.36, 64, 48), new T.MeshPhysicalMaterial({ color: '#fbf3e4', roughness: .16, iridescence: .9, iridescenceIOR: 1.45, iridescenceThicknessRange: [120, 380], clearcoat: 1, clearcoatRoughness: .08, sheen: .5, sheenColor: new T.Color('#ffd9c0') }));
-  pearl.position.set(0, .02, .12); shell.add(pearl); sea.add(shell);
-  const dustGeo = new T.BufferGeometry(), dp = []; for (let i = 0; i < 130; i++) dp.push((rnd() - .5) * 7, (rnd() - .5) * 6, (rnd() - .6) * 5);
+  const goldM = new T.MeshPhysicalMaterial({ color: '#dfb06a', metalness: 1, roughness: .23, clearcoat: .6, clearcoatRoughness: .12 });
+  const K = 2.3 / 1030, X0 = 485, Y0 = 1068; // إحداثيات متاخدة من رسمة اللوجو نفسها
+  function trace(start, ...c) { const P = (x, y) => [(x - X0) * K, (Y0 - y) * K], o = new T.Shape(); o.moveTo(...P(...start)); c.forEach(a => a.length === 2 ? o.lineTo(...P(...a)) : o.bezierCurveTo(...P(a[0], a[1]), ...P(a[2], a[3]), ...P(a[4], a[5]))); return o; }
+  function cast(shape, depth, r) {
+    const g = new T.ExtrudeGeometry(shape, { depth: depth - r * 2, bevelEnabled: true, bevelSize: r, bevelOffset: -r, bevelThickness: r, bevelSegments: small ? 8 : 12, curveSegments: small ? 22 : 34 }); g.translate(0, 0, -(depth - r * 2) / 2);
+    const q = g.attributes.position, n = g.attributes.normal, key = i => `${Math.round(q.getX(i) * 4e3)},${Math.round(q.getY(i) * 4e3)},${Math.round(q.getZ(i) * 4e3)}`, sum = {};
+    for (let i = 0; i < q.count; i++) if (Math.abs(n.getZ(i)) < .9995) { const v = sum[key(i)] ||= [0, 0, 0]; v[0] += n.getX(i); v[1] += n.getY(i); v[2] += n.getZ(i); }
+    for (let i = 0; i < q.count; i++) if (Math.abs(n.getZ(i)) < .9995) { const v = sum[key(i)], l = Math.hypot(...v) || 1; n.setXYZ(i, v[0] / l, v[1] / l, v[2] / l); }
+    return new T.Mesh(g, goldM);
+  }
+  const seat = cast(trace([455, 976], [300, 960, 150, 830, 85, 702], [72, 672, 76, 655, 92, 635], [130, 595, 165, 552, 205, 520], [245, 485, 305, 478, 345, 508], [400, 550, 440, 612, 505, 645], [562, 672, 625, 660, 650, 590], [680, 500, 660, 400, 630, 310], [612, 260, 600, 225, 606, 190], [615, 140, 670, 130, 712, 158], [868, 256], [888, 270, 893, 282, 894, 306], [905, 500, 880, 650, 800, 800], [730, 900, 630, 965, 510, 976], [455, 976]), .72, .085);
+  const rest = cast(trace([486, 580], [530, 535, 530, 450, 490, 350], [460, 270, 420, 215, 395, 155], [375, 90, 420, 40, 485, 48], [535, 62, 575, 82, 612, 102], [634, 114, 632, 136, 608, 144], [572, 160, 562, 200, 578, 250], [600, 320, 640, 390, 636, 480], [632, 560, 600, 630, 550, 632], [525, 632, 510, 626, 494, 618], [474, 608, 472, 594, 486, 580]), .6, .036);
+  const foot = new T.Mesh(new T.LatheGeometry([[0, 0], [352, 0], [360, 5], [362, 12], [356, 20], [325, 27], [80, 54], [44, 62], [30, 74], [29, 84], [36, 94], [60, 104]].map(([x, y]) => new T.Vector2(x * K, y * K)), 96), goldM);
+  const chair3 = new T.Group(); chair3.add(seat, rest, foot);
+  // أرضية لامعة: نسخة مقلوبة تحت طبقة شفافة
+  const twin = chair3.clone(); twin.scale.y = -1; const stage3 = new T.Group(); stage3.add(chair3, twin); sea.add(stage3);
+  const radial = (c, k) => canvasTex(256, 256, (g, w) => { const l = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); l.addColorStop(0, `rgba(${c},${k})`); l.addColorStop(.45, `rgba(${c},${k * .42})`); l.addColorStop(1, `rgba(${c},0)`); g.fillStyle = l; g.fillRect(0, 0, w, w); });
+  const gloss3 = new T.Mesh(new T.PlaneGeometry(13, 13), new T.MeshBasicMaterial({ map: canvasTex(256, 256, (g, w) => { const l = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); l.addColorStop(0, 'rgba(42,24,14,.8)'); l.addColorStop(.5, 'rgba(42,24,14,.86)'); l.addColorStop(1, 'rgba(42,24,14,0)'); g.fillStyle = l; g.fillRect(0, 0, w, w); }), transparent: true, depthWrite: false, toneMapped: false })); gloss3.rotation.x = -Math.PI / 2; gloss3.position.y = -.004; gloss3.renderOrder = 1; sea.add(gloss3);
+  const pool = new T.Mesh(new T.PlaneGeometry(5.4, 5.4), new T.MeshBasicMaterial({ map: radial('214,150,72', .5), transparent: true, depthWrite: false, blending: T.AdditiveBlending })); pool.rotation.x = -Math.PI / 2; pool.position.y = .002; pool.renderOrder = 2; sea.add(pool);
+  const aura = new T.Mesh(new T.PlaneGeometry(7, 7), new T.MeshBasicMaterial({ map: radial('176,112,50', .55), transparent: true, depthWrite: false, blending: T.AdditiveBlending })); aura.position.set(0, 1.5, -2.2); aura.renderOrder = -1; sea.add(aura);
+  const key = new T.SpotLight('#ffe6bd', 70, 16, .6, .9); key.position.set(-3, 4.6, 4); key.target.position.set(0, 1.1, 0); sea.add(key, key.target);
+  const rim = new T.PointLight('#ffb45e', 26, 10); rim.position.set(2.8, 2.2, -1.8); sea.add(rim);
+  const dustGeo = new T.BufferGeometry(), dp = []; for (let i = 0; i < 130; i++) dp.push((rnd() - .5) * 8, rnd() * 5 - .2, (rnd() - .6) * 5);
   dustGeo.setAttribute('position', new T.Float32BufferAttribute(dp, 3));
   const dust = new T.Points(dustGeo, new T.PointsMaterial({ color: '#e7c27a', size: .018, transparent: true, opacity: .7 })); sea.add(dust);
 
@@ -266,11 +275,12 @@ export function createTour(canvas, opts = {}) {
     const p = cur, inSea = p < .125 && !opts.built;
     cam.fov = portrait ? 44 : 40;
     if (inSea) {
-      const t = (now - born) / 1000, intro = opts.still ? (opts.closed ? 0 : 1) : ease(clamp((t - .25) / 1.9)), s = ease(span(p, 0, .1));
-      lid.rotation.x = -(.12 + intro * 1.18 + s * .55); shell.rotation.set(.34 - s * .2, Math.sin(t * .35) * .12 + sx * .25, 0); shell.position.y = (portrait ? -.1 : -.25) + Math.sin(t * .8) * .025;
-      pearl.scale.setScalar(.85 + .15 * intro); pearl.rotation.y = t * .3;
-      dust.rotation.y = t * .02; const d0 = portrait ? 7.6 : 4.9;
-      A.set(0, portrait ? .12 : .16, .1); cam.position.set(sx * .3, 1.15 - s * .95 - sy * .15, d0 + (.62 - d0) * s);
+      // لفة كاملة، والضهر يترفع وينزل في مكانه، وبعدها حركة هادية
+      const t = (now - born) / 1000, i = opts.still ? 1 : ease(clamp((t - .35) / 2.6)), s = ease(span(p, 0, .115));
+      stage3.rotation.y = -.42 + i * Math.PI * 2 + (opts.still ? 0 : Math.sin(Math.max(0, t - 2.9) * .5) * .3) + sx * .3 + s * .42;
+      const lift = Math.sin(Math.PI * clamp((t - .5) / 2.1)) * (opts.still ? 0 : .5); rest.position.y = lift; twin.children[1].position.y = lift;
+      key.position.x = -3 + Math.sin(t * .6) * 1.6; dust.rotation.y = t * .02;
+      const d0 = portrait ? 7.6 : 4.9; A.set(0, (portrait ? 1.02 : 1.12) - s * .22, 0); cam.position.set(sx * .3, 1.5 - s * .5 - sy * .15, d0 + (.75 - d0) * s);
       cam.lookAt(A); cam.updateProjectionMatrix(); renderer.render(sea, cam);
     } else {
       camAt(Math.max(p, .13)); const o = 1 - span(p, .8, .9);

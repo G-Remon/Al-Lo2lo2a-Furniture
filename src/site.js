@@ -33,7 +33,7 @@ if (tour) {
   let t = null;
   const flat = () => { tour.classList.replace('live', 'flat'); caps.forEach(c => c.classList.add('on')); head.classList.remove('over'); };
   tour.classList.add('live');
-  // الـ3D ملف منفصل بينزل بعد ما الصفحة تظهر، وصورة الصدفة مكانه لحد ما يجهز
+  // الـ3D ملف منفصل بينزل بعد ما الصفحة تظهر، وصورة الكرسي مكانه لحد ما يجهز
   const start = async () => { try { const { createTour } = await import('./tour.js'); t = createTour(canvas, { onFrame: paint }); run(); } catch { flat(); } };
   const weak = navigator.connection?.saveData || navigator.deviceMemory <= 1;
   if (reduce || weak) flat();
