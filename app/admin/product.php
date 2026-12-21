@@ -5,8 +5,9 @@
 <label>اسم المنتج<input name="name" required maxlength="160" value="<?= e($p['name'] ?? '') ?>"></label>
 <label>القسم<select name="category_id"><?php foreach ($cats as $c): ?><option value="<?= $c['id'] ?>"<?= ($p['category_id'] ?? (int)($_GET['c'] ?? 0)) == $c['id'] ? ' selected' : '' ?>><?= e($c['name']) ?></option><?php endforeach ?></select></label>
 <div class="pair"><label>السعر بالجنيه<input name="price" inputmode="numeric" value="<?= e($p['price'] ?? '') ?>" placeholder="فاضي = اسأل عن السعر"></label><label>قبل الخصم<input name="old_price" inputmode="numeric" value="<?= e($p['old_price'] ?? '') ?>"></label></div>
+<?php if (!empty($p['price_draft']) && $p['price']): ?><label class="chk note"><input type="checkbox" name="price_ok">السعر ده تجريبي. علّم هنا لو هو السعر الحقيقي، أو اكتب سعر جديد.</label><?php endif ?>
 <label class="chk"><input type="checkbox" name="price_from"<?= !empty($p['price_from']) ? ' checked' : '' ?>>اكتب "يبدأ من" قبل السعر</label>
 <div class="pair"><label>المقاس<input name="dims" value="<?= e($p['dims'] ?? '') ?>"></label><label>الخامة<input name="material" value="<?= e($p['material'] ?? '') ?>"></label></div>
 <label>الوصف<textarea name="description" rows="4"><?= e($p['description'] ?? '') ?></textarea></label>
 <label class="chk"><input type="checkbox" name="visible"<?= $p === null || $p['visible'] ? ' checked' : '' ?>>ظاهر في الموقع</label><label class="chk"><input type="checkbox" name="featured"<?= !empty($p['featured']) ? ' checked' : '' ?>>يظهر في الصفحة الرئيسية</label>
-<div class="save"><button class="btn" name="do" value="save"><?= $p ? 'احفظ' : 'ضيف المنتج' ?></button><?php if ($p): ?><button class="ghost red" name="do" value="delete" formnovalidate data-sure="تأكيد: امسح المنتج نهائي">امسح المنتج</button><?php endif ?></div></form>
+<div class="save"><button class="btn" name="do" value="save"><?= $p ? 'احفظ' : 'ضيف المنتج' ?></button><?php if ($p): ?><button class="ghost" name="do" value="copy" formnovalidate>انسخه</button><button class="ghost red" name="do" value="delete" formnovalidate data-sure="تأكيد: امسح المنتج نهائي">امسح المنتج</button><?php endif ?></div></form>

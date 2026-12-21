@@ -1,0 +1,3 @@
+# لو الريبو كله اتحط جوه public_html: كل الطلبات بتروح لفولدر public بس
+RewriteEngine On
+RewriteRule ^(.*)$ public/$1 [L]

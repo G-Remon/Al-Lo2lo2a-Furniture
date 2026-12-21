@@ -16,7 +16,7 @@ function txt(string $k, int $max = 160): string { $v = $_POST[$k] ?? ''; return 
 function num(string $k): ?int { $v = preg_replace('/\D/', '', strtr(txt($k), ['٠'=>'0','١'=>'1','٢'=>'2','٣'=>'3','٤'=>'4','٥'=>'5','٦'=>'6','٧'=>'7','٨'=>'8','٩'=>'9'])); return $v === '' ? null : min((int)$v, 99999999); }
 function screen(string $name, array $v = []): never { extract($v); ob_start(); require __DIR__ . "/$name.php"; $body = ob_get_clean(); require __DIR__ . '/shell.php'; exit; }
 
-/** يحفظ الصورة بـ 3 نسخ: كبيرة، ومصغّرة، وJPG لمعاينة واتساب. إعادة الرسم بتشيل أي بيانات مخفية */
+/** يحفظ الصورة بـ 4 نسخ: كبيرة، ومتوسطة للموبايل، ومصغّرة، وJPG لمعاينة واتساب. إعادة الرسم بتشيل أي بيانات مخفية */
 function save_image(string $tmp): ?string {
     $i = @getimagesize($tmp);
     if (!$i || !in_array($i[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true) || $i[0] * $i[1] > 50_000_000) return null;
@@ -27,12 +27,13 @@ function save_image(string $tmp): ?string {
     $make = function (int $W, int $H, int $sx, int $sy, int $sw, int $sh) use ($im) { $o = imagecreatetruecolor($W, $H); imagefill($o, 0, 0, imagecolorallocate($o, 251, 247, 240)); imagecopyresampled($o, $im, 0, 0, $sx, $sy, $W, $H, $sw, $sh); return $o; };
     $fit = fn(int $m) => ($k = min(1, $m / max($w, $h))) ? $make(max(1, (int)round($w * $k)), max(1, (int)round($h * $k)), 0, 0, $w, $h) : null;
     $s = min($w, $h);
-    $ok = imagewebp($fit(1600), "$d$n.webp", 80) && imagejpeg($fit(1000), "$d$n.jpg", 80) && imagewebp($make(640, 640, intdiv($w - $s, 2), (int)(($h - $s) * .6), $s, $s), "{$d}s-$n.webp", 78);
+    $ok = imagewebp($fit(1600), "$d$n.webp", 80) && imagewebp($fit(1000), "{$d}m-$n.webp", 76) && imagejpeg($fit(1000), "$d$n.jpg", 80) && imagewebp($make(640, 640, intdiv($w - $s, 2), (int)(($h - $s) * .6), $s, $s), "{$d}s-$n.webp", 78);
     return $ok ? $n : null;
 }
-function drop_image(string $f): void { if (preg_match('/^[a-z0-9]+$/', $f)) foreach (["$f.webp", "$f.jpg", "s-$f.webp"] as $x) @unlink(PUB . '/uploads/' . $x); }
+function drop_image(string $f): void { if (preg_match('/^[a-z0-9]+$/', $f)) foreach (["$f.webp", "$f.jpg", "s-$f.webp", "m-$f.webp"] as $x) @unlink(PUB . '/uploads/' . $x); }
 function files(string $k): array { $f = $_FILES[$k] ?? null; if (!$f) return []; $o = []; foreach ((array)$f['tmp_name'] as $i => $t) if (((array)$f['error'])[$i] === UPLOAD_ERR_OK && is_uploaded_file($t)) $o[] = $t; return $o; }
 
+if ($post) { cache_clear(); register_shutdown_function('cache_clear'); }
 if ($post && !hash_equals($_SESSION['csrf'], (string)($_POST['csrf'] ?? ''))) { http_response_code(400); flash('الصفحة قديمة أو الصور أكبر من المسموح. حدّث الصفحة وجرّب تاني.'); go('/admin'); }
 $first = !row('SELECT id FROM users LIMIT 1');
 
@@ -57,23 +58,43 @@ if (empty($_SESSION['uid']) || !row('SELECT id FROM users WHERE id = ?', [$_SESS
 
 if ($at === 'logout' && $post) { $_SESSION = []; session_destroy(); go('/admin'); }
 if ($at === '') {
-    if ($post && ($p = row('SELECT * FROM products WHERE id = ?', [(int)($_POST['id'] ?? 0)]))) { q('UPDATE products SET visible = ? WHERE id = ?', [$p['visible'] ? 0 : 1, $p['id']]); flash($p['visible'] ? 'اتخفى من الموقع.' : 'ظهر في الموقع.'); go('/admin' . (isset($_GET['c']) ? '?c=' . (int)$_GET['c'] : '')); }
+    if ($post && ($_POST['do'] ?? '') === 'launch') { set_setting('launched', launched() ? '0' : '1'); go('/admin?l=' . time()); }
+    $d = fn(int $n) => date('Y-m-d', strtotime("-$n days")); $sum = fn(string $k, int $n) => (int)(row('SELECT SUM(n) s FROM stats WHERE kind = ? AND day > ?', [$k, $d($n)])['s'] ?? 0);
+    $by = array_column(rows("SELECT day, SUM(n) s FROM stats WHERE kind = 'wa' AND day > ? GROUP BY day", [$d(14)]), 's', 'day'); $days = []; for ($i = 13; $i >= 0; $i--) $days[$d($i)] = (int)($by[$d($i)] ?? 0);
+    screen('home', ['tab' => 'home', 'visit' => $sum('visit', 7), 'waN' => $sum('wa', 7), 'call' => $sum('call', 7), 'days' => $days, 'draft' => row('SELECT COUNT(*) n FROM products WHERE visible = 1 AND (price IS NULL OR price_draft = 1)')['n'], 'total' => row('SELECT COUNT(*) n FROM products WHERE visible = 1')['n'],
+        'top' => rows("SELECT p.id, p.name, p.code, SUM(CASE WHEN s.kind = 'wa' THEN s.n ELSE 0 END) w, SUM(CASE WHEN s.kind = 'view' THEN s.n ELSE 0 END) v, (SELECT file FROM images i WHERE i.product_id = p.id ORDER BY i.sort, i.id LIMIT 1) cover FROM stats s JOIN products p ON p.id = s.product_id WHERE s.day > ? GROUP BY p.id, p.name, p.code ORDER BY w DESC, v DESC LIMIT 6", [$d(30)])]);
+}
+if ($at === 'prices') {
+    if ($post) {
+        $n = 0; foreach ((array)($_POST['price'] ?? []) as $id => $v) {
+            $p = row('SELECT * FROM products WHERE id = ?', [(int)$id]); if (!$p || !is_string($v)) continue;
+            $_POST['_a'] = $v; $_POST['_b'] = $_POST['old'][$id] ?? ''; $a = num('_a') ?: null; $b = num('_b') ?: null; $ok = !empty($_POST['ok'][$id]);
+            if ((int)$a !== (int)$p['price'] || (int)$b !== (int)$p['old_price'] || ($ok && $p['price_draft'])) { q('UPDATE products SET price = ?, old_price = ?, price_draft = 0 WHERE id = ?', [$a, $b, $p['id']]); $n++; }
+        }
+        flash($n ? "$n سعر اتحفظ وبقى حقيقي." : 'مفيش حاجة اتغيّرت.'); go('/admin/prices');
+    }
+    screen('prices', ['tab' => 'prices', 'list' => rows(P_SELECT . 'ORDER BY c.sort, c.id, p.id')]);
+}
+if ($at === 'products') {
+    if ($post && ($p = row('SELECT * FROM products WHERE id = ?', [(int)($_POST['id'] ?? 0)]))) { q('UPDATE products SET visible = ? WHERE id = ?', [$p['visible'] ? 0 : 1, $p['id']]); flash($p['visible'] ? 'اتخفى من الموقع.' : 'ظهر في الموقع.'); go('/admin/products' . (isset($_GET['c']) ? '?c=' . (int)$_GET['c'] : '')); }
     $c = (int)($_GET['c'] ?? 0); $noprice = isset($_GET['noprice']);
-    screen('products', ['tab' => 'products', 'cats' => categories(true), 'c' => $c, 'noprice' => $noprice, 'missing' => row('SELECT COUNT(*) n FROM products WHERE price IS NULL')['n'], 'list' => rows(P_SELECT . 'WHERE 1=1' . ($c ? ' AND p.category_id = ' . $c : '') . ($noprice ? ' AND p.price IS NULL' : '') . ' ORDER BY p.id DESC')]);
+    screen('products', ['tab' => 'products', 'cats' => categories(true), 'c' => $c, 'noprice' => $noprice, 'missing' => row('SELECT COUNT(*) n FROM products WHERE price IS NULL OR price_draft = 1')['n'], 'list' => rows(P_SELECT . 'WHERE 1=1' . ($c ? ' AND p.category_id = ' . $c : '') . ($noprice ? ' AND (p.price IS NULL OR p.price_draft = 1)' : '') . ' ORDER BY p.id DESC')]);
 }
 if (preg_match('~^product/(new|\d+)$~', $at, $m)) {
-    $p = $m[1] === 'new' ? null : (row('SELECT * FROM products WHERE id = ?', [(int)$m[1]]) ?? go('/admin'));
+    $p = $m[1] === 'new' ? null : (row('SELECT * FROM products WHERE id = ?', [(int)$m[1]]) ?? go('/admin/products'));
     if ($post) {
         $do = $_POST['do'] ?? 'save';
         if ($p && preg_match('/^(cover|del):(\d+)$/', $do, $x) && ($i = row('SELECT * FROM images WHERE id = ? AND product_id = ?', [(int)$x[2], $p['id']]))) {
             if ($x[1] === 'del') { q('DELETE FROM images WHERE id = ?', [$i['id']]); drop_image($i['file']); } else { q('UPDATE images SET sort = sort + 1 WHERE product_id = ?', [$p['id']]); q('UPDATE images SET sort = 0 WHERE id = ?', [$i['id']]); }
             flash($x[1] === 'del' ? 'الصورة اتمسحت.' : 'بقت صورة الغلاف.'); go('/admin/product/' . $p['id']);
         }
-        if ($p && $do === 'delete') { $im = rows('SELECT file FROM images WHERE product_id = ?', [$p['id']]); q('DELETE FROM images WHERE product_id = ?', [$p['id']]); q('DELETE FROM products WHERE id = ?', [$p['id']]); foreach ($im as $i) drop_image($i['file']); flash('المنتج اتمسح.'); go('/admin'); }
+        if ($p && $do === 'delete') { $im = rows('SELECT file FROM images WHERE product_id = ?', [$p['id']]); q('DELETE FROM images WHERE product_id = ?', [$p['id']]); q('DELETE FROM products WHERE id = ?', [$p['id']]); foreach ($im as $i) drop_image($i['file']); flash('المنتج اتمسح.'); go('/admin/products'); }
+        if ($p && $do === 'copy') { db()->beginTransaction(); q('UPDATE categories SET seq = seq + 1 WHERE id = ?', [$p['category_id']]); $c = row('SELECT * FROM categories WHERE id = ?', [$p['category_id']]); q('INSERT INTO products (category_id, name, price, old_price, price_from, price_draft, dims, material, description, featured, visible, code, created_at) VALUES (?,?,?,?,?,?,?,?,?,0,0,?,?)', [$p['category_id'], $p['name'], $p['price'], $p['old_price'], $p['price_from'], $p['price_draft'], $p['dims'], $p['material'], $p['description'], $c['prefix'] . '-' . $c['seq'], date('Y-m-d H:i:s')]); $id = db()->lastInsertId(); db()->commit(); flash('اتعملت نسخة مخفية بكود ' . $c['prefix'] . '-' . $c['seq'] . '. غيّر الاسم والصور واظهرها.'); go('/admin/product/' . $id); }
         $cat = row('SELECT * FROM categories WHERE id = ?', [(int)($_POST['category_id'] ?? 0)]); $name = txt('name');
         if (!$cat || $name === '') { flash('اكتب اسم المنتج واختار القسم.'); go('/admin/product/' . $m[1]); }
         $v = [$cat['id'], $name, num('price') ?: null, num('old_price') ?: null, isset($_POST['price_from']) ? 1 : 0, txt('dims'), txt('material'), txt('description', 1500), isset($_POST['featured']) ? 1 : 0, isset($_POST['visible']) ? 1 : 0];
-        if ($p) { q('UPDATE products SET category_id=?, name=?, price=?, old_price=?, price_from=?, dims=?, material=?, description=?, featured=?, visible=? WHERE id=?', [...$v, $p['id']]); $id = $p['id']; }
+        $same = $p && (int)$p['price'] === (int)$v[2] && $p['price_draft'] && empty($_POST['price_ok']);
+        if ($p) { q('UPDATE products SET price_draft = ? WHERE id = ?', [$same ? 1 : 0, $p['id']]); q('UPDATE products SET category_id=?, name=?, price=?, old_price=?, price_from=?, dims=?, material=?, description=?, featured=?, visible=? WHERE id=?', [...$v, $p['id']]); $id = $p['id']; }
         else { // الكود بيطلع لوحده وما بيتكررش حتى لو منتج قديم اتمسح
             db()->beginTransaction(); q('UPDATE categories SET seq = seq + 1 WHERE id = ?', [$cat['id']]); $code = $cat['prefix'] . '-' . row('SELECT seq FROM categories WHERE id = ?', [$cat['id']])['seq'];
             q('INSERT INTO products (category_id, name, price, old_price, price_from, dims, material, description, featured, visible, code, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', [...$v, $code, date('Y-m-d H:i:s')]); $id = db()->lastInsertId(); db()->commit();
@@ -90,10 +111,10 @@ if ($at === 'categories') {
         if (($_POST['do'] ?? '') === 'delete' && $c) { if (row('SELECT id FROM products WHERE category_id = ? LIMIT 1', [$c['id']])) flash('القسم فيه منتجات. انقلها لقسم تاني الأول، أو اخفي القسم.'); else { q('DELETE FROM categories WHERE id = ?', [$c['id']]); flash('القسم اتمسح.'); } go('/admin/categories'); }
         $name = txt('name', 120); if ($name === '') { flash('اكتب اسم القسم.'); go('/admin/categories'); }
         $img = $c['image'] ?? ''; if ($t = files('image')) { if ($f = save_image($t[0])) $img = "/uploads/$f.jpg"; }
-        if ($c) q('UPDATE categories SET name=?, note=?, image=?, sort=?, visible=? WHERE id=?', [$name, txt('note', 255), $img, num('sort') ?? 0, isset($_POST['visible']) ? 1 : 0, $c['id']]);
+        if ($c) q('UPDATE categories SET about=? WHERE id=?', [txt('about', 1500), $c['id']]) && q('UPDATE categories SET name=?, note=?, image=?, sort=?, visible=? WHERE id=?', [$name, txt('note', 255), $img, num('sort') ?? 0, isset($_POST['visible']) ? 1 : 0, $c['id']]);
         else {
             $pre = strtoupper(txt('prefix', 4)); if (!preg_match('/^[A-Z]{2,4}$/', $pre) || row('SELECT id FROM categories WHERE prefix = ?', [$pre])) { flash('حروف الكود لازم 2 لـ 4 حروف إنجليزي، ومش مستخدمة في قسم تاني.'); go('/admin/categories'); }
-            q('INSERT INTO categories (slug, name, prefix, note, image, sort) VALUES (?,?,?,?,?,?)', [strtolower($pre), $name, $pre, txt('note', 255), $img, num('sort') ?? 99]);
+            q('INSERT INTO categories (slug, name, prefix, note, about, image, sort) VALUES (?,?,?,?,?,?,?)', [strtolower($pre), $name, $pre, txt('note', 255), txt('about', 1500), $img, num('sort') ?? 99]);
         }
         flash('القسم اتحفظ.'); go('/admin/categories');
     }
@@ -107,7 +128,7 @@ if ($at === 'settings') {
             go('/admin/settings');
         }
         set_setting('offer_on', isset($_POST['offer_on']) ? '1' : '0');
-        foreach (['offer_title' => 120, 'offer_items' => 800, 'whatsapp' => 20, 'phone' => 20, 'address' => 200] as $k => $n) set_setting($k, txt($k, $n));
+        foreach (['offer_title' => 120, 'offer_items' => 800, 'whatsapp' => 20, 'phone' => 20, 'address' => 200, 'hours' => 120, 'hero' => 140, 'faq' => 3000] as $k => $n) set_setting($k, txt($k, $n));
         foreach (['offer_price', 'offer_old'] as $k) set_setting($k, (string)(num($k) ?? 0));
         set_setting('offer_end', preg_match('/^\d{4}-\d\d-\d\d$/', txt('offer_end')) ? txt('offer_end') : ''); $fb = txt('facebook', 200); set_setting('facebook', str_starts_with($fb, 'https://') ? $fb : '');
         if (($t = files('offer_image')) && ($f = save_image($t[0]))) set_setting('offer_image', "/uploads/$f.jpg");

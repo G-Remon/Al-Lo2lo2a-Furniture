@@ -1,0 +1,5 @@
+<h1>الأسعار</h1><p>اكتب السعر الحقيقي فوق التجريبي ودوس احفظ مرة واحدة في الآخر. ولو السعر المكتوب صح، علّم "ده الصح".</p>
+<form method="post" class="prices"><?= csrf() ?><?php $g = ''; foreach ($list as $p): if ($g !== $p['cname']): $g = $p['cname']; ?><h2><?= e($g) ?></h2><?php endif ?>
+<div class="line<?= $p['price_draft'] || !$p['price'] ? ' draft' : '' ?>"><?php if ($p['cover']): ?><img src="/uploads/s-<?= e($p['cover']) ?>.webp" alt="" loading="lazy"><?php else: ?><i></i><?php endif ?><b><?= e($p['name']) ?><small><bdi><?= e($p['code']) ?></bdi></small></b>
+<label>السعر<input name="price[<?= $p['id'] ?>]" inputmode="numeric" value="<?= e($p['price']) ?>"></label><label>قبل الخصم<input name="old[<?= $p['id'] ?>]" inputmode="numeric" value="<?= e($p['old_price']) ?>"></label>
+<?php if ($p['price_draft'] && $p['price']): ?><label class="chk"><input type="checkbox" name="ok[<?= $p['id'] ?>]" value="1">ده الصح</label><?php endif ?></div><?php endforeach ?><div class="stick"><button class="btn">احفظ الأسعار</button></div></form>

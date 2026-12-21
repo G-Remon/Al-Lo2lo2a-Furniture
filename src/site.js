@@ -1,25 +1,52 @@
-import { createTour } from './tour.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-/* القائمة */
-const menu = $('#menu'), burger = $('#burger');
-burger?.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
-menu?.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+/* الهيدر: يستخبى وإنت نازل ويرجع وإنت طالع */
+const head = $('.top'), menu = $('#menu'), burger = $('#burger'), mega = $('#mega'), cats = $('#cats'), dlg = $('#search');
+const setMenu = o => { menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); document.documentElement.style.overflow = o ? 'hidden' : ''; };
+burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+const setMega = o => { mega.hidden = !o; cats.setAttribute('aria-expanded', o); };
+cats.addEventListener('click', e => { e.stopPropagation(); setMega(mega.hidden); });
+document.addEventListener('click', e => { if (!mega.hidden && (!mega.contains(e.target) || e.target.closest('a'))) setMega(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { setMega(false); setMenu(false); } });
+let py = scrollY; addEventListener('scroll', () => { const y = scrollY; head.classList.toggle('stuck', y > 30); if (Math.abs(y - py) < 8) return; if (!mega.hidden) setMega(false); head.classList.toggle('away', y > py && y > 260 && !menu.classList.contains('open')); py = y; }, { passive: true });
+
+/* البحث */
+const box = $('input', dlg), res = $('.res', dlg); let sid, turn = 0;
+$('#find').addEventListener('click', () => { setMenu(false); dlg.showModal(); box.focus(); });
+$('[value=close]', dlg).addEventListener('click', () => dlg.close()); dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.res a')) dlg.close(); });
+box.addEventListener('input', () => { clearTimeout(sid); const q = box.value.trim(), me = ++turn; if (!q) { res.textContent = ''; return; }
+  sid = setTimeout(async () => { let l = []; try { l = await (window.localSearch ? localSearch(q) : fetch('/search.json?q=' + encodeURIComponent(q)).then(r => r.json())); } catch { return; } if (me !== turn) return; res.textContent = '';
+    for (const p of l) { const a = document.createElement('a'), t = document.createElement('span'), b = document.createElement('b'); a.href = p.href || '/p/' + p.code; if (p.img) { const i = new Image(); i.src = p.img; i.alt = ''; a.append(i); } b.textContent = p.name; t.append(b, p.price + '، ' + p.code); a.append(t); res.append(a); }
+    if (!l.length) { const t = document.createElement('p'); t.textContent = 'مفيش نتيجة. جرّب كلمة تانية، أو اسألنا على واتساب.'; res.append(t); } }, 180); });
+
+/* عدّاد مجمّع للداشبورد */
+const pid = document.body.dataset.pid || 0, hit = k => { if (!window.localSearch) navigator.sendBeacon?.('/hit', new URLSearchParams({ k, p: pid })); };
+if (pid) hit('view'); try { if (!sessionStorage.v) { sessionStorage.v = 1; hit('visit'); } } catch {}
+document.addEventListener('click', e => { const a = e.target.closest('[data-hit]'); if (a) hit(a.dataset.hit); });
 
 /* الجولة */
 const tour = $('#tour');
 if (tour) {
-  const canvas = $('canvas', tour), veil = $('.veil', tour), caps = $$('.cap', tour), dots = $$('.steps a', tour), head = $('.top');
+  const canvas = $('canvas', tour), veil = $('.veil', tour), caps = $$('.cap', tour), dots = $$('.steps a', tour);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let t = null;
+  const flat = () => { tour.classList.replace('live', 'flat'); caps.forEach(c => c.classList.add('on')); head.classList.remove('over'); };
   tour.classList.add('live');
-  try { if (!reduce) t = createTour(canvas, { onFrame: paint }); } catch { t = null; }
-  if (!t) { tour.classList.replace('live', 'flat'); caps.forEach(c => c.classList.add('on')); }
-  else {
+  // الـ3D ملف منفصل بينزل بعد ما الصفحة تظهر، وصورة الصدفة مكانه لحد ما يجهز
+  const start = async () => { try { const { createTour } = await import('./tour.js'); t = createTour(canvas, { onFrame: paint }); run(); } catch { flat(); } };
+  const weak = navigator.connection?.saveData || navigator.deviceMemory <= 1;
+  if (reduce || weak) flat();
+  else { // أول لمسة، أو بعد ثانية من ظهور الصفحة
+    let gone = false; const once = () => { if (gone) return; gone = true; start(); };
+    for (const k of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll']) addEventListener(k, once, { once: true, passive: true });
+    const soon = () => setTimeout(once, 1000); document.readyState === 'complete' ? soon() : addEventListener('load', soon);
+  }
+  function run() {
     const prog = () => { const r = tour.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
     const on = () => { t.set(prog()); const inside = tour.getBoundingClientRect().bottom > innerHeight * .86; head.classList.toggle('over', inside); };
     addEventListener('scroll', on, { passive: true }); addEventListener('resize', on);
-    t.jump(prog()); paint(prog()); on();
+    t.jump(prog()); paint(prog()); on(); requestAnimationFrame(() => requestAnimationFrame(() => tour.classList.add('ready')));
     new IntersectionObserver(([e]) => { t.show(e.isIntersecting); }).observe(tour);
     dots.forEach(d => d.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: tour.offsetTop + d.dataset.p * (tour.offsetHeight - innerHeight), behavior: 'smooth' }); }));
     $$('[data-fabric]').forEach(b => b.addEventListener('click', () => { t.fabric(b.dataset.fabric); $$('[data-fabric]').forEach(x => x.setAttribute('aria-pressed', x === b)); }));

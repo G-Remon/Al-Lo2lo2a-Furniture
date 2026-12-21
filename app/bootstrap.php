@@ -30,12 +30,24 @@ function row(string $sql, array $a = []): ?array { return q($sql, $a)->fetch() ?
 function e($s): string { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function money($n): string { return number_format((int)$n); }
 function setting(string $k): string { static $s; $s ??= array_column(rows('SELECT k, v FROM settings'), 'v', 'k'); return $s[$k] ?? ''; }
+function webp(string $f): string { return preg_replace('/\.jpg$/', '.webp', $f); }
+function faq(): array { $o = []; foreach (explode("\n", setting('faq')) as $l) { $x = array_map('trim', explode('|', $l, 2)); if (count($x) === 2 && $x[0] !== '' && $x[1] !== '') $o[] = $x; } return $o; }
+function ld(array $x): string { return '<script type="application/ld+json">' . json_encode(['@context' => 'https://schema.org'] + $x, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>'; }
+function hit(string $kind, int $pid = 0): void { $a = [date('Y-m-d'), $kind, $pid]; if (!q('UPDATE stats SET n = n + 1 WHERE day = ? AND kind = ? AND product_id = ?', $a)->rowCount()) try { q('INSERT INTO stats (day, kind, product_id) VALUES (?, ?, ?)', $a); } catch (PDOException) {} }
+
+/* كاش للصفحات: بيتمسح مع أي حفظ من الداشبورد، ويتجدد كل يوم عشان عدّاد العرض */
+function cache_dir(): string { return dirname(__DIR__) . '/storage/cache'; }
+function cache_clear(): void { foreach (glob(cache_dir() . '/*.html') ?: [] as $f) @unlink($f); }
+function cache_file(string $path): string { return cache_dir() . '/' . md5($path . date('Y-m-d') . @filemtime(PUB . '/assets/site.css') . @filemtime(PUB . '/assets/site.js') . @filemtime(__DIR__ . '/views/layout.php')) . '.html'; }
 function set_setting(string $k, string $v): void { q('DELETE FROM settings WHERE k = ?', [$k]); q('INSERT INTO settings (k, v) VALUES (?, ?)', [$k, $v]); }
 function url(string $p = ''): string { return rtrim(cfg('url'), '/') . $p; }
 function asset(string $p): string { return $p . '?v=' . (@filemtime(PUB . $p) ?: 1); }
 function go(string $to): never { header('Location: ' . $to, true, 303); exit; }
 
-function price_text(array $p): string { return $p['price'] ? ($p['price_from'] ? 'يبدأ من ' : '') . money($p['price']) . ' ج' : 'اسأل عن السعر'; }
+// السعر التجريبي بيظهر قبل الافتتاح بس. بعد الافتتاح بيبقى "اسأل عن السعر" لحد ما السعر الحقيقي يتكتب
+function launched(): bool { return setting('launched') === '1'; }
+function priced(array $p): bool { return $p['price'] && !($p['price_draft'] && launched()); }
+function price_text(array $p): string { return priced($p) ? ($p['price_from'] ? 'يبدأ من ' : '') . money($p['price']) . ' ج' : 'اسأل عن السعر'; }
 function wa_number(): string { $d = preg_replace('/\D/', '', setting('whatsapp')); return str_starts_with($d, '0') ? '2' . $d : $d; }
 function wa(string $text): string { return 'https://wa.me/' . wa_number() . '?text=' . rawurlencode($text); }
 function wa_product(array $p): string {
@@ -55,5 +67,7 @@ function offer(): ?array {
 function categories(bool $all = false): array { return rows('SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.visible = 1) n FROM categories c ' . ($all ? '' : 'WHERE c.visible = 1 ') . 'ORDER BY c.sort, c.id'); }
 const P_SELECT = 'SELECT p.*, c.name cname, c.slug cslug, c.image cimage, (SELECT file FROM images i WHERE i.product_id = p.id ORDER BY i.sort, i.id LIMIT 1) cover FROM products p JOIN categories c ON c.id = p.category_id ';
 
-function view(string $name, array $v = []): never { extract($v); ob_start(); require __DIR__ . "/views/$name.php"; $body = ob_get_clean(); require __DIR__ . '/views/layout.php'; exit; }
+function view(string $name, array $v = []): never { extract($v); ob_start(); require __DIR__ . "/views/$name.php"; $body = ob_get_clean(); ob_start(); require __DIR__ . '/views/layout.php'; $html = ob_get_clean();
+    if (!empty($GLOBALS['cache_to']) && http_response_code() === 200) { @mkdir(cache_dir(), 0700, true); $t = $GLOBALS['cache_to'] . getmypid(); if (@file_put_contents($t, $html)) @rename($t, $GLOBALS['cache_to']); }
+    echo $html; exit; }
 function not_found(): never { http_response_code(404); view('404', ['title' => 'الصفحة مش موجودة']); }
