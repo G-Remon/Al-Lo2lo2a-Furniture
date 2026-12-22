@@ -255,7 +255,7 @@ export function createTour(canvas, opts = {}) {
     const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
     renderer.setSize(w, h, false); cam.aspect = w / h; portrait = w / h < .85; plan();
     // نرفع المشهد على الموبايل عشان الكلام تحته، ونزقّه للشمال على الشاشات العريضة
-    if (portrait) cam.setViewOffset(w, h, 0, h * .13, w, h); else cam.setViewOffset(w, h, w * .17, 0, w, h);
+    if (portrait) cam.setViewOffset(w, h, 0, h * .13, w, h); else cam.setViewOffset(w, h, w * (document.documentElement.dir === 'ltr' ? -.17 : .17), 0, w, h);
     dirty = true;
   }
   const windows = [[.15, .27], [.365, .475], [.585, .695]];
@@ -309,7 +309,7 @@ export function createTour(canvas, opts = {}) {
   if (!opts.still) requestAnimationFrame(loop);
   return {
     set: p => { target = clamp(p); }, jump: p => { cur = target = clamp(p); dirty = true; }, show: v => { visible = v; dirty = true; },
-    shot: (pos, tgt, fov = 34) => { assemble(1); cam.clearViewOffset(); cam.fov = fov; cam.up.set(0, 1, 0); cam.position.set(...pos); cam.lookAt(...tgt); cam.updateProjectionMatrix(); sun.target.position.set(tgt[0], 0, 0); sun.position.set(tgt[0] + 4, 8.5, 6.5); const c = sun.shadow.camera; c.left = c.bottom = -4.6; c.right = c.top = 4.6; c.updateProjectionMatrix(); renderer.shadowMap.needsUpdate = true; renderer.render(flat, cam); },
+    shot: (pos, tgt, fov = 34, r = 4.6) => { assemble(1); cam.clearViewOffset(); cam.fov = fov; cam.up.set(0, 1, 0); cam.position.set(...pos); cam.lookAt(...tgt); cam.updateProjectionMatrix(); sun.target.position.set(tgt[0], 0, 0); sun.position.set(tgt[0] + 4, 8.5, 6.5); const c = sun.shadow.camera; c.left = c.bottom = -r; c.right = c.top = r; c.updateProjectionMatrix(); renderer.shadowMap.needsUpdate = true; renderer.render(flat, cam); },
     fabric: c => { M.sofa.color.set(c); dirty = true; }, still: (p) => { cur = p; dirty = true; draw(performance.now()); }, resize,
     stop: () => { running = false; renderer.dispose(); },
   };

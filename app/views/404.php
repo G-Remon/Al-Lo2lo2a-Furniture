@@ -1,1 +1,1 @@
-<main id="main" class="page"><div class="wrap none"><h1>الصفحة دي مش موجودة</h1><p>ممكن المنتج اتشال أو اللينك ناقص.</p><a class="btn" href="/products">شوف كل المنتجات</a></div></main>
+<main id="main" class="page"><div class="wrap none"><h1><?= t('الصفحة دي مش موجودة', 'This page does not exist') ?></h1><p><?= t('ممكن المنتج اتشال أو اللينك ناقص.', 'The product may have been removed, or the link is incomplete.') ?></p><a class="btn" href="<?= u('/products') ?>"><?= t('شوف كل المنتجات', 'See all products') ?></a></div></main>

@@ -89,7 +89,7 @@ if (preg_match('~^product/(new|\d+)$~', $at, $m)) {
             flash($x[1] === 'del' ? 'الصورة اتمسحت.' : 'بقت صورة الغلاف.'); go('/admin/product/' . $p['id']);
         }
         if ($p && $do === 'delete') { $im = rows('SELECT file FROM images WHERE product_id = ?', [$p['id']]); q('DELETE FROM images WHERE product_id = ?', [$p['id']]); q('DELETE FROM products WHERE id = ?', [$p['id']]); foreach ($im as $i) drop_image($i['file']); flash('المنتج اتمسح.'); go('/admin/products'); }
-        if ($p && $do === 'copy') { db()->beginTransaction(); q('UPDATE categories SET seq = seq + 1 WHERE id = ?', [$p['category_id']]); $c = row('SELECT * FROM categories WHERE id = ?', [$p['category_id']]); q('INSERT INTO products (category_id, name, price, old_price, price_from, price_draft, dims, material, description, featured, visible, code, created_at) VALUES (?,?,?,?,?,?,?,?,?,0,0,?,?)', [$p['category_id'], $p['name'], $p['price'], $p['old_price'], $p['price_from'], $p['price_draft'], $p['dims'], $p['material'], $p['description'], $c['prefix'] . '-' . $c['seq'], date('Y-m-d H:i:s')]); $id = db()->lastInsertId(); db()->commit(); flash('اتعملت نسخة مخفية بكود ' . $c['prefix'] . '-' . $c['seq'] . '. غيّر الاسم والصور واظهرها.'); go('/admin/product/' . $id); }
+        if ($p && $do === 'copy') { db()->beginTransaction(); q('UPDATE categories SET seq = seq + 1 WHERE id = ?', [$p['category_id']]); $c = row('SELECT * FROM categories WHERE id = ?', [$p['category_id']]); q('INSERT INTO products (name_en, desc_en, dims_en, material_en, category_id, name, price, old_price, price_from, price_draft, dims, material, description, featured, visible, code, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,0,0,?,?)', [$p['name_en'], $p['desc_en'], $p['dims_en'], $p['material_en'], $p['category_id'], $p['name'], $p['price'], $p['old_price'], $p['price_from'], $p['price_draft'], $p['dims'], $p['material'], $p['description'], $c['prefix'] . '-' . $c['seq'], date('Y-m-d H:i:s')]); $id = db()->lastInsertId(); db()->commit(); flash('اتعملت نسخة مخفية بكود ' . $c['prefix'] . '-' . $c['seq'] . '. غيّر الاسم والصور واظهرها.'); go('/admin/product/' . $id); }
         $cat = row('SELECT * FROM categories WHERE id = ?', [(int)($_POST['category_id'] ?? 0)]); $name = txt('name');
         if (!$cat || $name === '') { flash('اكتب اسم المنتج واختار القسم.'); go('/admin/product/' . $m[1]); }
         $v = [$cat['id'], $name, num('price') ?: null, num('old_price') ?: null, isset($_POST['price_from']) ? 1 : 0, txt('dims'), txt('material'), txt('description', 1500), isset($_POST['featured']) ? 1 : 0, isset($_POST['visible']) ? 1 : 0];
@@ -99,6 +99,7 @@ if (preg_match('~^product/(new|\d+)$~', $at, $m)) {
             db()->beginTransaction(); q('UPDATE categories SET seq = seq + 1 WHERE id = ?', [$cat['id']]); $code = $cat['prefix'] . '-' . row('SELECT seq FROM categories WHERE id = ?', [$cat['id']])['seq'];
             q('INSERT INTO products (category_id, name, price, old_price, price_from, dims, material, description, featured, visible, code, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', [...$v, $code, date('Y-m-d H:i:s')]); $id = db()->lastInsertId(); db()->commit();
         }
+        q('UPDATE products SET name_en = ?, desc_en = ?, dims_en = ?, material_en = ? WHERE id = ?', [txt('name_en'), txt('desc_en', 1500), txt('dims_en'), txt('material_en'), $id]);
         $bad = 0; $n = (int)(row('SELECT MAX(sort) n FROM images WHERE product_id = ?', [$id])['n'] ?? 0);
         foreach (files('photos') as $t) { if ($f = save_image($t)) q('INSERT INTO images (product_id, file, sort) VALUES (?, ?, ?)', [$id, $f, ++$n]); else $bad++; }
         flash(($p ? 'اتحفظ.' : "المنتج اتضاف بكود $code.") . ($bad ? " $bad صورة ما اترفعتش: لازم JPG أو PNG أو WebP." : '')); go('/admin/product/' . $id);
@@ -116,6 +117,7 @@ if ($at === 'categories') {
             $pre = strtoupper(txt('prefix', 4)); if (!preg_match('/^[A-Z]{2,4}$/', $pre) || row('SELECT id FROM categories WHERE prefix = ?', [$pre])) { flash('حروف الكود لازم 2 لـ 4 حروف إنجليزي، ومش مستخدمة في قسم تاني.'); go('/admin/categories'); }
             q('INSERT INTO categories (slug, name, prefix, note, about, image, sort) VALUES (?,?,?,?,?,?,?)', [strtolower($pre), $name, $pre, txt('note', 255), txt('about', 1500), $img, num('sort') ?? 99]);
         }
+        q('UPDATE categories SET name_en = ?, note_en = ?, about_en = ? WHERE id = ?', [txt('name_en', 120), txt('note_en', 255), txt('about_en', 1500), $c['id'] ?? db()->lastInsertId()]);
         flash('القسم اتحفظ.'); go('/admin/categories');
     }
     screen('categories', ['tab' => 'categories', 'cats' => categories(true)]);
@@ -128,7 +130,7 @@ if ($at === 'settings') {
             go('/admin/settings');
         }
         set_setting('offer_on', isset($_POST['offer_on']) ? '1' : '0');
-        foreach (['offer_title' => 120, 'offer_items' => 800, 'whatsapp' => 20, 'phone' => 20, 'address' => 200, 'hours' => 120, 'hero' => 140, 'faq' => 3000] as $k => $n) set_setting($k, txt($k, $n));
+        foreach (['offer_title' => 120, 'offer_items' => 800, 'whatsapp' => 20, 'phone' => 20, 'address' => 200, 'hours' => 120, 'hero_title' => 80, 'hero_text' => 200, 'faq' => 3000, 'hero_title_en' => 80, 'hero_text_en' => 250, 'offer_title_en' => 120, 'offer_items_en' => 800, 'faq_en' => 3000, 'address_en' => 200, 'hours_en' => 120] as $k => $n) set_setting($k, txt($k, $n));
         foreach (['offer_price', 'offer_old'] as $k) set_setting($k, (string)(num($k) ?? 0));
         set_setting('offer_end', preg_match('/^\d{4}-\d\d-\d\d$/', txt('offer_end')) ? txt('offer_end') : ''); $fb = txt('facebook', 200); set_setting('facebook', str_starts_with($fb, 'https://') ? $fb : '');
         if (($t = files('offer_image')) && ($f = save_image($t[0]))) set_setting('offer_image', "/uploads/$f.jpg");

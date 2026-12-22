@@ -1,6 +1,6 @@
-<?php $eager = ($eager ?? 0) - 1; ?><a class="card" href="/p/<?= e($p['code']) ?>">
-  <span class="pic"><?php if ($p['cover']): ?><img src="/uploads/s-<?= e($p['cover']) ?>.webp" alt="<?= e($p['name']) ?>"<?= ($eager ?? 0) >= 0 ? ' fetchpriority="high"' : ' loading="lazy"' ?> width="640" height="640"><?php elseif ($p['cimage']): ?><img src="<?= e(webp($p['cimage'])) ?>" alt="" loading="lazy" width="640" height="640"><small>صورة توضيحية</small><?php endif ?></span>
-  <b><?= e($p['name']) ?></b>
-  <span class="price"><?= e(price_text($p)) ?><?php if ($p['old_price'] && priced($p)): ?> <s><?= money($p['old_price']) ?></s><?php endif ?></span>
-  <span class="code" dir="ltr"><?= e($p['code']) ?></span>
-</a>
+<?php $eager = ($eager ?? 0) - 1; $off = priced($p) && $p['old_price'] > $p['price'] ? round((1 - $p['price'] / $p['old_price']) * 100) : 0; ?><article class="card">
+  <div class="pic"><?php if ($p['cover']): ?><img src="/uploads/s-<?= e($p['cover']) ?>.webp" alt="<?= e(tr($p, 'name')) ?>"<?= $eager >= 0 ? ' fetchpriority="high"' : ' loading="lazy"' ?> width="640" height="640"><?php elseif ($p['cimage']): ?><img src="<?= e(tile($p['cimage'])) ?>" alt="" loading="lazy" width="640" height="640"><small><?= t('صورة توضيحية', 'Illustration') ?></small><?php endif ?><?php if ($off): ?><em><?= t('خصم ', '') . $off . t('٪', '% off') ?></em><?php endif ?></div>
+  <<?= $h = empty($cardH2) ? 'h3' : 'h2' ?> class="nm"><a href="<?= u('/p/' . e($p['code'])) ?>"><?= e(tr($p, 'name')) ?></a></<?= $h ?>>
+  <p class="meta"><bdi><?= e($p['code']) ?></bdi><?php if ($p['dims']): ?><span><?= e(tr($p, 'dims')) ?></span><?php endif ?></p>
+  <div class="buy"><p class="price"><?= e(price_text($p)) ?><?php if ($off): ?><s><?= money($p['old_price']) ?></s><?php endif ?></p><a class="ask1" data-hit="wa" data-pid="<?= (int)$p['id'] ?>" href="<?= e(wa_product($p)) ?>" target="_blank" rel="noopener" aria-label="<?= e(t('اسأل واتساب عن ', 'Ask on WhatsApp about ') . tr($p, 'name')) ?>"><?php require __DIR__ . '/_wa.php' ?></a></div>
+</article>

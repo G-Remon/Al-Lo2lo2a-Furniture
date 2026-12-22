@@ -30,15 +30,17 @@ function row(string $sql, array $a = []): ?array { return q($sql, $a)->fetch() ?
 function e($s): string { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function money($n): string { return number_format((int)$n); }
 function setting(string $k): string { static $s; $s ??= array_column(rows('SELECT k, v FROM settings'), 'v', 'k'); return $s[$k] ?? ''; }
+/** نسخة أصغر للكروت والموبايل */
+function tile(string $f): string { return str_starts_with($f, '/uploads/') ? preg_replace('~^/uploads/(\w+)\.jpg$~', '/uploads/m-$1.webp', $f) : preg_replace('/\.jpg$/', '-m.webp', $f); }
 function webp(string $f): string { return preg_replace('/\.jpg$/', '.webp', $f); }
-function faq(): array { $o = []; foreach (explode("\n", setting('faq')) as $l) { $x = array_map('trim', explode('|', $l, 2)); if (count($x) === 2 && $x[0] !== '' && $x[1] !== '') $o[] = $x; } return $o; }
+function faq(): array { $o = []; foreach (explode("\n", ts('faq')) as $l) { $x = array_map('trim', explode('|', $l, 2)); if (count($x) === 2 && $x[0] !== '' && $x[1] !== '') $o[] = $x; } return $o; }
 function ld(array $x): string { return '<script type="application/ld+json">' . json_encode(['@context' => 'https://schema.org'] + $x, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>'; }
 function hit(string $kind, int $pid = 0): void { $a = [date('Y-m-d'), $kind, $pid]; if (!q('UPDATE stats SET n = n + 1 WHERE day = ? AND kind = ? AND product_id = ?', $a)->rowCount()) try { q('INSERT INTO stats (day, kind, product_id) VALUES (?, ?, ?)', $a); } catch (PDOException) {} }
 
 /* كاش للصفحات: بيتمسح مع أي حفظ من الداشبورد، ويتجدد كل يوم عشان عدّاد العرض */
 function cache_dir(): string { return dirname(__DIR__) . '/storage/cache'; }
 function cache_clear(): void { foreach (glob(cache_dir() . '/*.html') ?: [] as $f) @unlink($f); }
-function cache_file(string $path): string { return cache_dir() . '/' . md5($path . date('Y-m-d') . @filemtime(PUB . '/assets/site.css') . @filemtime(PUB . '/assets/site.js') . @filemtime(__DIR__ . '/views/layout.php')) . '.html'; }
+function cache_file(string $path): string { return cache_dir() . '/' . md5($path . date('Y-m-d') . @filemtime(PUB . '/assets/site.css') . @filemtime(PUB . '/assets/site.js') . max(array_map('filemtime', glob(__DIR__ . '/views/*.php')))) . '.html'; }
 function set_setting(string $k, string $v): void { q('DELETE FROM settings WHERE k = ?', [$k]); q('INSERT INTO settings (k, v) VALUES (?, ?)', [$k, $v]); }
 function url(string $p = ''): string { return rtrim(cfg('url'), '/') . $p; }
 function asset(string $p): string { return $p . '?v=' . (@filemtime(PUB . $p) ?: 1); }
@@ -47,27 +49,34 @@ function go(string $to): never { header('Location: ' . $to, true, 303); exit; }
 // السعر التجريبي بيظهر قبل الافتتاح بس. بعد الافتتاح بيبقى "اسأل عن السعر" لحد ما السعر الحقيقي يتكتب
 function launched(): bool { return setting('launched') === '1'; }
 function priced(array $p): bool { return $p['price'] && !($p['price_draft'] && launched()); }
-function price_text(array $p): string { return priced($p) ? ($p['price_from'] ? 'يبدأ من ' : '') . money($p['price']) . ' ج' : 'اسأل عن السعر'; }
+/* اللغة: /en قبل أي صفحة بيفتحها إنجليزي. لو الترجمة ناقصة بيظهر العربي */
+function en(): bool { return !empty($GLOBALS['EN']); }
+function t(string $ar, string $en): string { return en() ? $en : $ar; }
+function tr(array $r, string $k): string { static $m = ['description' => 'desc_en']; return (string)((en() ? ($r[$m[$k] ?? $k . '_en'] ?? '') : '') ?: ($r[$k] ?? '')); }
+function ts(string $k): string { return (en() ? setting($k . '_en') : '') ?: setting($k); }
+function u(string $p): string { return en() ? '/en' . ($p === '/' ? '' : (str_starts_with($p, '/#') ? substr($p, 1) : $p)) : $p; }
+function egp($n): string { return en() ? 'EGP ' . money($n) : money($n) . ' ج'; }
+function price_text(array $p): string { return priced($p) ? ($p['price_from'] ? t('يبدأ من ', 'From ') : '') . egp($p['price']) : t('اسأل عن السعر', 'Ask for price'); }
 function wa_number(): string { $d = preg_replace('/\D/', '', setting('whatsapp')); return str_starts_with($d, '0') ? '2' . $d : $d; }
 function wa(string $text): string { return 'https://wa.me/' . wa_number() . '?text=' . rawurlencode($text); }
 function wa_product(array $p): string {
-    $l = ['أهلاً، بسأل عن المنتج ده من الموقع:', '*' . $p['name'] . '*', 'الكود: ' . $p['code'], 'السعر: ' . price_text($p)];
-    if ($p['dims']) $l[] = 'المقاس: ' . $p['dims'];
-    if ($p['material']) $l[] = 'الخامة: ' . $p['material'];
-    $l[] = url('/p/' . $p['code']); // اللينك بيظهر معاه صورة المنتج كمعاينة في واتساب
+    $l = [t('أهلاً، بسأل عن المنتج ده من الموقع:', 'Hello, I am asking about this product from your website:'), '*' . tr($p, 'name') . '*', t('الكود: ', 'Code: ') . $p['code'], t('السعر: ', 'Price: ') . price_text($p)];
+    if ($p['dims']) $l[] = t('المقاس: ', 'Size: ') . tr($p, 'dims');
+    if ($p['material']) $l[] = t('الخامة: ', 'Material: ') . tr($p, 'material');
+    $l[] = url(u('/p/' . $p['code'])); // اللينك بيظهر معاه صورة المنتج كمعاينة في واتساب
     return wa(implode("\n", $l));
 }
 function offer(): ?array {
     if (setting('offer_on') !== '1') return null;
     $end = setting('offer_end');
     if ($end && $end < date('Y-m-d')) return null; // بيختفي لوحده بعد آخر يوم
-    return ['title' => setting('offer_title'), 'items' => array_filter(array_map('trim', explode("\n", setting('offer_items')))), 'price' => (int)setting('offer_price'), 'old' => (int)setting('offer_old'), 'end' => $end, 'image' => setting('offer_image'),
+    return ['title' => ts('offer_title'), 'items' => array_values(array_filter(array_map('trim', explode("\n", ts('offer_items'))))), 'price' => (int)setting('offer_price'), 'old' => (int)setting('offer_old'), 'end' => $end, 'image' => setting('offer_image'),
         'days' => $end ? (int)(new DateTime('today'))->diff(new DateTime($end))->days + 1 : null];
 }
 function categories(bool $all = false): array { return rows('SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.visible = 1) n FROM categories c ' . ($all ? '' : 'WHERE c.visible = 1 ') . 'ORDER BY c.sort, c.id'); }
-const P_SELECT = 'SELECT p.*, c.name cname, c.slug cslug, c.image cimage, (SELECT file FROM images i WHERE i.product_id = p.id ORDER BY i.sort, i.id LIMIT 1) cover FROM products p JOIN categories c ON c.id = p.category_id ';
+const P_SELECT = 'SELECT p.*, c.name cname, c.name_en cname_en, c.slug cslug, c.image cimage, (SELECT file FROM images i WHERE i.product_id = p.id ORDER BY i.sort, i.id LIMIT 1) cover FROM products p JOIN categories c ON c.id = p.category_id ';
 
 function view(string $name, array $v = []): never { extract($v); ob_start(); require __DIR__ . "/views/$name.php"; $body = ob_get_clean(); ob_start(); require __DIR__ . '/views/layout.php'; $html = ob_get_clean();
     if (!empty($GLOBALS['cache_to']) && http_response_code() === 200) { @mkdir(cache_dir(), 0700, true); $t = $GLOBALS['cache_to'] . getmypid(); if (@file_put_contents($t, $html)) @rename($t, $GLOBALS['cache_to']); }
     echo $html; exit; }
-function not_found(): never { http_response_code(404); view('404', ['title' => 'الصفحة مش موجودة']); }
+function not_found(): never { http_response_code(404); view('404', ['title' => t('الصفحة مش موجودة', 'Page not found')]); }

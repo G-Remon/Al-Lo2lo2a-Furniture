@@ -5,7 +5,9 @@
   "desc": "دولاب بمرايا، وتسريحة بمراية بيضاوي، و2 كومودينو.",
   "file": "demo01",
   "featured": 1,
-  "trial_price": 48000
+  "trial_price": 48000,
+  "name_en": "Oak-tone bedroom with ribbed headboard",
+  "desc_en": "Mirrored wardrobe, dresser with oval mirror and 2 nightstands."
  },
  {
   "cat": "bedrooms",
@@ -13,7 +15,9 @@
   "desc": "دولاب بضلفة إزاز غامق في النص، وتسريحة، و2 كومودينو.",
   "file": "demo02",
   "featured": 0,
-  "trial_price": 45000
+  "trial_price": 45000,
+  "name_en": "Walnut bedroom with ivory line",
+  "desc_en": "Wardrobe with a dark glass centre door, dresser and 2 nightstands."
  },
  {
   "cat": "bedrooms",
@@ -21,7 +25,9 @@
   "desc": "وحدة تخزين حوالين السرير بمرايا، وتسريحة بمقعد.",
   "file": "demo03",
   "featured": 0,
-  "trial_price": 58000
+  "trial_price": 58000,
+  "name_en": "Bedroom with over-bed wardrobe",
+  "desc_en": "Mirrored storage built around the bed, plus a dresser with stool."
  },
  {
   "cat": "bedrooms",
@@ -29,7 +35,9 @@
   "desc": "ضهر رمادي ناعم، ودولاب بإزاز، ومراية مدوّرة.",
   "file": "demo04",
   "featured": 1,
-  "trial_price": 52000
+  "trial_price": 52000,
+  "name_en": "White bedroom with curved headboard",
+  "desc_en": "Soft grey headboard, wardrobe with glass door and round mirror."
  },
  {
   "cat": "bedrooms",
@@ -37,7 +45,9 @@
   "desc": "دولاب جرار بمراية، وتسريحة، و2 كومودينو.",
   "file": "demo05",
   "featured": 0,
-  "trial_price": 46000
+  "trial_price": 46000,
+  "name_en": "Walnut bedroom with cream headboard",
+  "desc_en": "Sliding mirrored wardrobe, dresser and 2 nightstands."
  },
  {
   "cat": "bedrooms",
@@ -45,7 +55,9 @@
   "desc": "ضهر كريمي منجّد، وتسريحة بمقعد.",
   "file": "demo06",
   "featured": 0,
-  "trial_price": 55000
+  "trial_price": 55000,
+  "name_en": "Wood bedroom with mirrored wardrobe",
+  "desc_en": "Upholstered cream headboard, dresser and stool."
  },
  {
   "cat": "dining",
@@ -53,7 +65,9 @@
   "desc": "ترابيزة بوش لامع، وكراسي منجّدة، وبوفيه كحلي مضلّع.",
   "file": "demo07",
   "featured": 1,
-  "trial_price": 47000
+  "trial_price": 47000,
+  "name_en": "Cream and navy dining set with buffet",
+  "desc_en": "High-gloss table, upholstered chairs and a fluted navy buffet."
  },
  {
   "cat": "dining",
@@ -61,7 +75,9 @@
   "desc": "قاعدتين عريضتين، وكراسي بضهر مفتوح.",
   "file": "demo08",
   "featured": 0,
-  "trial_price": 49000
+  "trial_price": 49000,
+  "name_en": "Oval oak-tone dining set",
+  "desc_en": "Two wide pedestals and open-back chairs."
  },
  {
   "cat": "dining",
@@ -69,7 +85,9 @@
   "desc": "قاعدة مضلّعة كحلي بخط دهبي، وكراسي كريمي.",
   "file": "demo09",
   "featured": 0,
-  "trial_price": 56000
+  "trial_price": 56000,
+  "name_en": "Navy and champagne dining set",
+  "desc_en": "Fluted navy base with a gold line and cream chairs."
  },
  {
   "cat": "dining",
@@ -77,7 +95,9 @@
   "desc": "كراسي بضهر منجّد، وبوفيه مضلّع.",
   "file": "demo10",
   "featured": 0,
-  "trial_price": 44000
+  "trial_price": 44000,
+  "name_en": "Walnut dining set, 6 chairs",
+  "desc_en": "Upholstered-back chairs and a fluted buffet."
  },
  {
   "cat": "dining",
@@ -85,7 +105,9 @@
   "desc": "نيش إزاز على الناحيتين، ومراية مدوّرة.",
   "file": "demo11",
   "featured": 0,
-  "trial_price": 62000
+  "trial_price": 62000,
+  "name_en": "Wood dining set with 2 display cabinets",
+  "desc_en": "Glass display cabinets on both sides and a round mirror."
  },
  {
   "cat": "salons",
@@ -93,7 +115,9 @@
   "desc": "كنبتين و2 كرسي بخطوط مدوّرة.",
   "file": "demo12",
   "featured": 1,
-  "trial_price": 42000
+  "trial_price": 42000,
+  "name_en": "Curved living set in cream and brown",
+  "desc_en": "2 sofas and 2 armchairs with rounded lines."
  },
  {
   "cat": "salons",
@@ -101,7 +125,9 @@
   "desc": "كنبة و2 كرسي بدراعات خشب.",
   "file": "demo13",
   "featured": 0,
-  "trial_price": 45000
+  "trial_price": 45000,
+  "name_en": "Olive living set with exposed wood",
+  "desc_en": "Sofa and 2 armchairs with wooden arms."
  },
  {
   "cat": "salons",
@@ -109,7 +135,9 @@
   "desc": "كنبة تراكوتا، وكنبة وكرسي كريمي.",
   "file": "demo14",
   "featured": 0,
-  "trial_price": 39000
+  "trial_price": 39000,
+  "name_en": "Terracotta and cream living set",
+  "desc_en": "Terracotta sofa, cream sofa and armchair."
  },
  {
   "cat": "corners",
@@ -117,7 +145,9 @@
   "desc": "قعدة طرية وخداديات كبيرة.",
   "file": "demo15",
   "featured": 1,
-  "trial_price": 31000
+  "trial_price": 31000,
+  "name_en": "Light grey corner sofa",
+  "desc_en": "Soft seating with large cushions."
  },
  {
   "cat": "corners",
@@ -125,7 +155,9 @@
   "desc": "ضهر كابيتونيه، وخداديات فاتحة.",
   "file": "demo16",
   "featured": 0,
-  "trial_price": 27000
+  "trial_price": 27000,
+  "name_en": "Tufted mocha corner sofa",
+  "desc_en": "Tufted back with light cushions."
  },
  {
   "cat": "corners",
@@ -133,7 +165,9 @@
   "desc": "مساند راس، وترابيزة جوه الركنة.",
   "file": "demo17",
   "featured": 0,
-  "trial_price": 34000
+  "trial_price": 34000,
+  "name_en": "Charcoal corner sofa with adjustable headrests",
+  "desc_en": "Adjustable headrests and a built-in table."
  },
  {
   "cat": "corners",
@@ -141,7 +175,9 @@
   "desc": "قعدة عريضة على شكل L.",
   "file": "demo18",
   "featured": 0,
-  "trial_price": 29000
+  "trial_price": 29000,
+  "name_en": "Large beige corner sofa",
+  "desc_en": "Wide L-shaped seating."
  },
  {
   "cat": "corners",
@@ -149,7 +185,9 @@
   "desc": "السحارة تحت الشيزلونج.",
   "file": "demo19",
   "featured": 0,
-  "trial_price": 27000
+  "trial_price": 27000,
+  "name_en": "Corner sofa with storage",
+  "desc_en": "Storage under the chaise."
  },
  {
   "cat": "corners",
@@ -157,7 +195,9 @@
   "desc": "متاحة بألوان قماش متعددة.",
   "file": "demo20",
   "featured": 0,
-  "trial_price": 28000
+  "trial_price": 28000,
+  "name_en": "Graphite corner sofa",
+  "desc_en": "Available in several fabric colours."
  },
  {
   "cat": "kids",
@@ -165,7 +205,9 @@
   "desc": "سريرين، ودولاب، ومكتب بمراية مدوّرة.",
   "file": "demo21",
   "featured": 1,
-  "trial_price": 38000
+  "trial_price": 38000,
+  "name_en": "Olive twin youth bedroom",
+  "desc_en": "Two beds, wardrobe and desk with round mirror."
  },
  {
   "cat": "kids",
@@ -173,7 +215,9 @@
   "desc": "سريرين، ودولاب، وتسريحة.",
   "file": "demo22",
   "featured": 0,
-  "trial_price": 36000
+  "trial_price": 36000,
+  "name_en": "Teal twin youth bedroom",
+  "desc_en": "Two beds, wardrobe and dresser."
  },
  {
   "cat": "kids",
@@ -181,7 +225,9 @@
   "desc": "سرير دورين بسلم تخزين، ودولاب.",
   "file": "demo23",
   "featured": 0,
-  "trial_price": 41000
+  "trial_price": 41000,
+  "name_en": "Kids bunk bedroom with storage stairs",
+  "desc_en": "Bunk bed with storage stairs and a wardrobe."
  },
  {
   "cat": "kids",
@@ -189,7 +235,9 @@
   "desc": "سرير دورين، ودولاب، وتسريحة.",
   "file": "demo24",
   "featured": 0,
-  "trial_price": 33000
+  "trial_price": 33000,
+  "name_en": "Blue kids bunk bedroom",
+  "desc_en": "Bunk bed, wardrobe and dresser."
  },
  {
   "cat": "kids",
@@ -197,7 +245,9 @@
   "desc": "سريرين بضهر منجّد، ودولاب، وتسريحة.",
   "file": "demo25",
   "featured": 1,
-  "trial_price": 37000
+  "trial_price": 37000,
+  "name_en": "Blush twin girls' bedroom",
+  "desc_en": "Two upholstered beds, wardrobe and dresser."
  },
  {
   "cat": "mattresses",
@@ -205,6 +255,8 @@
   "desc": "إحنا الوكيل الحصري. اسأل عن المقاسات المتاحة.",
   "file": "demo26",
   "featured": 1,
-  "trial_price": 6500
+  "trial_price": 6500,
+  "name_en": "Janssen mattress",
+  "desc_en": "We are the exclusive dealer. Ask about available sizes."
  }
 ]

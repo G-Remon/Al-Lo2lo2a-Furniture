@@ -1,7 +1,29 @@
 <?php
 // أول تشغيل بيعمل الجداول لوحده. أي تعديل بعد الرفع يتكتب في migrate
 function install(PDO $d): void {
-    try { $d->query('SELECT 1 FROM settings LIMIT 1'); return; } catch (PDOException) {}
+    try { $v = $d->query("SELECT v FROM settings WHERE k = 'schema'")->fetchColumn(); } catch (PDOException) { create_all($d); $v = false; }
+    if ((int)$v < 2) migrate2($d);
+}
+/** 2: نسخة إنجليزي. بيضيف خانات ومبيلمسش أي حاجة مكتوبة */
+function migrate2(PDO $d): void {
+    foreach (['products' => ['name_en VARCHAR(160)', 'desc_en VARCHAR(1500)', 'dims_en VARCHAR(160)', 'material_en VARCHAR(160)'], 'categories' => ['name_en VARCHAR(120)', 'note_en VARCHAR(255)', 'about_en VARCHAR(1500)']] as $t => $cols)
+        foreach ($cols as $c) try { $d->exec("ALTER TABLE $t ADD COLUMN $c NOT NULL DEFAULT ''"); } catch (PDOException) {}
+    $c = $d->prepare("UPDATE categories SET name_en = ?, note_en = ?, about_en = ? WHERE slug = ? AND name_en = ''");
+    foreach ([
+        ['Bedrooms', 'From EGP 40,000', 'Complete bedrooms: bed, wardrobe, dresser and 2 nightstands, in modern and classic styles. Choose your wood tone and fabric, or have it made to your room size. See every model in person at our showroom in Gesr El Suez.', 'bedrooms'],
+        ['Dining', 'Complete dining set EGP 47,000', 'Dining sets with 4 or 6 chairs, and buffets with or without a display cabinet. High-gloss or wood tops, fluted bases and upholstered chairs in a range of fabrics.', 'dining'],
+        ['Corner sofas', 'Sofa bed with storage EGP 27,000', 'Soft corner sofas, or a corner that opens into a bed with storage underneath. If the size does not fit your room, send us your wall measurements and we will build to them.', 'corners'],
+        ['Living rooms', 'Sofas and armchairs in any fabric colour', 'Modern living sets with rounded lines or exposed wood. Choose the sofa and armchair layout that suits your reception, and the fabric colour you like.', 'salons'],
+        ['Kids and youth', 'Single bed 120 cm, EGP 5,000', 'Kids and youth bedrooms with a single bed, twin beds or a bunk, designed to make the most of the space. Wardrobe, desk and dresser in matching colours.', 'kids'],
+        ['Janssen mattresses', 'We are the exclusive dealer', 'Alloloa Furniture is the exclusive dealer of Janssen mattresses. Visit the showroom and try the mattress before you choose.', 'mattresses'],
+    ] as $r) $c->execute($r);
+    $f = dirname(__DIR__) . '/seed/products.json'; $p = $d->prepare("UPDATE products SET name_en = ?, desc_en = ? WHERE name = ? AND name_en = ''");
+    foreach (is_file($f) ? json_decode(file_get_contents($f), true) : [] as $r) $p->execute([$r['name_en'], $r['desc_en'], $r['name']]);
+    $s = $d->prepare('INSERT INTO settings (k, v) VALUES (?, ?)');
+    foreach (['address_en' => '2 Abu Ghazala Buildings, Gesr El Suez, Cairo', 'offer_title_en' => 'The complete apartment offer', 'offer_items_en' => "Complete bedroom: bed, wardrobe, dresser and 2 nightstands\nDining set with 6 chairs\nCorner sofa of your choice: soft, or sofa bed with storage",
+        'faq_en' => "Where is the showroom? | 2 Abu Ghazala Buildings, Gesr El Suez, close to Nasr City.\nCan you build my own design? | Yes. Send us a photo and the measurements on WhatsApp, then visit the showroom to choose the material and colour.\nDo you offer instalments? | No, we sell for cash only.\nCan I change the fabric colour? | Yes, you choose it from the fabric catalogue in the showroom.\nDo you sell mattresses? | Yes, we are the exclusive dealer of Janssen mattresses.", 'schema' => '2'] as $k => $v) try { $s->execute([$k, $v]); } catch (PDOException) {}
+}
+function create_all(PDO $d): void {
     $my = $d->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql';
     $id = $my ? 'INT AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
     $end = $my ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci' : '';
@@ -39,7 +61,7 @@ function install(PDO $d): void {
     $s = $d->prepare('INSERT INTO settings (k, v) VALUES (?, ?)');
     foreach ([
         'whatsapp' => '01224677161', 'phone' => '01224677161', 'address' => '2 عمارات أبو غزالة، جسر السويس، القاهرة', 'facebook' => 'https://www.facebook.com/allo2lo2afurniture',
-        'launched' => '0', 'hours' => '', 'hero' => '40 سنة بنفرش بيوت. انزل، وادخل المعرض.', 'faq' => "المعرض فين؟ | 2 عمارات أبو غزالة، جسر السويس، قريب من مدينة نصر.\nممكن تنفّذوا تصميم من عندي؟ | أيوه. ابعتلنا صورة التصميم والمقاسات على واتساب، وتعالى المعرض اختار الخامة واللون.\nفيه تقسيط؟ | لأ، البيع كاش.\nأقدر أغيّر لون القماش؟ | أيوه، بتختار اللون من كتالوج الأقمشة في المعرض.\nعندكم مراتب؟ | أيوه، إحنا الوكيل الحصري لمراتب يانسن.",
+        'launched' => '0', 'hours' => '', 'faq' => "المعرض فين؟ | 2 عمارات أبو غزالة، جسر السويس، قريب من مدينة نصر.\nممكن تنفّذوا تصميم من عندي؟ | أيوه. ابعتلنا صورة التصميم والمقاسات على واتساب، وتعالى المعرض اختار الخامة واللون.\nفيه تقسيط؟ | لأ، البيع كاش.\nأقدر أغيّر لون القماش؟ | أيوه، بتختار اللون من كتالوج الأقمشة في المعرض.\nعندكم مراتب؟ | أيوه، إحنا الوكيل الحصري لمراتب يانسن.",
         'offer_on' => '1', 'offer_title' => 'عرض الشقة الكاملة', 'offer_items' => "غرفة نوم كاملة: سرير ودولاب وتسريحة و2 كومودينو\nسفرة بـ 6 كراسي\nركنة من اختيارك: سوفت، أو سرير وسحارة", 'offer_price' => '74900', 'offer_old' => '84900', 'offer_end' => '2026-12-31', 'offer_image' => '/assets/img/offer.jpg',
     ] as $k => $v) $s->execute([$k, $v]);
 }

@@ -11,19 +11,38 @@ document.addEventListener('click', e => { if (!mega.hidden && (!mega.contains(e.
 addEventListener('keydown', e => { if (e.key === 'Escape') { setMega(false); setMenu(false); } });
 let py = scrollY; addEventListener('scroll', () => { const y = scrollY; head.classList.toggle('stuck', y > 30); if (Math.abs(y - py) < 8) return; if (!mega.hidden) setMega(false); head.classList.toggle('away', y > py && y > 260 && !menu.classList.contains('open')); py = y; }, { passive: true });
 
+const EN = document.documentElement.lang === 'en', tx = (a, b) => EN ? b : a;
 /* البحث */
 const box = $('input', dlg), res = $('.res', dlg); let sid, turn = 0;
 $('#find').addEventListener('click', () => { setMenu(false); dlg.showModal(); box.focus(); });
 $('[value=close]', dlg).addEventListener('click', () => dlg.close()); dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.res a')) dlg.close(); });
 box.addEventListener('input', () => { clearTimeout(sid); const q = box.value.trim(), me = ++turn; if (!q) { res.textContent = ''; return; }
-  sid = setTimeout(async () => { let l = []; try { l = await (window.localSearch ? localSearch(q) : fetch('/search.json?q=' + encodeURIComponent(q)).then(r => r.json())); } catch { return; } if (me !== turn) return; res.textContent = '';
-    for (const p of l) { const a = document.createElement('a'), t = document.createElement('span'), b = document.createElement('b'); a.href = p.href || '/p/' + p.code; if (p.img) { const i = new Image(); i.src = p.img; i.alt = ''; a.append(i); } b.textContent = p.name; t.append(b, p.price + '، ' + p.code); a.append(t); res.append(a); }
-    if (!l.length) { const t = document.createElement('p'); t.textContent = 'مفيش نتيجة. جرّب كلمة تانية، أو اسألنا على واتساب.'; res.append(t); } }, 180); });
+  sid = setTimeout(async () => { let l = []; try { l = await (window.localSearch ? localSearch(q) : fetch((EN ? '/en' : '') + '/search.json?q=' + encodeURIComponent(q)).then(r => r.json())); } catch { return; } if (me !== turn) return; res.textContent = '';
+    for (const p of l) { const a = document.createElement('a'), t = document.createElement('span'), b = document.createElement('b'); a.href = p.href || '/p/' + p.code; if (p.img) { const i = new Image(); i.src = p.img; i.alt = ''; a.append(i); } b.textContent = p.name; t.append(b, p.price + tx('، ', ', ') + p.code); a.append(t); res.append(a); }
+    if (!l.length) { const t = document.createElement('p'); t.textContent = tx('مفيش نتيجة. جرّب كلمة تانية، أو اسألنا على واتساب.', 'No results. Try another word, or ask us on WhatsApp.'); res.append(t); } }, 180); });
 
 /* عدّاد مجمّع للداشبورد */
-const pid = document.body.dataset.pid || 0, hit = k => { if (!window.localSearch) navigator.sendBeacon?.('/hit', new URLSearchParams({ k, p: pid })); };
+const pid = document.body.dataset.pid || 0, hit = (k, p = pid) => { if (!window.localSearch) navigator.sendBeacon?.('/hit', new URLSearchParams({ k, p })); };
 if (pid) hit('view'); try { if (!sessionStorage.v) { sessionStorage.v = 1; hit('visit'); } } catch {}
-document.addEventListener('click', e => { const a = e.target.closest('[data-hit]'); if (a) hit(a.dataset.hit); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-hit]'); if (a) hit(a.dataset.hit, a.dataset.pid || pid); });
+
+/* باب الرئيسية */
+const hero = $('#hero');
+if (hero) {
+  const b = $$('.pick button', hero), d = $$('.door a', hero), door = $('.door', hero); let at = 0, timer, x0 = null, moved = false;
+  const load = i => { const m = $('img', d[i]); if (m.dataset.src) { if (m.dataset.srcset) m.srcset = m.dataset.srcset; m.src = m.dataset.src; delete m.dataset.src; } return m.decode().catch(() => {}); };
+  const go = async i => { i = (i + d.length) % d.length; if (i === at) return; const from = at; at = i; await load(i); if (at !== i) return;
+    d.forEach((a, j) => { a.classList.toggle('on', j === i); a.style.zIndex = j === i ? 3 : j === from ? 1 : 0; a.tabIndex = j === i ? 0 : -1; a.ariaHidden = j === i ? null : 'true'; b[j].setAttribute('aria-pressed', j === i); });
+    d[from].style.clipPath = 'inset(0)'; setTimeout(() => { d[from].style.clipPath = ''; }, 900);
+    hero.style.setProperty('--bg', b[i].dataset.bg); hero.style.setProperty('--fg', b[i].dataset.fg);
+    const row = b[0].parentElement; row.scrollTo({ left: b[i].offsetLeft + b[i].offsetWidth / 2 - row.clientWidth / 2, behavior: 'smooth' }); load((i + 1) % d.length); };
+  const halt = () => { clearInterval(timer); timer = 0; };
+  b.forEach((x, i) => x.addEventListener('click', () => { halt(); go(i); }));
+  door.addEventListener('pointerdown', e => { x0 = e.clientX; moved = false; }); addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { moved = true; halt(); go(at + ((dx > 0) !== EN ? 1 : -1)); } });
+  door.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }); door.addEventListener('dragstart', e => e.preventDefault());
+  for (const k of ['pointerenter', 'focusin']) hero.addEventListener(k, e => { if (e.pointerType !== 'touch') halt(); });
+  if (d.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) addEventListener('load', () => { load(1); timer = setInterval(() => { if (scrollY < innerHeight * .6 && !document.hidden) go(at + 1); }, 5000); });
+}
 
 /* الجولة */
 const tour = $('#tour');
@@ -70,9 +89,9 @@ if (gal) { const th = $$('.thumbs button'); th.forEach((b, i) => b.addEventListe
 
 /* نفّذ تصميمك: يفتح واتساب برسالة مرتبة */
 $('#custom')?.addEventListener('submit', e => {
-  e.preventDefault(); const f = new FormData(e.target), L = ['أهلاً، عايز أنفّذ تصميم عندكم'];
-  if (f.get('kind')) L.push('النوع: ' + f.get('kind')); if (f.get('size')) L.push('المقاسات: ' + f.get('size')); if (f.get('note')) L.push('ملاحظات: ' + f.get('note'));
-  L.push('هبعت صورة التصميم في الرسالة الجاية.');
+  e.preventDefault(); const f = new FormData(e.target), L = [tx('أهلاً، عايز أنفّذ تصميم عندكم', 'Hello, I would like you to build a design for me')];
+  if (f.get('kind')) L.push(tx('النوع: ', 'Type: ') + f.get('kind')); if (f.get('size')) L.push(tx('المقاسات: ', 'Measurements: ') + f.get('size')); if (f.get('note')) L.push(tx('ملاحظات: ', 'Notes: ') + f.get('note'));
+  L.push(tx('هبعت صورة التصميم في الرسالة الجاية.', 'I will send a photo of the design next.'));
   const a = $('#custom-link'); a.href = `https://wa.me/${e.target.dataset.wa}?text=${encodeURIComponent(L.join('\n'))}`; a.click();
 });
 $$('select[data-go]').forEach(s => s.addEventListener('change', () => s.form.submit()));
