@@ -83,9 +83,20 @@ document.querySelectorAll('.tabs').forEach(n => { const a = $('[aria-current]', 
 
 /* صور المنتج */
 const gal = $('.gal');
-if (gal) { const th = $$('.thumbs button'); th.forEach((b, i) => b.addEventListener('click', () => gal.children[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })));
+if (gal) { const th = $$('.thumbs button'), hook = (b, i) => b.addEventListener('click', () => gal.children[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })); th.forEach(hook);
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) th.forEach((b, j) => b.toggleAttribute('aria-current', gal.children[j] === e.target)); }), { root: gal, threshold: .6 });
-  [...gal.children].forEach(c => io.observe(c)); }
+  [...gal.children].forEach(c => io.observe(c));
+  /* اختيار اللون: نفس الزاوية بتفضل، والقماش بس اللي بيتغير */
+  const sw = $$('.cols button'), wab = $('.ask .wa'), ims = [...gal.children]; let turn = 0;
+  const set = (im, f) => { const my = f.startsWith('pr'); im.srcset = my ? `/uploads/s-${f}.webp 640w, /uploads/${f}.webp 1080w` : `/uploads/m-${f}.webp 900w, /uploads/${f}.webp 1500w`; im.src = `/uploads/${f}.webp`; };
+  sw.forEach(b => b.addEventListener('click', async () => {
+    const f = b.dataset.files.split(','), me = ++turn, at = Math.max(0, Math.min(ims.length - 1, Math.round(Math.abs(gal.scrollLeft) / gal.clientWidth)));
+    sw.forEach(x => x.setAttribute('aria-pressed', x === b)); $('#colname').textContent = b.title; wab.href = b.dataset.wa;
+    history.replaceState(null, '', location.pathname + (b.dataset.main === '1' ? '' : '?c=' + b.dataset.id));
+    const pre = new Image(); pre.sizes = ims[at].sizes; set(pre, f[at] || f[0]); gal.classList.add('wait'); await pre.decode().catch(() => {}); if (me !== turn) return; gal.classList.remove('wait');
+    while (th.length && ims.length < f.length) { const im = ims[0].cloneNode(), t = th[0].cloneNode(true), i = ims.length; im.loading = 'lazy'; t.removeAttribute('aria-current'); gal.append(im); th[0].parentNode.append(t); ims.push(im); th.push(t); hook(t, i); io.observe(im); }
+    ims.forEach((im, i) => { im.hidden = !f[i]; if (f[i]) set(im, f[i]); }); th.forEach((t, i) => { t.hidden = !f[i]; if (f[i]) t.firstElementChild.src = `/uploads/s-${f[i]}.webp`; });
+  })); }
 
 /* نفّذ تصميمك: يفتح واتساب برسالة مرتبة */
 $('#custom')?.addEventListener('submit', e => {

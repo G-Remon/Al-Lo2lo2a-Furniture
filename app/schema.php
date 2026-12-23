@@ -3,6 +3,8 @@
 function install(PDO $d): void {
     try { $v = $d->query("SELECT v FROM settings WHERE k = 'schema'")->fetchColumn(); } catch (PDOException) { create_all($d); $v = false; }
     if ((int)$v < 2) migrate2($d);
+    if ((int)$v < 3) migrate3($d);
+    add_ready($d);
 }
 /** 2: نسخة إنجليزي. بيضيف خانات ومبيلمسش أي حاجة مكتوبة */
 function migrate2(PDO $d): void {
@@ -22,6 +24,44 @@ function migrate2(PDO $d): void {
     $s = $d->prepare('INSERT INTO settings (k, v) VALUES (?, ?)');
     foreach (['address_en' => '2 Abu Ghazala Buildings, Gesr El Suez, Cairo', 'offer_title_en' => 'The complete apartment offer', 'offer_items_en' => "Complete bedroom: bed, wardrobe, dresser and 2 nightstands\nDining set with 6 chairs\nCorner sofa of your choice: soft, or sofa bed with storage",
         'faq_en' => "Where is the showroom? | 2 Abu Ghazala Buildings, Gesr El Suez, close to Nasr City.\nCan you build my own design? | Yes. Send us a photo and the measurements on WhatsApp, then visit the showroom to choose the material and colour.\nDo you offer instalments? | No, we sell for cash only.\nCan I change the fabric colour? | Yes, you choose it from the fabric catalogue in the showroom.\nDo you sell mattresses? | Yes, we are the exclusive dealer of Janssen mattresses.", 'schema' => '2'] as $k => $v) try { $s->execute([$k, $v]); } catch (PDOException) {}
+}
+/** 3: ألوان للمنتج. كل لون ليه صوره، وأول لون هو اللون الحقيقي */
+function migrate3(PDO $d): void {
+    $my = $d->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql';
+    $d->exec('CREATE TABLE IF NOT EXISTS colors (id ' . ($my ? 'INT AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT') . ", product_id INT NOT NULL, name VARCHAR(60) NOT NULL, name_en VARCHAR(60) NOT NULL DEFAULT '', hex VARCHAR(7) NOT NULL DEFAULT '#cccccc', sort INT NOT NULL DEFAULT 0, FOREIGN KEY (product_id) REFERENCES products(id))" . ($my ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci' : ''));
+    try { $d->exec('ALTER TABLE images ADD COLUMN color_id INT NOT NULL DEFAULT 0'); } catch (PDOException) {}
+    $d->exec("UPDATE settings SET v = '3' WHERE k = 'schema'");
+}
+/** المنتجات الجاهزة بصورها وألوانها (seed/ready.json): بتتضاف مرة واحدة، والمنتج التجريبي اللي محدش عدّله بيتشال مكانها */
+function add_ready(PDO $d): void {
+    $dir = dirname(__DIR__) . '/seed/'; if (!is_file($dir . 'ready.json')) return;
+    $g = $d->prepare('SELECT v FROM settings WHERE k = ?'); $ver = substr(md5_file($dir . 'ready.json'), 0, 12); $g->execute(['ready']); if ($g->fetchColumn() === $ver) return;
+    $lock = fopen(sys_get_temp_dir() . '/ready-' . md5($dir) . '.lock', 'c'); if ($lock) flock($lock, LOCK_EX); // زيارتين مع بعض ما يضيفوش مرتين
+    $g->execute(['ready']); $done = $g->fetchColumn(); if ($done === $ver) return;
+    $r = json_decode(file_get_contents($dir . 'ready.json'), true);
+    $have = json_decode($done === false ? '[]' : (function () use ($d) { return $d->query("SELECT v FROM settings WHERE k = 'ready_codes'")->fetchColumn() ?: '[]'; })(), true);
+    @set_time_limit(300); $d->beginTransaction();
+    $cats = array_column($d->query('SELECT id, slug, prefix, seq FROM categories')->fetchAll(PDO::FETCH_ASSOC), null, 'slug');
+    foreach (array_unique(array_column($r['products'], 'cat')) as $slug) if (isset($cats[$slug]) && $done === false) {
+        $old = $d->query('SELECT p.id FROM products p WHERE p.price_draft = 1 AND p.category_id = ' . (int)$cats[$slug]['id'] . " AND NOT EXISTS (SELECT 1 FROM images i WHERE i.product_id = p.id AND i.file NOT LIKE 'demo%')")->fetchAll(PDO::FETCH_COLUMN);
+        foreach ($old as $id) { $d->exec('DELETE FROM images WHERE product_id = ' . (int)$id); $d->exec('DELETE FROM stats WHERE product_id = ' . (int)$id); $d->exec('DELETE FROM products WHERE id = ' . (int)$id); }
+    }
+    $has = $d->prepare('SELECT 1 FROM products WHERE code = ?');
+    $p = $d->prepare('INSERT INTO products (code, category_id, name, name_en, description, desc_en, featured, created_at, price, price_draft) VALUES (?,?,?,?,?,?,?,?,?,1)');
+    $c = $d->prepare('INSERT INTO colors (product_id, name, name_en, hex, sort) VALUES (?,?,?,?,?)'); $im = $d->prepare('INSERT INTO images (product_id, color_id, file, sort) VALUES (?,?,?,?)');
+    foreach ($r['products'] as $x) if (isset($cats[$x['cat']])) $cats[$x['cat']]['seq'] = max((int)$cats[$x['cat']]['seq'], (int)preg_replace('/\\D/', '', $x['code']));
+    foreach ($r['products'] as $x) {
+        if (in_array($x['code'], $have, true) || !isset($cats[$x['cat']])) continue;
+        $cat = &$cats[$x['cat']]; $code = $x['code']; $has->execute([$code]);
+        if ($has->fetchColumn()) $code = $cat['prefix'] . '-' . ++$cat['seq']; unset($cat);
+        $p->execute([$code, $cats[$x['cat']]['id'], $x['name'], $x['name_en'], $x['desc'], $x['desc_en'], $x['featured'] ?? 0, date('Y-m-d H:i:s'), $x['trial_price']]); $pid = $d->lastInsertId();
+        foreach ($x['colors'] as $n => $k) { $c->execute([$pid, $k['name'], $k['name_en'], $k['hex'], $n]); $cid = $d->lastInsertId();
+            foreach ($k['files'] as $j => $f) { $im->execute([$pid, $cid, $f, $j]); foreach (["$f.webp", "s-$f.webp", "$f.jpg"] as $z) if (is_file($dir . 'ready/' . $z) && !is_file(PUB . '/uploads/' . $z)) (@link($dir . 'ready/' . $z, PUB . '/uploads/' . $z) || @copy($dir . 'ready/' . $z, PUB . '/uploads/' . $z)); } }
+        $have[] = $x['code'];
+    }
+    $u = $d->prepare('UPDATE categories SET seq = ? WHERE id = ?'); foreach ($cats as $k) $u->execute([$k['seq'], $k['id']]);
+    foreach (['ready' => $ver, 'ready_codes' => json_encode($have)] as $k => $v) { $d->prepare('DELETE FROM settings WHERE k = ?')->execute([$k]); $d->prepare('INSERT INTO settings (k, v) VALUES (?, ?)')->execute([$k, $v]); }
+    $d->commit(); if (function_exists('cache_clear')) cache_clear();
 }
 function create_all(PDO $d): void {
     $my = $d->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql';

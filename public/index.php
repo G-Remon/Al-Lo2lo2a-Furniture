@@ -31,7 +31,10 @@ if ($path === '/offers') {
 if ($path === '/custom') view('custom', ['title' => t('نفّذ تصميمك', 'Build your own design')]);
 if (preg_match('~^/p/([A-Za-z]{1,4}-\d+)$~', $path, $m)) {
     $p = row(P_SELECT . 'WHERE p.code = ? AND p.visible = 1 AND c.visible = 1', [strtoupper($m[1])]) ?? not_found();
-    view('product', ['title' => tr($p, 'name') . ' ' . $p['code'], 'p' => $p, 'img' => $p['cover'] ? '/uploads/' . $p['cover'] . '.jpg' : ($p['cimage'] ?: '/assets/img/share.jpg'), 'desc' => trim(price_text($p) . '. ' . mb_substr(tr($p, 'description'), 0, 140)), 'images' => rows('SELECT * FROM images WHERE product_id = ? ORDER BY sort, id', [$p['id']]),
+    $colors = rows('SELECT * FROM colors WHERE product_id = ? ORDER BY sort, id', [$p['id']]); $all = rows('SELECT * FROM images WHERE product_id = ? ORDER BY sort, id', [$p['id']]);
+    $by = []; foreach ($all as $i) $by[$i['color_id']][] = $i; $colors = array_values(array_filter($colors, fn($k) => !empty($by[$k['id']])));
+    $on = $colors ? (array_values(array_filter($colors, fn($k) => $k['id'] == ($_GET['c'] ?? 0)))[0] ?? $colors[0]) : null; $images = $on ? $by[$on['id']] : $all; if ($images) $p['cover'] = $images[0]['file'];
+    view('product', ['title' => tr($p, 'name') . ' ' . $p['code'], 'p' => $p, 'img' => $p['cover'] ? '/uploads/' . $p['cover'] . '.jpg' : ($p['cimage'] ?: '/assets/img/share.jpg'), 'desc' => trim(price_text($p) . '. ' . mb_substr(tr($p, 'description'), 0, 140)), 'images' => $images, 'colors' => $colors, 'on' => $on, 'by' => $by,
         'more' => rows(P_SELECT . 'WHERE p.visible = 1 AND p.category_id = ? AND p.id <> ? ORDER BY p.id DESC LIMIT 4', [$p['category_id'], $p['id']])]);
 }
 if ($path === '/products' || preg_match('~^/c/([a-z0-9-]+)$~', $path, $m)) {

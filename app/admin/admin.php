@@ -62,7 +62,7 @@ if ($at === '') {
     $d = fn(int $n) => date('Y-m-d', strtotime("-$n days")); $sum = fn(string $k, int $n) => (int)(row('SELECT SUM(n) s FROM stats WHERE kind = ? AND day > ?', [$k, $d($n)])['s'] ?? 0);
     $by = array_column(rows("SELECT day, SUM(n) s FROM stats WHERE kind = 'wa' AND day > ? GROUP BY day", [$d(14)]), 's', 'day'); $days = []; for ($i = 13; $i >= 0; $i--) $days[$d($i)] = (int)($by[$d($i)] ?? 0);
     screen('home', ['tab' => 'home', 'visit' => $sum('visit', 7), 'waN' => $sum('wa', 7), 'call' => $sum('call', 7), 'days' => $days, 'draft' => row('SELECT COUNT(*) n FROM products WHERE visible = 1 AND (price IS NULL OR price_draft = 1)')['n'], 'total' => row('SELECT COUNT(*) n FROM products WHERE visible = 1')['n'],
-        'top' => rows("SELECT p.id, p.name, p.code, SUM(CASE WHEN s.kind = 'wa' THEN s.n ELSE 0 END) w, SUM(CASE WHEN s.kind = 'view' THEN s.n ELSE 0 END) v, (SELECT file FROM images i WHERE i.product_id = p.id ORDER BY i.sort, i.id LIMIT 1) cover FROM stats s JOIN products p ON p.id = s.product_id WHERE s.day > ? GROUP BY p.id, p.name, p.code ORDER BY w DESC, v DESC LIMIT 6", [$d(30)])]);
+        'top' => rows("SELECT p.id, p.name, p.code, SUM(CASE WHEN s.kind = 'wa' THEN s.n ELSE 0 END) w, SUM(CASE WHEN s.kind = 'view' THEN s.n ELSE 0 END) v, " . COVER . " cover FROM stats s JOIN products p ON p.id = s.product_id WHERE s.day > ? GROUP BY p.id, p.name, p.code ORDER BY w DESC, v DESC LIMIT 6", [$d(30)])]);
 }
 if ($at === 'prices') {
     if ($post) {
@@ -88,7 +88,12 @@ if (preg_match('~^product/(new|\d+)$~', $at, $m)) {
             if ($x[1] === 'del') { q('DELETE FROM images WHERE id = ?', [$i['id']]); drop_image($i['file']); } else { q('UPDATE images SET sort = sort + 1 WHERE product_id = ?', [$p['id']]); q('UPDATE images SET sort = 0 WHERE id = ?', [$i['id']]); }
             flash($x[1] === 'del' ? 'الصورة اتمسحت.' : 'بقت صورة الغلاف.'); go('/admin/product/' . $p['id']);
         }
-        if ($p && $do === 'delete') { $im = rows('SELECT file FROM images WHERE product_id = ?', [$p['id']]); q('DELETE FROM images WHERE product_id = ?', [$p['id']]); q('DELETE FROM products WHERE id = ?', [$p['id']]); foreach ($im as $i) drop_image($i['file']); flash('المنتج اتمسح.'); go('/admin/products'); }
+        if ($p && preg_match('/^(colmain|coldel):(\d+)$/', $do, $x) && ($k = row('SELECT * FROM colors WHERE id = ? AND product_id = ?', [(int)$x[2], $p['id']]))) {
+            if ($x[1] === 'coldel') { $im = rows('SELECT * FROM images WHERE color_id = ?', [$k['id']]); q('DELETE FROM images WHERE color_id = ?', [$k['id']]); q('DELETE FROM colors WHERE id = ?', [$k['id']]); foreach ($im as $i) drop_image($i['file']); $min = row('SELECT MIN(sort) n FROM colors WHERE product_id = ?', [$p['id']])['n']; if ($min) q('UPDATE colors SET sort = sort - ? WHERE product_id = ?', [(int)$min, $p['id']]); }
+            else { q('UPDATE colors SET sort = sort + 1 WHERE product_id = ?', [$p['id']]); q('UPDATE colors SET sort = 0 WHERE id = ?', [$k['id']]); }
+            flash($x[1] === 'coldel' ? 'اللون اتمسح بصوره.' : 'بقى اللون الأساسي.'); go('/admin/product/' . $p['id']);
+        }
+        if ($p && $do === 'delete') { $im = rows('SELECT file FROM images WHERE product_id = ?', [$p['id']]); q('DELETE FROM images WHERE product_id = ?', [$p['id']]); q('DELETE FROM colors WHERE product_id = ?', [$p['id']]); q('DELETE FROM products WHERE id = ?', [$p['id']]); foreach ($im as $i) drop_image($i['file']); flash('المنتج اتمسح.'); go('/admin/products'); }
         if ($p && $do === 'copy') { db()->beginTransaction(); q('UPDATE categories SET seq = seq + 1 WHERE id = ?', [$p['category_id']]); $c = row('SELECT * FROM categories WHERE id = ?', [$p['category_id']]); q('INSERT INTO products (name_en, desc_en, dims_en, material_en, category_id, name, price, old_price, price_from, price_draft, dims, material, description, featured, visible, code, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,0,0,?,?)', [$p['name_en'], $p['desc_en'], $p['dims_en'], $p['material_en'], $p['category_id'], $p['name'], $p['price'], $p['old_price'], $p['price_from'], $p['price_draft'], $p['dims'], $p['material'], $p['description'], $c['prefix'] . '-' . $c['seq'], date('Y-m-d H:i:s')]); $id = db()->lastInsertId(); db()->commit(); flash('اتعملت نسخة مخفية بكود ' . $c['prefix'] . '-' . $c['seq'] . '. غيّر الاسم والصور واظهرها.'); go('/admin/product/' . $id); }
         $cat = row('SELECT * FROM categories WHERE id = ?', [(int)($_POST['category_id'] ?? 0)]); $name = txt('name');
         if (!$cat || $name === '') { flash('اكتب اسم المنتج واختار القسم.'); go('/admin/product/' . $m[1]); }
@@ -102,9 +107,14 @@ if (preg_match('~^product/(new|\d+)$~', $at, $m)) {
         q('UPDATE products SET name_en = ?, desc_en = ?, dims_en = ?, material_en = ? WHERE id = ?', [txt('name_en'), txt('desc_en', 1500), txt('dims_en'), txt('material_en'), $id]);
         $bad = 0; $n = (int)(row('SELECT MAX(sort) n FROM images WHERE product_id = ?', [$id])['n'] ?? 0);
         foreach (files('photos') as $t) { if ($f = save_image($t)) q('INSERT INTO images (product_id, file, sort) VALUES (?, ?, ?)', [$id, $f, ++$n]); else $bad++; }
+        if (($cn = txt('cname', 60)) !== '') { // لون جديد بصوره
+            $hex = preg_match('/^#[0-9a-f]{6}$/i', $_POST['chex'] ?? '') ? $_POST['chex'] : '#cccccc'; $s = row('SELECT MAX(sort) n FROM colors WHERE product_id = ?', [$id])['n'];
+            q('INSERT INTO colors (product_id, name, name_en, hex, sort) VALUES (?, ?, ?, ?, ?)', [$id, $cn, txt('cname_en', 60), $hex, $s === null ? 0 : $s + 1]); $cid = db()->lastInsertId();
+            foreach (files('cphotos') as $j => $t) { if ($f = save_image($t)) q('INSERT INTO images (product_id, color_id, file, sort) VALUES (?, ?, ?, ?)', [$id, $cid, $f, $j]); else $bad++; }
+        }
         flash(($p ? 'اتحفظ.' : "المنتج اتضاف بكود $code.") . ($bad ? " $bad صورة ما اترفعتش: لازم JPG أو PNG أو WebP." : '')); go('/admin/product/' . $id);
     }
-    screen('product', ['tab' => 'products', 'p' => $p, 'cats' => categories(true), 'images' => $p ? rows('SELECT * FROM images WHERE product_id = ? ORDER BY sort, id', [$p['id']]) : []]);
+    screen('product', ['tab' => 'products', 'p' => $p, 'cats' => categories(true), 'images' => $p ? rows('SELECT * FROM images WHERE product_id = ? AND color_id = 0 ORDER BY sort, id', [$p['id']]) : [], 'colors' => $p ? rows('SELECT * FROM colors WHERE product_id = ? ORDER BY sort, id', [$p['id']]) : []]);
 }
 if ($at === 'categories') {
     if ($post) {

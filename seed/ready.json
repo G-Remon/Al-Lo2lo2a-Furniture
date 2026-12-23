@@ -1,0 +1,1985 @@
+{
+ "version": "corners-1",
+ "products": [
+  {
+   "code": "CR-101",
+   "cat": "corners",
+   "name": "ركنة سوفت بمساند دراع",
+   "name_en": "Soft corner sofa with pillow arms",
+   "desc": "ركنة واطية وعميقة بقعدة سوفت مدوّرة، ومساند دراع زي المخدة، ومخدات ضهر كبيرة سايبة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A low, deep corner sofa with soft rounded seats, pillow arms and large loose back cushions. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "كافيه فاتح",
+     "name_en": "Light coffee",
+     "hex": "#8d7a68",
+     "files": [
+      "prcr101c0s1",
+      "prcr101c0s2",
+      "prcr101c0s3",
+      "prcr101c0s4",
+      "prcr101c0s5",
+      "prcr101c0s6",
+      "prcr101c0s7",
+      "prcr101c0s8"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#baaa94",
+     "files": [
+      "prcr101c1s1",
+      "prcr101c1s2",
+      "prcr101c1s3",
+      "prcr101c1s4",
+      "prcr101c1s5",
+      "prcr101c1s6",
+      "prcr101c1s7",
+      "prcr101c1s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr101c2s1",
+      "prcr101c2s2",
+      "prcr101c2s3",
+      "prcr101c2s4",
+      "prcr101c2s5",
+      "prcr101c2s6",
+      "prcr101c2s7",
+      "prcr101c2s8"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#424144",
+     "files": [
+      "prcr101c3s1",
+      "prcr101c3s2",
+      "prcr101c3s3",
+      "prcr101c3s4",
+      "prcr101c3s5",
+      "prcr101c3s6",
+      "prcr101c3s7",
+      "prcr101c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr101c4s1",
+      "prcr101c4s2",
+      "prcr101c4s3",
+      "prcr101c4s4",
+      "prcr101c4s5",
+      "prcr101c4s6",
+      "prcr101c4s7",
+      "prcr101c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr101c5s1",
+      "prcr101c5s2",
+      "prcr101c5s3",
+      "prcr101c5s4",
+      "prcr101c5s5",
+      "prcr101c5s6",
+      "prcr101c5s7",
+      "prcr101c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr101c6s1",
+      "prcr101c6s2",
+      "prcr101c6s3",
+      "prcr101c6s4",
+      "prcr101c6s5",
+      "prcr101c6s6",
+      "prcr101c6s7",
+      "prcr101c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr101c7s1",
+      "prcr101c7s2",
+      "prcr101c7s3",
+      "prcr101c7s4",
+      "prcr101c7s5",
+      "prcr101c7s6",
+      "prcr101c7s7",
+      "prcr101c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-102",
+   "cat": "corners",
+   "name": "ركنة سرير بجنب خشب",
+   "name_en": "Sofa bed corner with wood side",
+   "desc": "ركنة بتتفتح سرير من درج أمامي، بضهر مقسوم رولات ودراع منحني وشه الخارجي خشب. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A corner sofa with a pull-out bed, rolled back cushions and a curved arm with a wood outer panel. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "بيج منقوش",
+     "name_en": "Textured beige",
+     "hex": "#aa9b8e",
+     "files": [
+      "prcr102c0s1",
+      "prcr102c0s2",
+      "prcr102c0s3",
+      "prcr102c0s4",
+      "prcr102c0s5",
+      "prcr102c0s6",
+      "prcr102c0s7",
+      "prcr102c0s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr102c1s1",
+      "prcr102c1s2",
+      "prcr102c1s3",
+      "prcr102c1s4",
+      "prcr102c1s5",
+      "prcr102c1s6",
+      "prcr102c1s7",
+      "prcr102c1s8"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#424144",
+     "files": [
+      "prcr102c2s1",
+      "prcr102c2s2",
+      "prcr102c2s3",
+      "prcr102c2s4",
+      "prcr102c2s5",
+      "prcr102c2s6",
+      "prcr102c2s7",
+      "prcr102c2s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr102c3s1",
+      "prcr102c3s2",
+      "prcr102c3s3",
+      "prcr102c3s4",
+      "prcr102c3s5",
+      "prcr102c3s6",
+      "prcr102c3s7",
+      "prcr102c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr102c4s1",
+      "prcr102c4s2",
+      "prcr102c4s3",
+      "prcr102c4s4",
+      "prcr102c4s5",
+      "prcr102c4s6",
+      "prcr102c4s7",
+      "prcr102c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr102c5s1",
+      "prcr102c5s2",
+      "prcr102c5s3",
+      "prcr102c5s4",
+      "prcr102c5s5",
+      "prcr102c5s6",
+      "prcr102c5s7",
+      "prcr102c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr102c6s1",
+      "prcr102c6s2",
+      "prcr102c6s3",
+      "prcr102c6s4",
+      "prcr102c6s5",
+      "prcr102c6s6",
+      "prcr102c6s7",
+      "prcr102c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr102c7s1",
+      "prcr102c7s2",
+      "prcr102c7s3",
+      "prcr102c7s4",
+      "prcr102c7s5",
+      "prcr102c7s6",
+      "prcr102c7s7",
+      "prcr102c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-103",
+   "cat": "corners",
+   "name": "ركنة سرير وسحارة تويد",
+   "name_en": "Tweed sofa bed corner with storage",
+   "desc": "شيزلونج طويل تحته سحارة، ودرج بيتفتح سرير، وقماش تويد منسوج بمخدات ضهر كبيرة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A long chaise with storage, a pull-out bed, and woven tweed with large back cushions. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بيج مشجر",
+     "name_en": "Woven beige",
+     "hex": "#a89786",
+     "files": [
+      "prcr103c0s1",
+      "prcr103c0s2",
+      "prcr103c0s3",
+      "prcr103c0s4",
+      "prcr103c0s5",
+      "prcr103c0s6",
+      "prcr103c0s7",
+      "prcr103c0s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr103c1s1",
+      "prcr103c1s2",
+      "prcr103c1s3",
+      "prcr103c1s4",
+      "prcr103c1s5",
+      "prcr103c1s6",
+      "prcr103c1s7",
+      "prcr103c1s8"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#424144",
+     "files": [
+      "prcr103c2s1",
+      "prcr103c2s2",
+      "prcr103c2s3",
+      "prcr103c2s4",
+      "prcr103c2s5",
+      "prcr103c2s6",
+      "prcr103c2s7",
+      "prcr103c2s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr103c3s1",
+      "prcr103c3s2",
+      "prcr103c3s3",
+      "prcr103c3s4",
+      "prcr103c3s5",
+      "prcr103c3s6",
+      "prcr103c3s7",
+      "prcr103c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr103c4s1",
+      "prcr103c4s2",
+      "prcr103c4s3",
+      "prcr103c4s4",
+      "prcr103c4s5",
+      "prcr103c4s6",
+      "prcr103c4s7",
+      "prcr103c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr103c5s1",
+      "prcr103c5s2",
+      "prcr103c5s3",
+      "prcr103c5s4",
+      "prcr103c5s5",
+      "prcr103c5s6",
+      "prcr103c5s7",
+      "prcr103c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr103c6s1",
+      "prcr103c6s2",
+      "prcr103c6s3",
+      "prcr103c6s4",
+      "prcr103c6s5",
+      "prcr103c6s6",
+      "prcr103c6s7",
+      "prcr103c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr103c7s1",
+      "prcr103c7s2",
+      "prcr103c7s3",
+      "prcr103c7s4",
+      "prcr103c7s5",
+      "prcr103c7s6",
+      "prcr103c7s7",
+      "prcr103c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-104",
+   "cat": "corners",
+   "name": "ركنة مكعبات مودرن",
+   "name_en": "Modern block corner sofa",
+   "desc": "ركنة مودرن بمكعبات سوفت كبيرة وخياطة بارزة، ودراع عريض فيه وش أسود. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A modern corner sofa in large soft blocks with defined seams and a wide arm with a black inset. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "بيج جملي",
+     "name_en": "Camel beige",
+     "hex": "#98836d",
+     "files": [
+      "prcr104c0s1",
+      "prcr104c0s2",
+      "prcr104c0s3",
+      "prcr104c0s4",
+      "prcr104c0s5",
+      "prcr104c0s6",
+      "prcr104c0s7",
+      "prcr104c0s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr104c1s1",
+      "prcr104c1s2",
+      "prcr104c1s3",
+      "prcr104c1s4",
+      "prcr104c1s5",
+      "prcr104c1s6",
+      "prcr104c1s7",
+      "prcr104c1s8"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#424144",
+     "files": [
+      "prcr104c2s1",
+      "prcr104c2s2",
+      "prcr104c2s3",
+      "prcr104c2s4",
+      "prcr104c2s5",
+      "prcr104c2s6",
+      "prcr104c2s7",
+      "prcr104c2s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr104c3s1",
+      "prcr104c3s2",
+      "prcr104c3s3",
+      "prcr104c3s4",
+      "prcr104c3s5",
+      "prcr104c3s6",
+      "prcr104c3s7",
+      "prcr104c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr104c4s1",
+      "prcr104c4s2",
+      "prcr104c4s3",
+      "prcr104c4s4",
+      "prcr104c4s5",
+      "prcr104c4s6",
+      "prcr104c4s7",
+      "prcr104c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr104c5s1",
+      "prcr104c5s2",
+      "prcr104c5s3",
+      "prcr104c5s4",
+      "prcr104c5s5",
+      "prcr104c5s6",
+      "prcr104c5s7",
+      "prcr104c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr104c6s1",
+      "prcr104c6s2",
+      "prcr104c6s3",
+      "prcr104c6s4",
+      "prcr104c6s5",
+      "prcr104c6s6",
+      "prcr104c6s7",
+      "prcr104c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr104c7s1",
+      "prcr104c7s2",
+      "prcr104c7s3",
+      "prcr104c7s4",
+      "prcr104c7s5",
+      "prcr104c7s6",
+      "prcr104c7s7",
+      "prcr104c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-105",
+   "cat": "corners",
+   "name": "ركنة سرير بكنار",
+   "name_en": "Flanged sofa bed corner",
+   "desc": "ركنة سرير وسحارة، بقعدة ومخدات ليها كنار داير، ودراع رفيع منحني. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A sofa bed corner with storage, flanged seats and cushions, and a slim curved arm. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بني",
+     "name_en": "Brown",
+     "hex": "#765e47",
+     "files": [
+      "prcr105c0s1",
+      "prcr105c0s2",
+      "prcr105c0s3",
+      "prcr105c0s4",
+      "prcr105c0s5",
+      "prcr105c0s6",
+      "prcr105c0s7",
+      "prcr105c0s8"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#baaa94",
+     "files": [
+      "prcr105c1s1",
+      "prcr105c1s2",
+      "prcr105c1s3",
+      "prcr105c1s4",
+      "prcr105c1s5",
+      "prcr105c1s6",
+      "prcr105c1s7",
+      "prcr105c1s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr105c2s1",
+      "prcr105c2s2",
+      "prcr105c2s3",
+      "prcr105c2s4",
+      "prcr105c2s5",
+      "prcr105c2s6",
+      "prcr105c2s7",
+      "prcr105c2s8"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#424144",
+     "files": [
+      "prcr105c3s1",
+      "prcr105c3s2",
+      "prcr105c3s3",
+      "prcr105c3s4",
+      "prcr105c3s5",
+      "prcr105c3s6",
+      "prcr105c3s7",
+      "prcr105c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr105c4s1",
+      "prcr105c4s2",
+      "prcr105c4s3",
+      "prcr105c4s4",
+      "prcr105c4s5",
+      "prcr105c4s6",
+      "prcr105c4s7",
+      "prcr105c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr105c5s1",
+      "prcr105c5s2",
+      "prcr105c5s3",
+      "prcr105c5s4",
+      "prcr105c5s5",
+      "prcr105c5s6",
+      "prcr105c5s7",
+      "prcr105c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr105c6s1",
+      "prcr105c6s2",
+      "prcr105c6s3",
+      "prcr105c6s4",
+      "prcr105c6s5",
+      "prcr105c6s6",
+      "prcr105c6s7",
+      "prcr105c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr105c7s1",
+      "prcr105c7s2",
+      "prcr105c7s3",
+      "prcr105c7s4",
+      "prcr105c7s5",
+      "prcr105c7s6",
+      "prcr105c7s7",
+      "prcr105c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-106",
+   "cat": "corners",
+   "name": "ركنة سرير بشيزلونج كبير",
+   "name_en": "Large chaise sofa bed corner",
+   "desc": "شيزلونج عريض تحته سحارة، ودرج بيتفتح سرير، وقماش ناعم زي القطيفة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A wide chaise with storage, a pull-out bed and smooth velvet-feel fabric. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "رمادي",
+     "name_en": "Grey",
+     "hex": "#595b5e",
+     "files": [
+      "prcr106c0s1",
+      "prcr106c0s2",
+      "prcr106c0s3",
+      "prcr106c0s4",
+      "prcr106c0s5",
+      "prcr106c0s6",
+      "prcr106c0s7",
+      "prcr106c0s8"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#baaa94",
+     "files": [
+      "prcr106c1s1",
+      "prcr106c1s2",
+      "prcr106c1s3",
+      "prcr106c1s4",
+      "prcr106c1s5",
+      "prcr106c1s6",
+      "prcr106c1s7",
+      "prcr106c1s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr106c2s1",
+      "prcr106c2s2",
+      "prcr106c2s3",
+      "prcr106c2s4",
+      "prcr106c2s5",
+      "prcr106c2s6",
+      "prcr106c2s7",
+      "prcr106c2s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr106c3s1",
+      "prcr106c3s2",
+      "prcr106c3s3",
+      "prcr106c3s4",
+      "prcr106c3s5",
+      "prcr106c3s6",
+      "prcr106c3s7",
+      "prcr106c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr106c4s1",
+      "prcr106c4s2",
+      "prcr106c4s3",
+      "prcr106c4s4",
+      "prcr106c4s5",
+      "prcr106c4s6",
+      "prcr106c4s7",
+      "prcr106c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr106c5s1",
+      "prcr106c5s2",
+      "prcr106c5s3",
+      "prcr106c5s4",
+      "prcr106c5s5",
+      "prcr106c5s6",
+      "prcr106c5s7",
+      "prcr106c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr106c6s1",
+      "prcr106c6s2",
+      "prcr106c6s3",
+      "prcr106c6s4",
+      "prcr106c6s5",
+      "prcr106c6s6",
+      "prcr106c6s7",
+      "prcr106c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr106c7s1",
+      "prcr106c7s2",
+      "prcr106c7s3",
+      "prcr106c7s4",
+      "prcr106c7s5",
+      "prcr106c7s6",
+      "prcr106c7s7",
+      "prcr106c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-107",
+   "cat": "corners",
+   "name": "ركنة بكونسول وحامل أكواب",
+   "name_en": "Corner sofa with console and cup holders",
+   "desc": "ركنة بقعدة مربعات، وكونسول خشب في النص بحامل أكواب ورف، ومساند راس. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A square-tufted corner sofa with a wood centre console, cup holders, shelf and headrests. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "رمادي فحمي",
+     "name_en": "Charcoal grey",
+     "hex": "#545150",
+     "files": [
+      "prcr107c0s1",
+      "prcr107c0s2",
+      "prcr107c0s3",
+      "prcr107c0s4",
+      "prcr107c0s5",
+      "prcr107c0s6",
+      "prcr107c0s7",
+      "prcr107c0s8"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#baaa94",
+     "files": [
+      "prcr107c1s1",
+      "prcr107c1s2",
+      "prcr107c1s3",
+      "prcr107c1s4",
+      "prcr107c1s5",
+      "prcr107c1s6",
+      "prcr107c1s7",
+      "prcr107c1s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr107c2s1",
+      "prcr107c2s2",
+      "prcr107c2s3",
+      "prcr107c2s4",
+      "prcr107c2s5",
+      "prcr107c2s6",
+      "prcr107c2s7",
+      "prcr107c2s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr107c3s1",
+      "prcr107c3s2",
+      "prcr107c3s3",
+      "prcr107c3s4",
+      "prcr107c3s5",
+      "prcr107c3s6",
+      "prcr107c3s7",
+      "prcr107c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr107c4s1",
+      "prcr107c4s2",
+      "prcr107c4s3",
+      "prcr107c4s4",
+      "prcr107c4s5",
+      "prcr107c4s6",
+      "prcr107c4s7",
+      "prcr107c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr107c5s1",
+      "prcr107c5s2",
+      "prcr107c5s3",
+      "prcr107c5s4",
+      "prcr107c5s5",
+      "prcr107c5s6",
+      "prcr107c5s7",
+      "prcr107c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr107c6s1",
+      "prcr107c6s2",
+      "prcr107c6s3",
+      "prcr107c6s4",
+      "prcr107c6s5",
+      "prcr107c6s6",
+      "prcr107c6s7",
+      "prcr107c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr107c7s1",
+      "prcr107c7s2",
+      "prcr107c7s3",
+      "prcr107c7s4",
+      "prcr107c7s5",
+      "prcr107c7s6",
+      "prcr107c7s7",
+      "prcr107c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-108",
+   "cat": "corners",
+   "name": "ركنة وحدات بترابيزات جانبية",
+   "name_en": "Modular corner with side tables",
+   "desc": "ركنة من وحدات منفصلة، بترابيزة جانبية خشب في كل طرف ووحدة بني غامق في النص. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A modular corner sofa with a wood-topped side table at each end and a dark brown centre unit. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بيج زيتوني",
+     "name_en": "Olive beige",
+     "hex": "#a09683",
+     "files": [
+      "prcr108c0s1",
+      "prcr108c0s2",
+      "prcr108c0s3",
+      "prcr108c0s4",
+      "prcr108c0s5",
+      "prcr108c0s6",
+      "prcr108c0s7",
+      "prcr108c0s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr108c1s1",
+      "prcr108c1s2",
+      "prcr108c1s3",
+      "prcr108c1s4",
+      "prcr108c1s5",
+      "prcr108c1s6",
+      "prcr108c1s7",
+      "prcr108c1s8"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#424144",
+     "files": [
+      "prcr108c2s1",
+      "prcr108c2s2",
+      "prcr108c2s3",
+      "prcr108c2s4",
+      "prcr108c2s5",
+      "prcr108c2s6",
+      "prcr108c2s7",
+      "prcr108c2s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr108c3s1",
+      "prcr108c3s2",
+      "prcr108c3s3",
+      "prcr108c3s4",
+      "prcr108c3s5",
+      "prcr108c3s6",
+      "prcr108c3s7",
+      "prcr108c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr108c4s1",
+      "prcr108c4s2",
+      "prcr108c4s3",
+      "prcr108c4s4",
+      "prcr108c4s5",
+      "prcr108c4s6",
+      "prcr108c4s7",
+      "prcr108c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr108c5s1",
+      "prcr108c5s2",
+      "prcr108c5s3",
+      "prcr108c5s4",
+      "prcr108c5s5",
+      "prcr108c5s6",
+      "prcr108c5s7",
+      "prcr108c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr108c6s1",
+      "prcr108c6s2",
+      "prcr108c6s3",
+      "prcr108c6s4",
+      "prcr108c6s5",
+      "prcr108c6s6",
+      "prcr108c6s7",
+      "prcr108c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr108c7s1",
+      "prcr108c7s2",
+      "prcr108c7s3",
+      "prcr108c7s4",
+      "prcr108c7s5",
+      "prcr108c7s6",
+      "prcr108c7s7",
+      "prcr108c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-109",
+   "cat": "corners",
+   "name": "ركنة كيرف بلونين",
+   "name_en": "Two-tone curved corner sofa",
+   "desc": "ركنة بخطوط مدوّرة، وقاعدة وجنب كحلي، وترابيزات صغيرة مدوّرة جوه القعدة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A curved corner sofa with a navy base and side, and small round tables built into the seating. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "أوف وايت",
+     "name_en": "Off-white",
+     "hex": "#beb4a6",
+     "files": [
+      "prcr109c0s1",
+      "prcr109c0s2",
+      "prcr109c0s3",
+      "prcr109c0s4",
+      "prcr109c0s5",
+      "prcr109c0s6",
+      "prcr109c0s7",
+      "prcr109c0s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr109c1s1",
+      "prcr109c1s2",
+      "prcr109c1s3",
+      "prcr109c1s4",
+      "prcr109c1s5",
+      "prcr109c1s6",
+      "prcr109c1s7",
+      "prcr109c1s8"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#424144",
+     "files": [
+      "prcr109c2s1",
+      "prcr109c2s2",
+      "prcr109c2s3",
+      "prcr109c2s4",
+      "prcr109c2s5",
+      "prcr109c2s6",
+      "prcr109c2s7",
+      "prcr109c2s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr109c3s1",
+      "prcr109c3s2",
+      "prcr109c3s3",
+      "prcr109c3s4",
+      "prcr109c3s5",
+      "prcr109c3s6",
+      "prcr109c3s7",
+      "prcr109c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr109c4s1",
+      "prcr109c4s2",
+      "prcr109c4s3",
+      "prcr109c4s4",
+      "prcr109c4s5",
+      "prcr109c4s6",
+      "prcr109c4s7",
+      "prcr109c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr109c5s1",
+      "prcr109c5s2",
+      "prcr109c5s3",
+      "prcr109c5s4",
+      "prcr109c5s5",
+      "prcr109c5s6",
+      "prcr109c5s7",
+      "prcr109c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr109c6s1",
+      "prcr109c6s2",
+      "prcr109c6s3",
+      "prcr109c6s4",
+      "prcr109c6s5",
+      "prcr109c6s6",
+      "prcr109c6s7",
+      "prcr109c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr109c7s1",
+      "prcr109c7s2",
+      "prcr109c7s3",
+      "prcr109c7s4",
+      "prcr109c7s5",
+      "prcr109c7s6",
+      "prcr109c7s7",
+      "prcr109c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-110",
+   "cat": "corners",
+   "name": "ركنة سوفت بشيزلونج يمين",
+   "name_en": "Soft corner sofa, right chaise",
+   "desc": "ركنة بسيطة بقعدة سميكة ومخدات ضهر كبيرة، وشيزلونج مفتوح على اليمين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A simple corner sofa with thick seats, large back cushions and an open chaise on the right. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "أزرق بترولي",
+     "name_en": "Petrol blue",
+     "hex": "#425a69",
+     "files": [
+      "prcr110c0s1",
+      "prcr110c0s2",
+      "prcr110c0s3",
+      "prcr110c0s4",
+      "prcr110c0s5",
+      "prcr110c0s6",
+      "prcr110c0s7",
+      "prcr110c0s8"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#baaa94",
+     "files": [
+      "prcr110c1s1",
+      "prcr110c1s2",
+      "prcr110c1s3",
+      "prcr110c1s4",
+      "prcr110c1s5",
+      "prcr110c1s6",
+      "prcr110c1s7",
+      "prcr110c1s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr110c2s1",
+      "prcr110c2s2",
+      "prcr110c2s3",
+      "prcr110c2s4",
+      "prcr110c2s5",
+      "prcr110c2s6",
+      "prcr110c2s7",
+      "prcr110c2s8"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#424144",
+     "files": [
+      "prcr110c3s1",
+      "prcr110c3s2",
+      "prcr110c3s3",
+      "prcr110c3s4",
+      "prcr110c3s5",
+      "prcr110c3s6",
+      "prcr110c3s7",
+      "prcr110c3s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr110c4s1",
+      "prcr110c4s2",
+      "prcr110c4s3",
+      "prcr110c4s4",
+      "prcr110c4s5",
+      "prcr110c4s6",
+      "prcr110c4s7",
+      "prcr110c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr110c5s1",
+      "prcr110c5s2",
+      "prcr110c5s3",
+      "prcr110c5s4",
+      "prcr110c5s5",
+      "prcr110c5s6",
+      "prcr110c5s7",
+      "prcr110c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr110c6s1",
+      "prcr110c6s2",
+      "prcr110c6s3",
+      "prcr110c6s4",
+      "prcr110c6s5",
+      "prcr110c6s6",
+      "prcr110c6s7",
+      "prcr110c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr110c7s1",
+      "prcr110c7s2",
+      "prcr110c7s3",
+      "prcr110c7s4",
+      "prcr110c7s5",
+      "prcr110c7s6",
+      "prcr110c7s7",
+      "prcr110c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-111",
+   "cat": "corners",
+   "name": "ركنة حرف L كبيرة",
+   "name_en": "Large L-shaped corner sofa",
+   "desc": "ركنة كبيرة بقعدة عريضة على الناحيتين، ومخدات ضهر سايبة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A large corner sofa with wide seating on both sides and loose back cushions. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بيج رمادي",
+     "name_en": "Grey beige",
+     "hex": "#9e9286",
+     "files": [
+      "prcr111c0s1",
+      "prcr111c0s2",
+      "prcr111c0s3",
+      "prcr111c0s4",
+      "prcr111c0s5",
+      "prcr111c0s6",
+      "prcr111c0s7",
+      "prcr111c0s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr111c1s1",
+      "prcr111c1s2",
+      "prcr111c1s3",
+      "prcr111c1s4",
+      "prcr111c1s5",
+      "prcr111c1s6",
+      "prcr111c1s7",
+      "prcr111c1s8"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#424144",
+     "files": [
+      "prcr111c2s1",
+      "prcr111c2s2",
+      "prcr111c2s3",
+      "prcr111c2s4",
+      "prcr111c2s5",
+      "prcr111c2s6",
+      "prcr111c2s7",
+      "prcr111c2s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr111c3s1",
+      "prcr111c3s2",
+      "prcr111c3s3",
+      "prcr111c3s4",
+      "prcr111c3s5",
+      "prcr111c3s6",
+      "prcr111c3s7",
+      "prcr111c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr111c4s1",
+      "prcr111c4s2",
+      "prcr111c4s3",
+      "prcr111c4s4",
+      "prcr111c4s5",
+      "prcr111c4s6",
+      "prcr111c4s7",
+      "prcr111c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr111c5s1",
+      "prcr111c5s2",
+      "prcr111c5s3",
+      "prcr111c5s4",
+      "prcr111c5s5",
+      "prcr111c5s6",
+      "prcr111c5s7",
+      "prcr111c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr111c6s1",
+      "prcr111c6s2",
+      "prcr111c6s3",
+      "prcr111c6s4",
+      "prcr111c6s5",
+      "prcr111c6s6",
+      "prcr111c6s7",
+      "prcr111c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr111c7s1",
+      "prcr111c7s2",
+      "prcr111c7s3",
+      "prcr111c7s4",
+      "prcr111c7s5",
+      "prcr111c7s6",
+      "prcr111c7s7",
+      "prcr111c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-112",
+   "cat": "corners",
+   "name": "ركنة كابيتونيه مع بف",
+   "name_en": "Quilted corner sofa with pouf",
+   "desc": "ركنة سرير بمخدات ضهر كابيتونيه، ودراع مقسوم، ومعاها بف. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A sofa bed corner with quilted back cushions, a channelled arm and a matching pouf. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "جملي",
+     "name_en": "Camel",
+     "hex": "#a08d75",
+     "files": [
+      "prcr112c0s1",
+      "prcr112c0s2",
+      "prcr112c0s3",
+      "prcr112c0s4",
+      "prcr112c0s5",
+      "prcr112c0s6",
+      "prcr112c0s7",
+      "prcr112c0s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr112c1s1",
+      "prcr112c1s2",
+      "prcr112c1s3",
+      "prcr112c1s4",
+      "prcr112c1s5",
+      "prcr112c1s6",
+      "prcr112c1s7",
+      "prcr112c1s8"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#424144",
+     "files": [
+      "prcr112c2s1",
+      "prcr112c2s2",
+      "prcr112c2s3",
+      "prcr112c2s4",
+      "prcr112c2s5",
+      "prcr112c2s6",
+      "prcr112c2s7",
+      "prcr112c2s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr112c3s1",
+      "prcr112c3s2",
+      "prcr112c3s3",
+      "prcr112c3s4",
+      "prcr112c3s5",
+      "prcr112c3s6",
+      "prcr112c3s7",
+      "prcr112c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr112c4s1",
+      "prcr112c4s2",
+      "prcr112c4s3",
+      "prcr112c4s4",
+      "prcr112c4s5",
+      "prcr112c4s6",
+      "prcr112c4s7",
+      "prcr112c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr112c5s1",
+      "prcr112c5s2",
+      "prcr112c5s3",
+      "prcr112c5s4",
+      "prcr112c5s5",
+      "prcr112c5s6",
+      "prcr112c5s7",
+      "prcr112c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr112c6s1",
+      "prcr112c6s2",
+      "prcr112c6s3",
+      "prcr112c6s4",
+      "prcr112c6s5",
+      "prcr112c6s6",
+      "prcr112c6s7",
+      "prcr112c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr112c7s1",
+      "prcr112c7s2",
+      "prcr112c7s3",
+      "prcr112c7s4",
+      "prcr112c7s5",
+      "prcr112c7s6",
+      "prcr112c7s7",
+      "prcr112c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-113",
+   "cat": "corners",
+   "name": "كنبة سرير 3 مقاعد",
+   "name_en": "3-seat sofa bed",
+   "desc": "كنبة بتتفتح سرير، بدراع منحني ومخدات ضهر بخياطة متقاطعة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A three-seat sofa bed with curved arms and cross-stitched back cushions. The colour and size can be made to suit you.",
+   "trial_price": 14000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#4e4c4d",
+     "files": [
+      "prcr113c0s1",
+      "prcr113c0s2",
+      "prcr113c0s3",
+      "prcr113c0s4",
+      "prcr113c0s5",
+      "prcr113c0s6",
+      "prcr113c0s7",
+      "prcr113c0s8"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#baaa94",
+     "files": [
+      "prcr113c1s1",
+      "prcr113c1s2",
+      "prcr113c1s3",
+      "prcr113c1s4",
+      "prcr113c1s5",
+      "prcr113c1s6",
+      "prcr113c1s7",
+      "prcr113c1s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr113c2s1",
+      "prcr113c2s2",
+      "prcr113c2s3",
+      "prcr113c2s4",
+      "prcr113c2s5",
+      "prcr113c2s6",
+      "prcr113c2s7",
+      "prcr113c2s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr113c3s1",
+      "prcr113c3s2",
+      "prcr113c3s3",
+      "prcr113c3s4",
+      "prcr113c3s5",
+      "prcr113c3s6",
+      "prcr113c3s7",
+      "prcr113c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr113c4s1",
+      "prcr113c4s2",
+      "prcr113c4s3",
+      "prcr113c4s4",
+      "prcr113c4s5",
+      "prcr113c4s6",
+      "prcr113c4s7",
+      "prcr113c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr113c5s1",
+      "prcr113c5s2",
+      "prcr113c5s3",
+      "prcr113c5s4",
+      "prcr113c5s5",
+      "prcr113c5s6",
+      "prcr113c5s7",
+      "prcr113c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr113c6s1",
+      "prcr113c6s2",
+      "prcr113c6s3",
+      "prcr113c6s4",
+      "prcr113c6s5",
+      "prcr113c6s6",
+      "prcr113c6s7",
+      "prcr113c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr113c7s1",
+      "prcr113c7s2",
+      "prcr113c7s3",
+      "prcr113c7s4",
+      "prcr113c7s5",
+      "prcr113c7s6",
+      "prcr113c7s7",
+      "prcr113c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-114",
+   "cat": "corners",
+   "name": "ركنة سرير بضهر مضلّع",
+   "name_en": "Channel-back sofa bed corner",
+   "desc": "ركنة بضهر مضلّع، وشيزلونج عريض، وكونسول، وسرير بيتسحب، وبف. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A channel-back corner sofa with a wide chaise, console, pull-out bed and pouf. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "تاوب",
+     "name_en": "Taupe",
+     "hex": "#968576",
+     "files": [
+      "prcr114c0s1",
+      "prcr114c0s2",
+      "prcr114c0s3",
+      "prcr114c0s4",
+      "prcr114c0s5",
+      "prcr114c0s6",
+      "prcr114c0s7",
+      "prcr114c0s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr114c1s1",
+      "prcr114c1s2",
+      "prcr114c1s3",
+      "prcr114c1s4",
+      "prcr114c1s5",
+      "prcr114c1s6",
+      "prcr114c1s7",
+      "prcr114c1s8"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#424144",
+     "files": [
+      "prcr114c2s1",
+      "prcr114c2s2",
+      "prcr114c2s3",
+      "prcr114c2s4",
+      "prcr114c2s5",
+      "prcr114c2s6",
+      "prcr114c2s7",
+      "prcr114c2s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr114c3s1",
+      "prcr114c3s2",
+      "prcr114c3s3",
+      "prcr114c3s4",
+      "prcr114c3s5",
+      "prcr114c3s6",
+      "prcr114c3s7",
+      "prcr114c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr114c4s1",
+      "prcr114c4s2",
+      "prcr114c4s3",
+      "prcr114c4s4",
+      "prcr114c4s5",
+      "prcr114c4s6",
+      "prcr114c4s7",
+      "prcr114c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr114c5s1",
+      "prcr114c5s2",
+      "prcr114c5s3",
+      "prcr114c5s4",
+      "prcr114c5s5",
+      "prcr114c5s6",
+      "prcr114c5s7",
+      "prcr114c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr114c6s1",
+      "prcr114c6s2",
+      "prcr114c6s3",
+      "prcr114c6s4",
+      "prcr114c6s5",
+      "prcr114c6s6",
+      "prcr114c6s7",
+      "prcr114c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr114c7s1",
+      "prcr114c7s2",
+      "prcr114c7s3",
+      "prcr114c7s4",
+      "prcr114c7s5",
+      "prcr114c7s6",
+      "prcr114c7s7",
+      "prcr114c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-115",
+   "cat": "corners",
+   "name": "ركنة رول برجل معدن",
+   "name_en": "Roll corner sofa with metal legs",
+   "desc": "ركنة بضهر ودراع رول مدوّر، وحلقة دهبي على الدراع، ورجل معدن. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A corner sofa with rounded roll backs and arms, a gold ring on the arm and metal legs. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#b6a694",
+     "files": [
+      "prcr115c0s1",
+      "prcr115c0s2",
+      "prcr115c0s3",
+      "prcr115c0s4",
+      "prcr115c0s5",
+      "prcr115c0s6",
+      "prcr115c0s7",
+      "prcr115c0s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr115c1s1",
+      "prcr115c1s2",
+      "prcr115c1s3",
+      "prcr115c1s4",
+      "prcr115c1s5",
+      "prcr115c1s6",
+      "prcr115c1s7",
+      "prcr115c1s8"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#424144",
+     "files": [
+      "prcr115c2s1",
+      "prcr115c2s2",
+      "prcr115c2s3",
+      "prcr115c2s4",
+      "prcr115c2s5",
+      "prcr115c2s6",
+      "prcr115c2s7",
+      "prcr115c2s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr115c3s1",
+      "prcr115c3s2",
+      "prcr115c3s3",
+      "prcr115c3s4",
+      "prcr115c3s5",
+      "prcr115c3s6",
+      "prcr115c3s7",
+      "prcr115c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr115c4s1",
+      "prcr115c4s2",
+      "prcr115c4s3",
+      "prcr115c4s4",
+      "prcr115c4s5",
+      "prcr115c4s6",
+      "prcr115c4s7",
+      "prcr115c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr115c5s1",
+      "prcr115c5s2",
+      "prcr115c5s3",
+      "prcr115c5s4",
+      "prcr115c5s5",
+      "prcr115c5s6",
+      "prcr115c5s7",
+      "prcr115c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr115c6s1",
+      "prcr115c6s2",
+      "prcr115c6s3",
+      "prcr115c6s4",
+      "prcr115c6s5",
+      "prcr115c6s6",
+      "prcr115c6s7",
+      "prcr115c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr115c7s1",
+      "prcr115c7s2",
+      "prcr115c7s3",
+      "prcr115c7s4",
+      "prcr115c7s5",
+      "prcr115c7s6",
+      "prcr115c7s7",
+      "prcr115c7s8"
+     ]
+    }
+   ]
+  }
+ ]
+}

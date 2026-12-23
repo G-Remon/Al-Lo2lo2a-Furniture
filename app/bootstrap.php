@@ -59,11 +59,12 @@ function egp($n): string { return en() ? 'EGP ' . money($n) : money($n) . ' ج';
 function price_text(array $p): string { return priced($p) ? ($p['price_from'] ? t('يبدأ من ', 'From ') : '') . egp($p['price']) : t('اسأل عن السعر', 'Ask for price'); }
 function wa_number(): string { $d = preg_replace('/\D/', '', setting('whatsapp')); return str_starts_with($d, '0') ? '2' . $d : $d; }
 function wa(string $text): string { return 'https://wa.me/' . wa_number() . '?text=' . rawurlencode($text); }
-function wa_product(array $p): string {
+function wa_product(array $p, ?array $k = null): string {
     $l = [t('أهلاً، بسأل عن المنتج ده من الموقع:', 'Hello, I am asking about this product from your website:'), '*' . tr($p, 'name') . '*', t('الكود: ', 'Code: ') . $p['code'], t('السعر: ', 'Price: ') . price_text($p)];
+    if ($k) $l[] = t('اللون: ', 'Colour: ') . tr($k, 'name');
     if ($p['dims']) $l[] = t('المقاس: ', 'Size: ') . tr($p, 'dims');
     if ($p['material']) $l[] = t('الخامة: ', 'Material: ') . tr($p, 'material');
-    $l[] = url(u('/p/' . $p['code'])); // اللينك بيظهر معاه صورة المنتج كمعاينة في واتساب
+    $l[] = url(u('/p/' . $p['code'])) . ($k && $k['sort'] > 0 ? '?c=' . $k['id'] : ''); // اللينك بيظهر معاه صورة المنتج كمعاينة في واتساب
     return wa(implode("\n", $l));
 }
 function offer(): ?array {
@@ -74,7 +75,9 @@ function offer(): ?array {
         'days' => $end ? (int)(new DateTime('today'))->diff(new DateTime($end))->days + 1 : null];
 }
 function categories(bool $all = false): array { return rows('SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.visible = 1) n FROM categories c ' . ($all ? '' : 'WHERE c.visible = 1 ') . 'ORDER BY c.sort, c.id'); }
-const P_SELECT = 'SELECT p.*, c.name cname, c.name_en cname_en, c.slug cslug, c.image cimage, (SELECT file FROM images i WHERE i.product_id = p.id ORDER BY i.sort, i.id LIMIT 1) cover FROM products p JOIN categories c ON c.id = p.category_id ';
+/** الغلاف: أول صورة في أول لون */
+const COVER = '(SELECT i.file FROM images i LEFT JOIN colors k ON k.id = i.color_id WHERE i.product_id = p.id ORDER BY COALESCE(k.sort, -1), i.sort, i.id LIMIT 1)';
+const P_SELECT = 'SELECT p.*, c.name cname, c.name_en cname_en, c.slug cslug, c.image cimage, ' . COVER . ' cover FROM products p JOIN categories c ON c.id = p.category_id ';
 
 function view(string $name, array $v = []): never { extract($v); ob_start(); require __DIR__ . "/views/$name.php"; $body = ob_get_clean(); ob_start(); require __DIR__ . '/views/layout.php'; $html = ob_get_clean();
     if (!empty($GLOBALS['cache_to']) && http_response_code() === 200) { @mkdir(cache_dir(), 0700, true); $t = $GLOBALS['cache_to'] . getmypid(); if (@file_put_contents($t, $html)) @rename($t, $GLOBALS['cache_to']); }
