@@ -1,5 +1,5 @@
 {
- "version": "corners-salons",
+ "version": "corners-salons-bedrooms",
  "products": [
   {
    "code": "CR-101",
@@ -4209,6 +4209,131 @@
       "pr2lr121c7s2",
       "pr2lr121c7s3",
       "pr2lr121c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BR-101",
+   "cat": "bedrooms",
+   "name": "غرفة نوم جوزي بضهر عريض",
+   "name_en": "Walnut bedroom with wide headboard",
+   "desc": "ضهر سرير خشب عريض ملفوف من الجنبين ومعاه مخدتين منجدين أوف وايت، ودولاب 6 ضلف قشرته متشكلة سبعات ومرايتين في النص. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك.",
+   "desc_en": "A wide walnut headboard that curves at both ends with two off-white upholstered panels, and a six-door wardrobe in chevron veneer with two centre mirrors. The room: bed, 2 nightstands, dressing table with mirror, pouf and wardrobe. Sizes can be adjusted to your room.",
+   "trial_price": 48000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "جوزي وأوف وايت",
+     "name_en": "Walnut and off-white",
+     "hex": "#5c3d2e",
+     "files": [
+      "prbr101c0s1",
+      "prbr101c0s2",
+      "prbr101c0s3",
+      "prbr101c0s4",
+      "prbr101c0s5",
+      "prbr101c0s6"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BR-102",
+   "cat": "bedrooms",
+   "name": "غرفة نوم أبيض وخشبي",
+   "name_en": "White and walnut bedroom",
+   "desc": "ضهر سرير منجد أوف وايت من 3 أجزاء بجوانب مدوّرة، وكومودينو نصه أبيض لامع، ودولاب بمقبض محفور بخط منحني ومرايتين في النص. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك.",
+   "desc_en": "A three-part off-white upholstered headboard with rounded sides, nightstands half in gloss white, and a wardrobe with a sculpted curved handle line and two centre mirrors. The room: bed, 2 nightstands, dressing table with mirror, pouf and wardrobe. Sizes can be adjusted to your room.",
+   "trial_price": 52000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "أبيض وخشبي",
+     "name_en": "White and walnut",
+     "hex": "#ece7df",
+     "files": [
+      "prbr102c0s1",
+      "prbr102c0s2",
+      "prbr102c0s3",
+      "prbr102c0s4",
+      "prbr102c0s5",
+      "prbr102c0s6"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BR-103",
+   "cat": "bedrooms",
+   "name": "غرفة نوم رمادي بدولاب زجاج",
+   "name_en": "Grey bedroom with glass wardrobe",
+   "desc": "ضهر سرير قطيفة رمادي، ودولاب 6 ضلف زجاج بإضاءة من جوّه وبراويز سودا، وتسريحة معاها فاترينة منوّرة. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك.",
+   "desc_en": "A grey velvet headboard, a six-door glass wardrobe in black frames lit from inside, and a dressing table with a lit display cabinet beside it. The room: bed, 2 nightstands, dressing table with mirror, pouf and wardrobe. Sizes can be adjusted to your room.",
+   "trial_price": 55000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "رمادي وأبيض",
+     "name_en": "Grey and white",
+     "hex": "#5b5e63",
+     "files": [
+      "prbr103c0s1",
+      "prbr103c0s2",
+      "prbr103c0s3",
+      "prbr103c0s4",
+      "prbr103c0s5",
+      "prbr103c0s6"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BR-104",
+   "cat": "bedrooms",
+   "name": "غرفة نوم بيضا بضهر مشجّر",
+   "name_en": "White bedroom with printed headboard",
+   "desc": "ضهر سرير أوف وايت وراه جزء عالي مشجّر أبيض في أسود، ودولاب أبيض لامع في نصه 4 ضلف مرايا. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك.",
+   "desc_en": "An off-white headboard with a tall black-and-white branch print rising behind it, and a gloss white wardrobe with four mirror doors in the centre. The room: bed, 2 nightstands, dressing table with mirror, pouf and wardrobe. Sizes can be adjusted to your room.",
+   "trial_price": 50000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "أبيض مشجّر",
+     "name_en": "White with print",
+     "hex": "#f1eeea",
+     "files": [
+      "prbr104c0s1",
+      "prbr104c0s2",
+      "prbr104c0s3",
+      "prbr104c0s4",
+      "prbr104c0s5",
+      "prbr104c0s6"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BR-105",
+   "cat": "bedrooms",
+   "name": "غرفة نوم جوزي بتسريحة مرايتها قوس",
+   "name_en": "Walnut bedroom with arched mirror",
+   "desc": "ضهر سرير خشب مضلّع بمخدتين أوف وايت، وتسريحة بمراية قوس وبرج مراية بطول الأرض، ودولاب مرايا وخشب مضلّع. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك.",
+   "desc_en": "A walnut headboard with ribbed bands and off-white panels, a dressing unit with an arched mirror and a full-length mirror cabinet, and a wardrobe in ribbed walnut and mirror. The room: bed, 2 nightstands, dressing table with mirror, pouf and wardrobe. Sizes can be adjusted to your room.",
+   "trial_price": 50000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "جوزي مضلّع",
+     "name_en": "Ribbed walnut",
+     "hex": "#6b4630",
+     "files": [
+      "prbr105c0s1",
+      "prbr105c0s2",
+      "prbr105c0s3",
+      "prbr105c0s4",
+      "prbr105c0s5",
+      "prbr105c0s6"
      ]
     }
    ]
