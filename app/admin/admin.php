@@ -64,16 +64,23 @@ if ($at === '') {
     screen('home', ['tab' => 'home', 'visit' => $sum('visit', 7), 'waN' => $sum('wa', 7), 'call' => $sum('call', 7), 'days' => $days, 'draft' => row('SELECT COUNT(*) n FROM products WHERE visible = 1 AND (price IS NULL OR price_draft = 1)')['n'], 'total' => row('SELECT COUNT(*) n FROM products WHERE visible = 1')['n'],
         'top' => rows("SELECT p.id, p.name, p.code, SUM(CASE WHEN s.kind = 'wa' THEN s.n ELSE 0 END) w, SUM(CASE WHEN s.kind = 'view' THEN s.n ELSE 0 END) v, " . COVER . " cover FROM stats s JOIN products p ON p.id = s.product_id WHERE s.day > ? GROUP BY p.id, p.name, p.code ORDER BY w DESC, v DESC LIMIT 6", [$d(30)])]);
 }
-if ($at === 'prices') {
+if ($at === 'prices') { // الاسم والسعر والوصف والمقاس والخامة لكل منتجات القسم من صفحة واحدة
+    $cats = categories(true); foreach ($cats as &$x) $x['left'] = (int)row('SELECT COUNT(*) n FROM products WHERE category_id = ? AND (price IS NULL OR price_draft = 1)', [$x['id']])['n']; unset($x);
+    $c = (int)($_GET['c'] ?? 0); if (!in_array($c, array_map('intval', array_column($cats, 'id')), true)) $c = (int)($cats[0]['id'] ?? 0);
     if ($post) {
         $n = 0; foreach ((array)($_POST['price'] ?? []) as $id => $v) {
-            $p = row('SELECT * FROM products WHERE id = ?', [(int)$id]); if (!$p || !is_string($v)) continue;
+            $p = row('SELECT * FROM products WHERE id = ?', [(int)$id]); if (!$p || !is_string($v)) continue; $hit = 0;
             $_POST['_a'] = $v; $_POST['_b'] = $_POST['old'][$id] ?? ''; $a = num('_a') ?: null; $b = num('_b') ?: null; $ok = !empty($_POST['ok'][$id]);
-            if ((int)$a !== (int)$p['price'] || (int)$b !== (int)$p['old_price'] || ($ok && $p['price_draft'])) { q('UPDATE products SET price = ?, old_price = ?, price_draft = 0 WHERE id = ?', [$a, $b, $p['id']]); $n++; }
+            if ((int)$a !== (int)$p['price'] || (int)$b !== (int)$p['old_price'] || ($ok && $p['price_draft'])) { q('UPDATE products SET price = ?, old_price = ?, price_draft = 0 WHERE id = ?', [$a, $b, $p['id']]); $hit = 1; }
+            foreach (['name' => 160, 'description' => 1500, 'dims' => 160, 'material' => 160] as $k => $max) {
+                $t = $_POST['f'][$id][$k] ?? null; if (!is_string($t)) continue; $t = trim(mb_substr(str_replace("\r\n", "\n", $t), 0, $max)); // المتصفح بيبعت السطر الجديد بشكل مختلف
+                if ($t === trim(str_replace("\r\n", "\n", (string)$p[$k])) || ($k === 'name' && $t === '')) continue; q("UPDATE products SET $k = ? WHERE id = ?", [$t, $p['id']]); $hit = 1;
+            }
+            $n += $hit;
         }
-        flash($n ? "$n سعر اتحفظ وبقى حقيقي." : 'مفيش حاجة اتغيّرت.'); go('/admin/prices');
+        flash($n ? "اتحفظ $n منتج وظهر في الموقع." : 'مفيش حاجة اتغيّرت.'); go('/admin/prices?c=' . $c);
     }
-    screen('prices', ['tab' => 'prices', 'list' => rows(P_SELECT . 'ORDER BY c.sort, c.id, p.id')]);
+    screen('prices', ['tab' => 'prices', 'cats' => $cats, 'c' => $c, 'list' => rows(P_SELECT . 'WHERE p.category_id = ' . $c . ' ORDER BY p.id')]);
 }
 if ($at === 'products') {
     if ($post && ($p = row('SELECT * FROM products WHERE id = ?', [(int)($_POST['id'] ?? 0)]))) { q('UPDATE products SET visible = ? WHERE id = ?', [$p['visible'] ? 0 : 1, $p['id']]); flash($p['visible'] ? 'اتخفى من الموقع.' : 'ظهر في الموقع.'); go('/admin/products' . (isset($_GET['c']) ? '?c=' . (int)$_GET['c'] : '')); }

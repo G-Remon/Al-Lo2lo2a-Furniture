@@ -1,5 +1,5 @@
 {
- "version": "corners-salons-bedrooms",
+ "version": "corners-salons-bedrooms-dining",
  "products": [
   {
    "code": "CR-101",
@@ -4334,6 +4334,165 @@
       "prbr105c0s4",
       "prbr105c0s5",
       "prbr105c0s6"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DN-101",
+   "cat": "dining",
+   "name": "سفرة نبيتي كلاسيك 6 كراسي",
+   "name_en": "Classic burgundy dining set, 6 chairs",
+   "desc": "ترابيزة خشب نبيتي بأطراف منحنية وإزاز على السطح كله، و6 كراسي بضهر شرايح خشب وقعدة قماش بيج. المقاس بيتعدل على مساحتك.",
+   "desc_en": "A burgundy wood table with curved ends and a full glass top, and 6 slatted-back chairs with beige fabric seats. The size can be adjusted to your space.",
+   "trial_price": 44000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#5c1f22",
+     "files": [
+      "prdn101c0s1",
+      "prdn101c0s2",
+      "prdn101c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DN-102",
+   "cat": "dining",
+   "name": "سفرة خشبي ببوفيه ونيشين",
+   "name_en": "Oak dining set with buffet and two display cabinets",
+   "desc": "ترابيزة بلون خشب طبيعي، و6 كراسي بدراع خشب ملفوف وقماش بيج، وبوفيه ضلفتين و3 أدراج بمراية مدوّرة، ونيشين بإزاز غامق. المقاس بيتعدل على مساحتك.",
+   "desc_en": "A natural wood table, 6 chairs with wrap-around wood arms and beige fabric, a buffet with two doors, three drawers and a round mirror, and two smoked-glass display cabinets. The size can be adjusted to your space.",
+   "trial_price": 62000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "خشبي وأوف وايت",
+     "name_en": "Oak and off-white",
+     "hex": "#b0763c",
+     "files": [
+      "prdn102c0s1",
+      "prdn102c0s2",
+      "prdn102c0s3",
+      "prdn102c0s4",
+      "prdn102c0s5"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DN-103",
+   "cat": "dining",
+   "name": "سفرة كريمي ببوفيه كحلي ودهبي",
+   "name_en": "Cream dining set with navy and gold buffet",
+   "desc": "ترابيزة كريمي لامعة بإزاز بيج ورجل خشب، و6 كراسي قطيفة بيج ورمادي، وبوفيه كحلي مضلّع بخلفية دهبي ومراية بيضاوي. المقاس بيتعدل على مساحتك.",
+   "desc_en": "A glossy cream table with a beige glass top and wood legs, 6 velvet chairs in beige and grey, and a fluted navy buffet with gold backing and an oval mirror. The size can be adjusted to your space.",
+   "trial_price": 47000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "كريمي وكحلي",
+     "name_en": "Cream and navy",
+     "hex": "#d9ccb8",
+     "files": [
+      "prdn103c0s1",
+      "prdn103c0s2",
+      "prdn103c0s3",
+      "prdn103c0s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DN-104",
+   "cat": "dining",
+   "name": "سفرة بيضاوي شكل رخام بنيش",
+   "name_en": "Oval marble-look dining set with display unit",
+   "desc": "ترابيزة بيضاوي بسطح شكل رخام أبيض بعروق دهبي، و6 كراسي قماش منقوش أبيض في أسود بدراع خشب، ونيش إزاز غامق جنبه ضلفة كريمي. المقاس بيتعدل على مساحتك.",
+   "desc_en": "An oval table with a white marble-look top and golden veins, 6 chairs in black-and-white patterned fabric with wood arms, and a smoked-glass display unit with a cream door. The size can be adjusted to your space.",
+   "trial_price": 56000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "أبيض رخامي",
+     "name_en": "White marble look",
+     "hex": "#ece6dd",
+     "files": [
+      "prdn104c0s1",
+      "prdn104c0s2",
+      "prdn104c0s3",
+      "prdn104c0s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DN-105",
+   "cat": "dining",
+   "name": "سفرة بيضا كلاسيك بنيشين",
+   "name_en": "Classic white dining set with two display cabinets",
+   "desc": "ترابيزة بيضا لامعة برجل مخروطة وإزاز على السطح، و6 كراسي قطيفة روز بيج، ونيشين بإزاز ودرجين خشب. المقاس بيتعدل على مساحتك.",
+   "desc_en": "A glossy white table with turned legs and a glass top, 6 dusty-rose velvet chairs, and two glass display cabinets with wood drawers. The size can be adjusted to your space.",
+   "trial_price": 52000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "أبيض وروز بيج",
+     "name_en": "White and dusty rose",
+     "hex": "#f1ece6",
+     "files": [
+      "prdn105c0s1",
+      "prdn105c0s2",
+      "prdn105c0s3",
+      "prdn105c0s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DN-106",
+   "cat": "dining",
+   "name": "سفرة جوزي بكراسي بوكليه",
+   "name_en": "Walnut dining set with boucle chairs",
+   "desc": "ترابيزة جوزي غامق بأطراف ناعمة، و6 كراسي بوكليه بيج ضهرهم ملفوف على سنادة خشب. المقاس بيتعدل على مساحتك.",
+   "desc_en": "A dark walnut table with soft corners, and 6 beige boucle chairs with a wrap-around back on a wood rail. The size can be adjusted to your space.",
+   "trial_price": 40000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "جوزي وبيج",
+     "name_en": "Walnut and beige",
+     "hex": "#4d3527",
+     "files": [
+      "prdn106c0s1",
+      "prdn106c0s2",
+      "prdn106c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DN-107",
+   "cat": "dining",
+   "name": "سفرة جوزي بسطح منحوت",
+   "name_en": "Walnut dining set with sculpted top",
+   "desc": "ترابيزة جوزي بأطراف منحوتة بخط متموّج وإزاز على السطح، وقاعدتين خشب كبار، و6 كراسي قماش بيج رمادي. المقاس بيتعدل على مساحتك.",
+   "desc_en": "A walnut table with wave-cut ends and a glass top on two solid wood bases, and 6 grey-beige fabric chairs. The size can be adjusted to your space.",
+   "trial_price": 49000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "جوزي",
+     "name_en": "Walnut",
+     "hex": "#6a4632",
+     "files": [
+      "prdn107c0s1",
+      "prdn107c0s2",
+      "prdn107c0s3"
      ]
     }
    ]
