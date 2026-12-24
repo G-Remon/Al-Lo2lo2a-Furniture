@@ -46,6 +46,15 @@ function add_ready(PDO $d): void {
         $old = $d->query('SELECT p.id FROM products p WHERE p.price_draft = 1 AND p.category_id = ' . (int)$cats[$slug]['id'] . " AND NOT EXISTS (SELECT 1 FROM images i WHERE i.product_id = p.id AND i.file NOT LIKE 'demo%')")->fetchAll(PDO::FETCH_COLUMN);
         foreach ($old as $id) { $d->exec('DELETE FROM images WHERE product_id = ' . (int)$id); $d->exec('DELETE FROM stats WHERE product_id = ' . (int)$id); $d->exec('DELETE FROM products WHERE id = ' . (int)$id); }
     }
+    // صور اتعدّلت ألوانها بعد ما نزلت: الاسم القديم prlr → pr2lr
+    if ($d->query("SELECT 1 FROM images WHERE file LIKE 'prlr%'")->fetchColumn()) {
+        $up = $d->prepare('UPDATE images SET file = ? WHERE file = ?'); $hx = $d->prepare('UPDATE colors SET hex = ? WHERE id = (SELECT color_id FROM images WHERE file = ? LIMIT 1)');
+        foreach ($r['products'] as $x) foreach ($x['colors'] as $k) foreach ($k['files'] as $f) if (strncmp($f, 'pr2lr', 5) === 0) {
+            $o = 'pr' . substr($f, 3); $up->execute([$f, $o]); if (!$up->rowCount()) continue; if ($f === $k['files'][0]) $hx->execute([$k['hex'], $f]);
+            foreach (["$f.webp", "s-$f.webp", "$f.jpg"] as $z) if (is_file($dir . 'ready/' . $z) && !is_file(PUB . '/uploads/' . $z)) (@link($dir . 'ready/' . $z, PUB . '/uploads/' . $z) || @copy($dir . 'ready/' . $z, PUB . '/uploads/' . $z));
+            foreach (["$o.webp", "s-$o.webp", "$o.jpg"] as $z) @unlink(PUB . '/uploads/' . $z);
+        }
+    }
     $has = $d->prepare('SELECT 1 FROM products WHERE code = ?');
     $p = $d->prepare('INSERT INTO products (code, category_id, name, name_en, description, desc_en, featured, created_at, price, price_draft) VALUES (?,?,?,?,?,?,?,?,?,1)');
     $c = $d->prepare('INSERT INTO colors (product_id, name, name_en, hex, sort) VALUES (?,?,?,?,?)'); $im = $d->prepare('INSERT INTO images (product_id, color_id, file, sort) VALUES (?,?,?,?)');
