@@ -23,7 +23,7 @@ if ($path === '/search.json') {
 }
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && empty($_SERVER['QUERY_STRING'])) { $f = cache_file($full); if (is_file($f)) { readfile($f); exit; } $cache_to = $f; }
 
-if ($path === '/') view('home', ['title' => t('اللؤلؤة للأثاث', 'Alloloa Furniture'), 'home' => true, 'products' => picks()]);
+if ($path === '/') view('home', ['title' => t('اللؤلؤة للأثاث', 'Alloloa Furniture'), 'home' => true, 'products' => rows(P_SELECT . 'WHERE p.visible = 1 AND c.visible = 1 AND p.featured = 1 ORDER BY p.id DESC LIMIT 8')]);
 if ($path === '/offers') {
     $o = offer(); $n = $o ? $o['title'] . t(' بـ ', ' for ') . egp($o['price']) : t('عروض الأثاث', 'Furniture offers');
     view('offers', ['title' => $n, 'tour' => true, 'img' => setting('offer_image') ?: '/assets/img/share.jpg', 'desc' => $o ? $n . t(' بدل ', ' instead of ') . egp($o['old']) . ': ' . implode(t('، ', ', '), $o['items']) . '.' : t('عروض اللؤلؤة للأثاث، وجولة 3D في شقة مفروشة.', 'Alloloa Furniture offers, and a 3D walk through a furnished apartment.')]);
