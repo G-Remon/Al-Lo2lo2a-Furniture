@@ -40,7 +40,7 @@ function hit(string $kind, int $pid = 0): void { $a = [date('Y-m-d'), $kind, $pi
 /* كاش للصفحات: بيتمسح مع أي حفظ من الداشبورد، ويتجدد كل يوم عشان عدّاد العرض */
 function cache_dir(): string { return dirname(__DIR__) . '/storage/cache'; }
 function cache_clear(): void { foreach (glob(cache_dir() . '/*.html') ?: [] as $f) @unlink($f); }
-function cache_file(string $path): string { return cache_dir() . '/' . md5($path . date('Y-m-d') . @filemtime(PUB . '/assets/site.css') . @filemtime(PUB . '/assets/site.js') . max(array_map('filemtime', glob(__DIR__ . '/views/*.php')))) . '.html'; }
+function cache_file(string $path): string { return cache_dir() . '/' . md5($path . date('Y-m-d') . @filemtime(PUB . '/assets/site.css') . @filemtime(PUB . '/assets/site.js') . @filemtime(dirname(__DIR__) . '/seed/ready.json') . max(array_map('filemtime', glob(__DIR__ . '/views/*.php')))) . '.html'; }
 function set_setting(string $k, string $v): void { q('DELETE FROM settings WHERE k = ?', [$k]); q('INSERT INTO settings (k, v) VALUES (?, ?)', [$k, $v]); }
 function url(string $p = ''): string { return rtrim(cfg('url'), '/') . $p; }
 function asset(string $p): string { return $p . '?v=' . (@filemtime(PUB . $p) ?: 1); }

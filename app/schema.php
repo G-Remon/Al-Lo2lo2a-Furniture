@@ -42,7 +42,7 @@ function add_ready(PDO $d): void {
     $have = json_decode($done === false ? '[]' : (function () use ($d) { return $d->query("SELECT v FROM settings WHERE k = 'ready_codes'")->fetchColumn() ?: '[]'; })(), true);
     @set_time_limit(300); $d->beginTransaction();
     $cats = array_column($d->query('SELECT id, slug, prefix, seq FROM categories')->fetchAll(PDO::FETCH_ASSOC), null, 'slug');
-    foreach (array_unique(array_column($r['products'], 'cat')) as $slug) if (isset($cats[$slug]) && $done === false) {
+    foreach (array_unique(array_column($r['products'], 'cat')) as $slug) if (isset($cats[$slug]) && !preg_grep('/^' . $cats[$slug]['prefix'] . '-/', $have)) { // أول مرة القسم ده ياخد صوره الحقيقية
         $old = $d->query('SELECT p.id FROM products p WHERE p.price_draft = 1 AND p.category_id = ' . (int)$cats[$slug]['id'] . " AND NOT EXISTS (SELECT 1 FROM images i WHERE i.product_id = p.id AND i.file NOT LIKE 'demo%')")->fetchAll(PDO::FETCH_COLUMN);
         foreach ($old as $id) { $d->exec('DELETE FROM images WHERE product_id = ' . (int)$id); $d->exec('DELETE FROM stats WHERE product_id = ' . (int)$id); $d->exec('DELETE FROM products WHERE id = ' . (int)$id); }
     }

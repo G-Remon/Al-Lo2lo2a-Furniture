@@ -1,5 +1,5 @@
 {
- "version": "corners-1",
+ "version": "corners-salons",
  "products": [
   {
    "code": "CR-101",
@@ -1977,6 +1977,2238 @@
       "prcr115c7s6",
       "prcr115c7s7",
       "prcr115c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CR-116",
+   "cat": "corners",
+   "name": "ركنة مودرن برجل دهبي",
+   "name_en": "Modern corner sofa with gold legs",
+   "desc": "ركنة بخط مستقيم ودراع مربع بخياطة ظاهرة، وشيزلونج طويل، ومخدات ضهر كبيرة، ورجل معدن دهبي رفيعة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "A straight-lined corner sofa with stitched box arms, a long chaise, large back cushions and slim gold metal legs. The colour and size can be made to suit you.",
+   "trial_price": 27000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "بينك بودر",
+     "name_en": "Powder pink",
+     "hex": "#c7aa9e",
+     "files": [
+      "prcr116c0s1",
+      "prcr116c0s2",
+      "prcr116c0s3",
+      "prcr116c0s4",
+      "prcr116c0s5",
+      "prcr116c0s6",
+      "prcr116c0s7",
+      "prcr116c0s8"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#989897",
+     "files": [
+      "prcr116c1s1",
+      "prcr116c1s2",
+      "prcr116c1s3",
+      "prcr116c1s4",
+      "prcr116c1s5",
+      "prcr116c1s6",
+      "prcr116c1s7",
+      "prcr116c1s8"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#424144",
+     "files": [
+      "prcr116c2s1",
+      "prcr116c2s2",
+      "prcr116c2s3",
+      "prcr116c2s4",
+      "prcr116c2s5",
+      "prcr116c2s6",
+      "prcr116c2s7",
+      "prcr116c2s8"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5544",
+     "files": [
+      "prcr116c3s1",
+      "prcr116c3s2",
+      "prcr116c3s3",
+      "prcr116c3s4",
+      "prcr116c3s5",
+      "prcr116c3s6",
+      "prcr116c3s7",
+      "prcr116c3s8"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#3a4e56",
+     "files": [
+      "prcr116c4s1",
+      "prcr116c4s2",
+      "prcr116c4s3",
+      "prcr116c4s4",
+      "prcr116c4s5",
+      "prcr116c4s6",
+      "prcr116c4s7",
+      "prcr116c4s8"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#4e5139",
+     "files": [
+      "prcr116c5s1",
+      "prcr116c5s2",
+      "prcr116c5s3",
+      "prcr116c5s4",
+      "prcr116c5s5",
+      "prcr116c5s6",
+      "prcr116c5s7",
+      "prcr116c5s8"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#252d43",
+     "files": [
+      "prcr116c6s1",
+      "prcr116c6s2",
+      "prcr116c6s3",
+      "prcr116c6s4",
+      "prcr116c6s5",
+      "prcr116c6s6",
+      "prcr116c6s7",
+      "prcr116c6s8"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562029",
+     "files": [
+      "prcr116c7s1",
+      "prcr116c7s2",
+      "prcr116c7s3",
+      "prcr116c7s4",
+      "prcr116c7s5",
+      "prcr116c7s6",
+      "prcr116c7s7",
+      "prcr116c7s8"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-101",
+   "cat": "salons",
+   "name": "أنتريه مودرن بكراسي مدوّرة",
+   "name_en": "Modern set with rounded chairs",
+   "desc": "كنب بخط مستقيم ودراع عريض وخياطة طولية، ومعاه كرسيين ضهرهم ملفوف حواليك. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Straight-lined sofas with wide arms and vertical stitching, and two chairs with a wrap-around back. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "رمادي فحمي",
+     "name_en": "Charcoal grey",
+     "hex": "#504e4f",
+     "files": [
+      "prlr101c0s1",
+      "prlr101c0s2",
+      "prlr101c0s3",
+      "prlr101c0s4"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#beaa97",
+     "files": [
+      "prlr101c1s1",
+      "prlr101c1s2",
+      "prlr101c1s3",
+      "prlr101c1s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr101c2s1",
+      "prlr101c2s2",
+      "prlr101c2s3",
+      "prlr101c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr101c3s1",
+      "prlr101c3s2",
+      "prlr101c3s3",
+      "prlr101c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr101c4s1",
+      "prlr101c4s2",
+      "prlr101c4s3",
+      "prlr101c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr101c5s1",
+      "prlr101c5s2",
+      "prlr101c5s3",
+      "prlr101c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr101c6s1",
+      "prlr101c6s2",
+      "prlr101c6s3",
+      "prlr101c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr101c7s1",
+      "prlr101c7s2",
+      "prlr101c7s3",
+      "prlr101c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-102",
+   "cat": "salons",
+   "name": "أنتريه بضهر عالي مبطن",
+   "name_en": "High-back quilted set",
+   "desc": "كنب بقعدة قطعة واحدة ودراع عريض مبطن، ومعاه كرسيين ضهرهم عالي ومبطن. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Sofas with a one-piece seat and wide padded arms, and two tall quilted armchairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "رمادي منسوج",
+     "name_en": "Woven grey",
+     "hex": "#938d88",
+     "files": [
+      "prlr102c0s1",
+      "prlr102c0s2",
+      "prlr102c0s3",
+      "prlr102c0s4"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#beaa97",
+     "files": [
+      "prlr102c1s1",
+      "prlr102c1s2",
+      "prlr102c1s3",
+      "prlr102c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr102c2s1",
+      "prlr102c2s2",
+      "prlr102c2s3",
+      "prlr102c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr102c3s1",
+      "prlr102c3s2",
+      "prlr102c3s3",
+      "prlr102c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr102c4s1",
+      "prlr102c4s2",
+      "prlr102c4s3",
+      "prlr102c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr102c5s1",
+      "prlr102c5s2",
+      "prlr102c5s3",
+      "prlr102c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr102c6s1",
+      "prlr102c6s2",
+      "prlr102c6s3",
+      "prlr102c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr102c7s1",
+      "prlr102c7s2",
+      "prlr102c7s3",
+      "prlr102c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-103",
+   "cat": "salons",
+   "name": "أنتريه كوكون بخط خشب",
+   "name_en": "Cocoon set with wood detail",
+   "desc": "كنب ضهره ملفوف على الدراع بخط خشب رفيع، ومعاه كرسيين مدوّرين بلون غامق. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Sofas with a back that wraps into the arms and a slim wood strip, and two round chairs in a dark colour. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "كريمي",
+     "name_en": "Cream",
+     "hex": "#cfbeaa",
+     "files": [
+      "prlr103c0s1",
+      "prlr103c0s2",
+      "prlr103c0s3",
+      "prlr103c0s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr103c1s1",
+      "prlr103c1s2",
+      "prlr103c1s3",
+      "prlr103c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr103c2s1",
+      "prlr103c2s2",
+      "prlr103c2s3",
+      "prlr103c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr103c3s1",
+      "prlr103c3s2",
+      "prlr103c3s3",
+      "prlr103c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr103c4s1",
+      "prlr103c4s2",
+      "prlr103c4s3",
+      "prlr103c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr103c5s1",
+      "prlr103c5s2",
+      "prlr103c5s3",
+      "prlr103c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr103c6s1",
+      "prlr103c6s2",
+      "prlr103c6s3",
+      "prlr103c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr103c7s1",
+      "prlr103c7s2",
+      "prlr103c7s3",
+      "prlr103c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-104",
+   "cat": "salons",
+   "name": "أنتريه كابتونيه كلاسيك",
+   "name_en": "Classic tufted set",
+   "desc": "كنب بضهر كابتونيه ودراع ملفوف وقاعدة خشب، ومعاه كرسيين برجير كلاسيك بلون فاتح. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Button-tufted sofas with rolled arms and a wood base, and two classic wing chairs in a light colour. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "رمادي أزرق",
+     "name_en": "Slate grey",
+     "hex": "#515156",
+     "files": [
+      "prlr104c0s1",
+      "prlr104c0s2",
+      "prlr104c0s3",
+      "prlr104c0s4"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#beaa97",
+     "files": [
+      "prlr104c1s1",
+      "prlr104c1s2",
+      "prlr104c1s3",
+      "prlr104c1s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr104c2s1",
+      "prlr104c2s2",
+      "prlr104c2s3",
+      "prlr104c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr104c3s1",
+      "prlr104c3s2",
+      "prlr104c3s3",
+      "prlr104c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr104c4s1",
+      "prlr104c4s2",
+      "prlr104c4s3",
+      "prlr104c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr104c5s1",
+      "prlr104c5s2",
+      "prlr104c5s3",
+      "prlr104c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr104c6s1",
+      "prlr104c6s2",
+      "prlr104c6s3",
+      "prlr104c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr104c7s1",
+      "prlr104c7s2",
+      "prlr104c7s3",
+      "prlr104c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-105",
+   "cat": "salons",
+   "name": "أنتريه مودرن بلونين",
+   "name_en": "Two-colour modern set",
+   "desc": "كنب بدراع عالي وتفصيلة أزرار على وش الدراع، ومعاه كرسيين بترولي. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "High-arm sofas with a button detail on the arm fronts, and two petrol armchairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "أوف وايت",
+     "name_en": "Off-white",
+     "hex": "#cdc1b3",
+     "files": [
+      "prlr105c0s1",
+      "prlr105c0s2",
+      "prlr105c0s3",
+      "prlr105c0s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr105c1s1",
+      "prlr105c1s2",
+      "prlr105c1s3",
+      "prlr105c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr105c2s1",
+      "prlr105c2s2",
+      "prlr105c2s3",
+      "prlr105c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr105c3s1",
+      "prlr105c3s2",
+      "prlr105c3s3",
+      "prlr105c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr105c4s1",
+      "prlr105c4s2",
+      "prlr105c4s3",
+      "prlr105c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr105c5s1",
+      "prlr105c5s2",
+      "prlr105c5s3",
+      "prlr105c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr105c6s1",
+      "prlr105c6s2",
+      "prlr105c6s3",
+      "prlr105c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr105c7s1",
+      "prlr105c7s2",
+      "prlr105c7s3",
+      "prlr105c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-106",
+   "cat": "salons",
+   "name": "أنتريه مودرن بكراسي خشب",
+   "name_en": "Modern set with wood-frame chairs",
+   "desc": "كنب واطي مقسوم قطع وضهر سوفت، ومعاه كرسيين بفريم خشب ظاهر. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Low sectioned sofas with soft backs, and two armchairs with an exposed wood frame. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بيج جملي",
+     "name_en": "Camel beige",
+     "hex": "#96816d",
+     "files": [
+      "prlr106c0s1",
+      "prlr106c0s2",
+      "prlr106c0s3",
+      "prlr106c0s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr106c1s1",
+      "prlr106c1s2",
+      "prlr106c1s3",
+      "prlr106c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr106c2s1",
+      "prlr106c2s2",
+      "prlr106c2s3",
+      "prlr106c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr106c3s1",
+      "prlr106c3s2",
+      "prlr106c3s3",
+      "prlr106c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr106c4s1",
+      "prlr106c4s2",
+      "prlr106c4s3",
+      "prlr106c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr106c5s1",
+      "prlr106c5s2",
+      "prlr106c5s3",
+      "prlr106c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr106c6s1",
+      "prlr106c6s2",
+      "prlr106c6s3",
+      "prlr106c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr106c7s1",
+      "prlr106c7s2",
+      "prlr106c7s3",
+      "prlr106c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-107",
+   "cat": "salons",
+   "name": "أنتريه منحني مبطن",
+   "name_en": "Curved quilted set",
+   "desc": "كنب منحني بقعدة مبطنة نقشة موج، ومعاه كرسيين مدوّرين بني. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Curved sofas with a wave-quilted seat, and two round brown chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "أوف وايت مبطن",
+     "name_en": "Quilted off-white",
+     "hex": "#d1c3b4",
+     "files": [
+      "prlr107c0s1",
+      "prlr107c0s2",
+      "prlr107c0s3",
+      "prlr107c0s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr107c1s1",
+      "prlr107c1s2",
+      "prlr107c1s3",
+      "prlr107c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr107c2s1",
+      "prlr107c2s2",
+      "prlr107c2s3",
+      "prlr107c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr107c3s1",
+      "prlr107c3s2",
+      "prlr107c3s3",
+      "prlr107c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr107c4s1",
+      "prlr107c4s2",
+      "prlr107c4s3",
+      "prlr107c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr107c5s1",
+      "prlr107c5s2",
+      "prlr107c5s3",
+      "prlr107c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr107c6s1",
+      "prlr107c6s2",
+      "prlr107c6s3",
+      "prlr107c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr107c7s1",
+      "prlr107c7s2",
+      "prlr107c7s3",
+      "prlr107c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-108",
+   "cat": "salons",
+   "name": "أنتريه منحني بكراسي بوف",
+   "name_en": "Curved set with pouf chairs",
+   "desc": "كنب منحني بقعدة سميكة وضهر رول، ومعاه كرسيين مدوّرين على شكل بوف. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Curved sofas with a thick seat and rolled back, and two round pouf-style chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بيج كافيه",
+     "name_en": "Coffee beige",
+     "hex": "#968775",
+     "files": [
+      "prlr108c0s1",
+      "prlr108c0s2",
+      "prlr108c0s3",
+      "prlr108c0s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr108c1s1",
+      "prlr108c1s2",
+      "prlr108c1s3",
+      "prlr108c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr108c2s1",
+      "prlr108c2s2",
+      "prlr108c2s3",
+      "prlr108c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr108c3s1",
+      "prlr108c3s2",
+      "prlr108c3s3",
+      "prlr108c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr108c4s1",
+      "prlr108c4s2",
+      "prlr108c4s3",
+      "prlr108c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr108c5s1",
+      "prlr108c5s2",
+      "prlr108c5s3",
+      "prlr108c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr108c6s1",
+      "prlr108c6s2",
+      "prlr108c6s3",
+      "prlr108c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr108c7s1",
+      "prlr108c7s2",
+      "prlr108c7s3",
+      "prlr108c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-109",
+   "cat": "salons",
+   "name": "أنتريه بفّي بجنب خشب",
+   "name_en": "Puffy set with wood side",
+   "desc": "كنب بقعدة منفوخة ومساند راس رول وجنب خشب، ومعاه كرسيين مدوّرين بنفس الشكل. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Sofas with puffy seats, rolled headrests and a wood side panel, and two matching rounded chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#642e2b",
+     "files": [
+      "prlr109c0s1",
+      "prlr109c0s2",
+      "prlr109c0s3",
+      "prlr109c0s4"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#beaa97",
+     "files": [
+      "prlr109c1s1",
+      "prlr109c1s2",
+      "prlr109c1s3",
+      "prlr109c1s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr109c2s1",
+      "prlr109c2s2",
+      "prlr109c2s3",
+      "prlr109c2s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr109c3s1",
+      "prlr109c3s2",
+      "prlr109c3s3",
+      "prlr109c3s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr109c4s1",
+      "prlr109c4s2",
+      "prlr109c4s3",
+      "prlr109c4s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr109c5s1",
+      "prlr109c5s2",
+      "prlr109c5s3",
+      "prlr109c5s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr109c6s1",
+      "prlr109c6s2",
+      "prlr109c6s3",
+      "prlr109c6s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr109c7s1",
+      "prlr109c7s2",
+      "prlr109c7s3",
+      "prlr109c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-110",
+   "cat": "salons",
+   "name": "أنتريه مودرن بكراسي منقوشة",
+   "name_en": "Modern set with patterned chairs",
+   "desc": "كنب بقعدة عريضة ودراع قصير مدوّر، ومعاه كرسيين بقماش منقوش ودراع خشب منحني. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Wide-seat sofas with short rounded arms, and two patterned chairs with curved wood arms. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#a19b96",
+     "files": [
+      "prlr110c0s1",
+      "prlr110c0s2",
+      "prlr110c0s3",
+      "prlr110c0s4"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#beaa97",
+     "files": [
+      "prlr110c1s1",
+      "prlr110c1s2",
+      "prlr110c1s3",
+      "prlr110c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr110c2s1",
+      "prlr110c2s2",
+      "prlr110c2s3",
+      "prlr110c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr110c3s1",
+      "prlr110c3s2",
+      "prlr110c3s3",
+      "prlr110c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr110c4s1",
+      "prlr110c4s2",
+      "prlr110c4s3",
+      "prlr110c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr110c5s1",
+      "prlr110c5s2",
+      "prlr110c5s3",
+      "prlr110c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr110c6s1",
+      "prlr110c6s2",
+      "prlr110c6s3",
+      "prlr110c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr110c7s1",
+      "prlr110c7s2",
+      "prlr110c7s3",
+      "prlr110c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-111",
+   "cat": "salons",
+   "name": "أنتريه بدراع خشب بيضاوي",
+   "name_en": "Set with oval wood arms",
+   "desc": "كنب بقعدة مقسومة ووش دراع خشب بيضاوي لامع، ومعاه كرسيين مدوّرين بيلفوا. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Channelled sofas with a glossy oval wood arm front, and two round swivel chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#b2a191",
+     "files": [
+      "prlr111c0s1",
+      "prlr111c0s2",
+      "prlr111c0s3",
+      "prlr111c0s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr111c1s1",
+      "prlr111c1s2",
+      "prlr111c1s3",
+      "prlr111c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr111c2s1",
+      "prlr111c2s2",
+      "prlr111c2s3",
+      "prlr111c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr111c3s1",
+      "prlr111c3s2",
+      "prlr111c3s3",
+      "prlr111c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr111c4s1",
+      "prlr111c4s2",
+      "prlr111c4s3",
+      "prlr111c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr111c5s1",
+      "prlr111c5s2",
+      "prlr111c5s3",
+      "prlr111c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr111c6s1",
+      "prlr111c6s2",
+      "prlr111c6s3",
+      "prlr111c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr111c7s1",
+      "prlr111c7s2",
+      "prlr111c7s3",
+      "prlr111c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-112",
+   "cat": "salons",
+   "name": "أنتريه بوكليه منحني",
+   "name_en": "Curved boucle set",
+   "desc": "كنب بوكليه منحني بضهر رول ملفوف، ومعاه كرسيين مدوّرين بنفس القماش. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Curved boucle sofas with a wrap-around rolled back, and two round chairs in the same fabric. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "أوف وايت بوكليه",
+     "name_en": "Boucle off-white",
+     "hex": "#d4c8ba",
+     "files": [
+      "prlr112c0s1",
+      "prlr112c0s2",
+      "prlr112c0s3",
+      "prlr112c0s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr112c1s1",
+      "prlr112c1s2",
+      "prlr112c1s3",
+      "prlr112c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr112c2s1",
+      "prlr112c2s2",
+      "prlr112c2s3",
+      "prlr112c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr112c3s1",
+      "prlr112c3s2",
+      "prlr112c3s3",
+      "prlr112c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr112c4s1",
+      "prlr112c4s2",
+      "prlr112c4s3",
+      "prlr112c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr112c5s1",
+      "prlr112c5s2",
+      "prlr112c5s3",
+      "prlr112c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr112c6s1",
+      "prlr112c6s2",
+      "prlr112c6s3",
+      "prlr112c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr112c7s1",
+      "prlr112c7s2",
+      "prlr112c7s3",
+      "prlr112c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-113",
+   "cat": "salons",
+   "name": "أنتريه بوكليه برجل خشب",
+   "name_en": "Boucle set with wood fins",
+   "desc": "كنب بوكليه مدوّر برجل خشب ظاهرة على الجنب، ومعاه كرسيين منقوشين من غير دراع. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Rounded boucle sofas with wood legs on the sides, and two patterned armless chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "بني",
+     "name_en": "Brown",
+     "hex": "#6e4d3a",
+     "files": [
+      "prlr113c0s1",
+      "prlr113c0s2",
+      "prlr113c0s3",
+      "prlr113c0s4"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#beaa97",
+     "files": [
+      "prlr113c1s1",
+      "prlr113c1s2",
+      "prlr113c1s3",
+      "prlr113c1s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr113c2s1",
+      "prlr113c2s2",
+      "prlr113c2s3",
+      "prlr113c2s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr113c3s1",
+      "prlr113c3s2",
+      "prlr113c3s3",
+      "prlr113c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr113c4s1",
+      "prlr113c4s2",
+      "prlr113c4s3",
+      "prlr113c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr113c5s1",
+      "prlr113c5s2",
+      "prlr113c5s3",
+      "prlr113c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr113c6s1",
+      "prlr113c6s2",
+      "prlr113c6s3",
+      "prlr113c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr113c7s1",
+      "prlr113c7s2",
+      "prlr113c7s3",
+      "prlr113c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-114",
+   "cat": "salons",
+   "name": "أنتريه بفّي بشرايح خشب",
+   "name_en": "Puffy set with wood slats",
+   "desc": "كنب بقعدة منفوخة وجنب شرايح خشب، ومعاه كرسيين ضهرهم مدوّر ودراعهم خشب. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Puffy-seat sofas with wood-slat sides, and two round-back chairs with wood arms. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "رمادي غامق",
+     "name_en": "Dark grey",
+     "hex": "#65615f",
+     "files": [
+      "prlr114c0s1",
+      "prlr114c0s2",
+      "prlr114c0s3",
+      "prlr114c0s4"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#beaa97",
+     "files": [
+      "prlr114c1s1",
+      "prlr114c1s2",
+      "prlr114c1s3",
+      "prlr114c1s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr114c2s1",
+      "prlr114c2s2",
+      "prlr114c2s3",
+      "prlr114c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr114c3s1",
+      "prlr114c3s2",
+      "prlr114c3s3",
+      "prlr114c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr114c4s1",
+      "prlr114c4s2",
+      "prlr114c4s3",
+      "prlr114c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr114c5s1",
+      "prlr114c5s2",
+      "prlr114c5s3",
+      "prlr114c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr114c6s1",
+      "prlr114c6s2",
+      "prlr114c6s3",
+      "prlr114c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr114c7s1",
+      "prlr114c7s2",
+      "prlr114c7s3",
+      "prlr114c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-115",
+   "cat": "salons",
+   "name": "أنتريه سكاندينافي بخشب ظاهر",
+   "name_en": "Scandinavian set with exposed wood",
+   "desc": "كنب بخطوط بسيطة وقاعدة خشب، ومعاه كرسيين بدراع خشب منحني. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Simple-lined sofas on a wood base, and two chairs with curved wood arms. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "كريمي",
+     "name_en": "Cream",
+     "hex": "#cbbbab",
+     "files": [
+      "prlr115c0s1",
+      "prlr115c0s2",
+      "prlr115c0s3",
+      "prlr115c0s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr115c1s1",
+      "prlr115c1s2",
+      "prlr115c1s3",
+      "prlr115c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr115c2s1",
+      "prlr115c2s2",
+      "prlr115c2s3",
+      "prlr115c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr115c3s1",
+      "prlr115c3s2",
+      "prlr115c3s3",
+      "prlr115c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr115c4s1",
+      "prlr115c4s2",
+      "prlr115c4s3",
+      "prlr115c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr115c5s1",
+      "prlr115c5s2",
+      "prlr115c5s3",
+      "prlr115c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr115c6s1",
+      "prlr115c6s2",
+      "prlr115c6s3",
+      "prlr115c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr115c7s1",
+      "prlr115c7s2",
+      "prlr115c7s3",
+      "prlr115c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-116",
+   "cat": "salons",
+   "name": "أنتريه سوفت بمساند راس",
+   "name_en": "Soft set with headrests",
+   "desc": "كنب بقعدة عريضة ومساند راس ودراع سوفت مدوّر، ومعاه كرسيين بدراع نص دايرة. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Wide-seat sofas with headrests and soft rounded arms, and two chairs with half-moon arms. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#7c6a5d",
+     "files": [
+      "prlr116c0s1",
+      "prlr116c0s2",
+      "prlr116c0s3",
+      "prlr116c0s4"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#beaa97",
+     "files": [
+      "prlr116c1s1",
+      "prlr116c1s2",
+      "prlr116c1s3",
+      "prlr116c1s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr116c2s1",
+      "prlr116c2s2",
+      "prlr116c2s3",
+      "prlr116c2s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr116c3s1",
+      "prlr116c3s2",
+      "prlr116c3s3",
+      "prlr116c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr116c4s1",
+      "prlr116c4s2",
+      "prlr116c4s3",
+      "prlr116c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr116c5s1",
+      "prlr116c5s2",
+      "prlr116c5s3",
+      "prlr116c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr116c6s1",
+      "prlr116c6s2",
+      "prlr116c6s3",
+      "prlr116c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr116c7s1",
+      "prlr116c7s2",
+      "prlr116c7s3",
+      "prlr116c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-117",
+   "cat": "salons",
+   "name": "أنتريه مدوّر بلونين",
+   "name_en": "Two-colour rounded set",
+   "desc": "كنب بضهر ملفوف على الدراع وقعدة قطعة واحدة، ومعاه كرسيين مدوّرين بلون بني. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Sofas with a back that wraps into the arms and a one-piece seat, and two round brown chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بيج فاتح",
+     "name_en": "Light beige",
+     "hex": "#c4b4a4",
+     "files": [
+      "prlr117c0s1",
+      "prlr117c0s2",
+      "prlr117c0s3",
+      "prlr117c0s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr117c1s1",
+      "prlr117c1s2",
+      "prlr117c1s3",
+      "prlr117c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr117c2s1",
+      "prlr117c2s2",
+      "prlr117c2s3",
+      "prlr117c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr117c3s1",
+      "prlr117c3s2",
+      "prlr117c3s3",
+      "prlr117c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr117c4s1",
+      "prlr117c4s2",
+      "prlr117c4s3",
+      "prlr117c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr117c5s1",
+      "prlr117c5s2",
+      "prlr117c5s3",
+      "prlr117c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr117c6s1",
+      "prlr117c6s2",
+      "prlr117c6s3",
+      "prlr117c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr117c7s1",
+      "prlr117c7s2",
+      "prlr117c7s3",
+      "prlr117c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-118",
+   "cat": "salons",
+   "name": "أنتريه بإطار جلد وخشب",
+   "name_en": "Set with leather and wood frame",
+   "desc": "كنب سوفت جوه إطار جلد ودراع خشب لامع، ومعاه كرسيين مدوّرين زيتي. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Soft sofas inside a leather frame with glossy wood arms, and two round olive chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بيج رمادي",
+     "name_en": "Greige",
+     "hex": "#98887b",
+     "files": [
+      "prlr118c0s1",
+      "prlr118c0s2",
+      "prlr118c0s3",
+      "prlr118c0s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr118c1s1",
+      "prlr118c1s2",
+      "prlr118c1s3",
+      "prlr118c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr118c2s1",
+      "prlr118c2s2",
+      "prlr118c2s3",
+      "prlr118c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr118c3s1",
+      "prlr118c3s2",
+      "prlr118c3s3",
+      "prlr118c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr118c4s1",
+      "prlr118c4s2",
+      "prlr118c4s3",
+      "prlr118c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr118c5s1",
+      "prlr118c5s2",
+      "prlr118c5s3",
+      "prlr118c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr118c6s1",
+      "prlr118c6s2",
+      "prlr118c6s3",
+      "prlr118c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr118c7s1",
+      "prlr118c7s2",
+      "prlr118c7s3",
+      "prlr118c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-119",
+   "cat": "salons",
+   "name": "أنتريه بقاعدة جلد",
+   "name_en": "Set on a leather base",
+   "desc": "كنب بقعدة سوفت ومساند راس على قاعدة جلد، ومعاه كرسيين مدوّرين ضهرهم جلد من بره. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Soft sofas with headrests on a leather base, and two round chairs with a leather outer shell. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "بيج رمادي فاتح",
+     "name_en": "Light greige",
+     "hex": "#bcab9a",
+     "files": [
+      "prlr119c0s1",
+      "prlr119c0s2",
+      "prlr119c0s3",
+      "prlr119c0s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr119c1s1",
+      "prlr119c1s2",
+      "prlr119c1s3",
+      "prlr119c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr119c2s1",
+      "prlr119c2s2",
+      "prlr119c2s3",
+      "prlr119c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr119c3s1",
+      "prlr119c3s2",
+      "prlr119c3s3",
+      "prlr119c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr119c4s1",
+      "prlr119c4s2",
+      "prlr119c4s3",
+      "prlr119c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr119c5s1",
+      "prlr119c5s2",
+      "prlr119c5s3",
+      "prlr119c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr119c6s1",
+      "prlr119c6s2",
+      "prlr119c6s3",
+      "prlr119c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr119c7s1",
+      "prlr119c7s2",
+      "prlr119c7s3",
+      "prlr119c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-120",
+   "cat": "salons",
+   "name": "أنتريه بفّي برجل خشب منحنية",
+   "name_en": "Puffy set with curved wood feet",
+   "desc": "كنب بقعدة منفوخة ودراع سوفت ورجل خشب منحنية، ومعاه كرسيين ضهرهم بيضاوي عالي. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "Puffy-seat sofas with soft arms and curved wood feet, and two chairs with a tall oval back. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بيج غامق",
+     "name_en": "Taupe",
+     "hex": "#9e8a76",
+     "files": [
+      "prlr120c0s1",
+      "prlr120c0s2",
+      "prlr120c0s3",
+      "prlr120c0s4"
+     ]
+    },
+    {
+     "name": "رمادي فاتح",
+     "name_en": "Light grey",
+     "hex": "#9e9893",
+     "files": [
+      "prlr120c1s1",
+      "prlr120c1s2",
+      "prlr120c1s3",
+      "prlr120c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr120c2s1",
+      "prlr120c2s2",
+      "prlr120c2s3",
+      "prlr120c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr120c3s1",
+      "prlr120c3s2",
+      "prlr120c3s3",
+      "prlr120c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr120c4s1",
+      "prlr120c4s2",
+      "prlr120c4s3",
+      "prlr120c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr120c5s1",
+      "prlr120c5s2",
+      "prlr120c5s3",
+      "prlr120c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr120c6s1",
+      "prlr120c6s2",
+      "prlr120c6s3",
+      "prlr120c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr120c7s1",
+      "prlr120c7s2",
+      "prlr120c7s3",
+      "prlr120c7s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LR-121",
+   "cat": "salons",
+   "name": "أنتريه بيضاوي بكراسي منقوشة",
+   "name_en": "Oval set with patterned chairs",
+   "desc": "كنبة بيضاوي بضهر ملفوف مقسوم، ومعاها كرسيين واسعين بقماش منقوش. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
+   "desc_en": "An oval sofa with a channelled wrap-around back, and two wide patterned chairs. The colour and size can be made to suit you.",
+   "trial_price": 42000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "رمادي",
+     "name_en": "Grey",
+     "hex": "#7e7875",
+     "files": [
+      "prlr121c0s1",
+      "prlr121c0s2",
+      "prlr121c0s3",
+      "prlr121c0s4"
+     ]
+    },
+    {
+     "name": "بيج",
+     "name_en": "Beige",
+     "hex": "#beaa97",
+     "files": [
+      "prlr121c1s1",
+      "prlr121c1s2",
+      "prlr121c1s3",
+      "prlr121c1s4"
+     ]
+    },
+    {
+     "name": "رمادي غامق",
+     "name_en": "Charcoal",
+     "hex": "#474443",
+     "files": [
+      "prlr121c2s1",
+      "prlr121c2s2",
+      "prlr121c2s3",
+      "prlr121c2s4"
+     ]
+    },
+    {
+     "name": "كافيه",
+     "name_en": "Coffee",
+     "hex": "#6a5546",
+     "files": [
+      "prlr121c3s1",
+      "prlr121c3s2",
+      "prlr121c3s3",
+      "prlr121c3s4"
+     ]
+    },
+    {
+     "name": "بترولي",
+     "name_en": "Petrol",
+     "hex": "#384c52",
+     "files": [
+      "prlr121c4s1",
+      "prlr121c4s2",
+      "prlr121c4s3",
+      "prlr121c4s4"
+     ]
+    },
+    {
+     "name": "زيتي",
+     "name_en": "Olive",
+     "hex": "#52513c",
+     "files": [
+      "prlr121c5s1",
+      "prlr121c5s2",
+      "prlr121c5s3",
+      "prlr121c5s4"
+     ]
+    },
+    {
+     "name": "كحلي",
+     "name_en": "Navy",
+     "hex": "#262d3e",
+     "files": [
+      "prlr121c6s1",
+      "prlr121c6s2",
+      "prlr121c6s3",
+      "prlr121c6s4"
+     ]
+    },
+    {
+     "name": "نبيتي",
+     "name_en": "Burgundy",
+     "hex": "#562129",
+     "files": [
+      "prlr121c7s1",
+      "prlr121c7s2",
+      "prlr121c7s3",
+      "prlr121c7s4"
      ]
     }
    ]
