@@ -21,7 +21,7 @@ $steps = [
 </section>
 <main id="main">
 <?php if ($o): ?>
-<section id="offer"><div class="wrap"><?php if ($o['image']): ?><img src="<?= e(webp($o['image'])) ?>" alt="<?= t('غرفة النوم والسفرة والركنة اللي في العرض', 'The bedroom, dining set and sofa in the offer') ?>" loading="lazy" width="1200" height="900"><?php endif ?><div class="words">
+<section id="offer"><div class="wrap"><?php if ($o['image']): ?><img src="<?= e(webp($o['image'])) ?>" alt="<?= t('غرفة النوم والسفرة والركنة اللي في العرض', 'The bedroom, dining set and sofa in the offer') ?>" loading="lazy" width="1200" height="838"><?php endif ?><div class="words">
   <div><h2><?= e($o['title']) ?></h2><ul><?php foreach ($o['items'] as $i): ?><li><?= e($i) ?></li><?php endforeach ?></ul></div>
   <div class="deal"><p class="big"><?= money($o['price']) ?> <span><?= t('جنيه بس', 'EGP only') ?></span></p><?php if ($o['old'] > $o['price']): ?><p><?= t('بدل', 'Instead of') ?> <s><?= money($o['old']) ?></s><?= t('، يعني توفّر ', ', you save ') . egp($o['old'] - $o['price']) ?></p><?php endif ?>
   <?php if ($o['days']): ?><p class="left"><?= en() ? ($o['days'] === 1 ? 'Last day today' : $o['days'] . ' days left') : ($o['days'] === 1 ? 'النهارده آخر يوم' : ($o['days'] === 2 ? 'فاضل يومين' : 'فاضل ' . $o['days'] . ($o['days'] <= 10 ? ' أيام' : ' يوم'))) ?></p><?php endif ?>

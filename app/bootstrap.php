@@ -74,7 +74,19 @@ function offer(): ?array {
     return ['title' => ts('offer_title'), 'items' => array_values(array_filter(array_map('trim', explode("\n", ts('offer_items'))))), 'price' => (int)setting('offer_price'), 'old' => (int)setting('offer_old'), 'end' => $end, 'image' => setting('offer_image'),
         'days' => $end ? (int)(new DateTime('today'))->diff(new DateTime($end))->days + 1 : null];
 }
-function categories(bool $all = false): array { return rows('SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.visible = 1) n FROM categories c ' . ($all ? '' : 'WHERE c.visible = 1 ') . 'ORDER BY c.sort, c.id'); }
+function categories(bool $all = false): array { return rows('SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.visible = 1) n, (SELECT MIN(p.price) FROM products p WHERE p.category_id = c.id AND p.visible = 1 AND p.price > 0' . (launched() ? ' AND p.price_draft = 0' : '') . ') low FROM categories c ' . ($all ? '' : 'WHERE c.visible = 1 ') . 'ORDER BY c.sort, c.id'); }
+/** 6 منتجات للرئيسية: اتنين من كل قسم، عشان متبقاش كلها من قسم واحد. الصور التجريبية في الآخر */
+function picks(): array {
+    $all = rows(P_SELECT . 'WHERE p.visible = 1 AND c.visible = 1 AND p.featured = 1 ORDER BY c.sort, p.id DESC'); $n = []; $a = []; $b = [];
+    foreach ($all as $p) { $n[$p['category_id']] = ($n[$p['category_id']] ?? 0) + 1; if ($n[$p['category_id']] <= 2 && !str_starts_with((string)$p['cover'], 'demo')) $a[] = $p; else $b[] = $p; }
+    return array_slice([...$a, ...$b], 0, 6);
+}
+/** "تبدأ من" بتتحسب من أرخص منتج ظاهر، عشان متختلفش عن الأسعار اللي تحتها */
+function cat_note(array $c): string {
+    if (!preg_match('/^(تبدأ|يبدأ|بيبدأ|from|starts)/iu', tr($c, 'note'))) return tr($c, 'note');
+    $low = $c['low'] ?? row('SELECT MIN(price) m FROM products WHERE category_id = ? AND visible = 1 AND price > 0' . (launched() ? ' AND price_draft = 0' : ''), [$c['id']])['m'];
+    return $low ? t('تبدأ من ', 'From ') . egp($low) : '';
+}
 /** الغلاف: أول صورة في أول لون */
 const COVER = '(SELECT i.file FROM images i LEFT JOIN colors k ON k.id = i.color_id WHERE i.product_id = p.id ORDER BY COALESCE(k.sort, -1), i.sort, i.id LIMIT 1)';
 const P_SELECT = 'SELECT p.*, c.name cname, c.name_en cname_en, c.slug cslug, c.image cimage, ' . COVER . ' cover FROM products p JOIN categories c ON c.id = p.category_id ';

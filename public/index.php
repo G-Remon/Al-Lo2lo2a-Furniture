@@ -23,7 +23,7 @@ if ($path === '/search.json') {
 }
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && empty($_SERVER['QUERY_STRING'])) { $f = cache_file($full); if (is_file($f)) { readfile($f); exit; } $cache_to = $f; }
 
-if ($path === '/') view('home', ['title' => t('اللؤلؤة للأثاث', 'Alloloa Furniture'), 'home' => true, 'products' => rows(P_SELECT . 'WHERE p.visible = 1 AND c.visible = 1 AND p.featured = 1 ORDER BY p.id DESC LIMIT 8')]);
+if ($path === '/') view('home', ['title' => t('اللؤلؤة للأثاث', 'Alloloa Furniture'), 'home' => true, 'products' => picks()]);
 if ($path === '/offers') {
     $o = offer(); $n = $o ? $o['title'] . t(' بـ ', ' for ') . egp($o['price']) : t('عروض الأثاث', 'Furniture offers');
     view('offers', ['title' => $n, 'tour' => true, 'img' => setting('offer_image') ?: '/assets/img/share.jpg', 'desc' => $o ? $n . t(' بدل ', ' instead of ') . egp($o['old']) . ': ' . implode(t('، ', ', '), $o['items']) . '.' : t('عروض اللؤلؤة للأثاث، وجولة 3D في شقة مفروشة.', 'Alloloa Furniture offers, and a 3D walk through a furnished apartment.')]);
@@ -43,7 +43,7 @@ if ($path === '/products' || preg_match('~^/c/([a-z0-9-]+)$~', $path, $m)) {
     $s = trim(mb_substr(is_string($_GET['q'] ?? '') ? ($_GET['q'] ?? '') : '', 0, 60));
     if ($s !== '') { $w .= " AND (p.name LIKE ? ESCAPE '!' OR p.name_en LIKE ? ESCAPE '!' OR p.code LIKE ? ESCAPE '!' OR p.material LIKE ? ESCAPE '!')"; $k = '%' . strtr($s, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%'; array_push($a, $k, $k, $k, $k); }
     $sort = $_GET['sort'] ?? ''; $real = launched() ? 'CASE WHEN p.price_draft = 1 THEN NULL ELSE p.price END' : 'p.price'; $o = ['low' => "$real IS NULL, $real", 'high' => "$real DESC"][is_string($sort) ? $sort : ''] ?? 'p.id DESC';
-    view('list', ['title' => $cat ? tr($cat, 'name') : t('كل المنتجات', 'All products'), 'cat' => $cat, 'desc' => $cat ? trim(tr($cat, 'name') . ': ' . tr($cat, 'note') . '. ' . tr($cat, 'about')) : t('كل منتجات اللؤلؤة للأثاث بالصور والأكواد: غرف نوم، سفرة، ركن، أنتريهات، غرف أطفال وشباب، ومراتب يانسن.', 'All Alloloa Furniture products with photos and codes: bedrooms, dining, corner sofas, living rooms, kids and youth rooms, and Janssen mattresses.'), 'img' => $cat['image'] ?? '/assets/img/share.jpg', 's' => $s, 'sort' => $sort, 'products' => rows(P_SELECT . "$w ORDER BY $o LIMIT 300", $a)]);
+    view('list', ['title' => $cat ? tr($cat, 'name') : t('كل المنتجات', 'All products'), 'cat' => $cat, 'desc' => $cat ? trim(tr($cat, 'name') . ': ' . cat_note($cat) . '. ' . tr($cat, 'about')) : t('كل منتجات اللؤلؤة للأثاث بالصور والأكواد: غرف نوم، سفرة، ركن، أنتريهات، غرف أطفال وشباب، ومراتب يانسن.', 'All Alloloa Furniture products with photos and codes: bedrooms, dining, corner sofas, living rooms, kids and youth rooms, and Janssen mattresses.'), 'img' => $cat['image'] ?? '/assets/img/share.jpg', 's' => $s, 'sort' => $sort, 'products' => rows(P_SELECT . "$w ORDER BY $o LIMIT 300", $a)]);
 }
 if ($path === '/sitemap.xml') {
     header('Content-Type: application/xml; charset=utf-8'); $u = [['/'], ['/offers', setting('offer_image')], ['/products'], ['/custom']];
