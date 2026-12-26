@@ -13,6 +13,7 @@ $rooms = [
     <?php else: ?><h1><?= t('شقتك كلها من مكان واحد', 'Your whole apartment, one place') ?></h1><p><?= t('مفيش عرض شغّال دلوقتي، بس تقدر تتفرّج على شقة مفروشة من عندنا.', 'There is no offer right now, but you can walk through an apartment we furnished.') ?></p><?php endif ?>
     <div class="acts"><a class="btn" href="<?= u('/offers/3d') ?>"><?= $cube . ($o ? t('شوف العرض في شقتك', 'See it in your apartment') : t('ادخل الشقة 3D', 'Step inside in 3D')) ?></a><a class="ghost" data-hit="wa" href="<?= e($msg) ?>" target="_blank" rel="noopener"><?php require __DIR__ . '/_wa.php' ?><?= t('اسأل عن العرض', 'Ask about the offer') ?></a></div></div>
 </section>
+<section id="terms"><div class="wrap"><?php require __DIR__ . '/_perks.php' ?></div></section>
 <section id="gets"><div class="wrap"><h2><?= $o ? t('اللي هتاخده بالسعر ده', 'What you get for this price') : t('من جوه الشقة', 'Inside the apartment') ?></h2>
   <?php foreach ($rooms as [$slug, $f, $n, $d]): if (!isset($by[$slug])) continue; ?><article class="get"><div class="duo"><img src="/assets/offer/<?= $f ?>.webp" alt="<?= $n ?>" loading="lazy" width="1400" height="933"><img src="/assets/offer/<?= $f ?>-d.webp" alt="" loading="lazy" width="800" height="1000"></div><div><h3><?= $n ?></h3><p><?= $d ?></p><a href="<?= u('/c/' . $slug) ?>"><?= t('شوف موديلات تانية', 'See other models') ?></a></div></article><?php endforeach ?>
 </div></section>

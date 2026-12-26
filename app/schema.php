@@ -5,6 +5,7 @@ function install(PDO $d): void {
     if ((int)$v < 2) migrate2($d);
     if ((int)$v < 3) migrate3($d);
     if ((int)$v < 4) migrate4($d);
+    if ((int)$v < 5) migrate5($d);
     add_ready($d);
 }
 /** 2: نسخة إنجليزي. بيضيف خانات ومبيلمسش أي حاجة مكتوبة */
@@ -50,6 +51,15 @@ function migrate4(PDO $d): void {
     foreach (['dining' => ["السفرة الكاملة 47,000\u{a0}ج", 'Complete dining set EGP 47,000'], 'corners' => ["ركنة سرير وسحارة 27,000\u{a0}ج", 'Sofa bed with storage EGP 27,000']] as $c => $w) { $u($c, 'note', $w[0], 'تبدأ من'); $u($c, 'note_en', $w[1], 'From'); }
     if (!$d->query("SELECT 1 FROM settings WHERE k = 'sale_pct'")->fetchColumn()) $d->exec("INSERT INTO settings (k, v) VALUES ('sale_pct', '15')");
     $d->exec("UPDATE settings SET v = '4' WHERE k = 'schema'");
+}
+/** 5: تقسيط valU، وضمان 5 سنين، والاستلام في أقل من أسبوع. اللي اتكتب من الداشبورد مبيتغيّرش */
+function migrate5(PDO $d): void {
+    $g = fn(string $k) => $d->query('SELECT v FROM settings WHERE k = ' . $d->quote($k))->fetchColumn();
+    $s = function (string $k, string $v) use ($d) { $d->prepare('DELETE FROM settings WHERE k = ?')->execute([$k]); $d->prepare('INSERT INTO settings (k, v) VALUES (?, ?)')->execute([$k, $v]); };
+    foreach (['pay' => 'بتطبيق valU', 'pay_en' => 'With the valU app', 'warranty' => '5 سنين', 'warranty_en' => '5 years', 'lead' => 'في أقل من أسبوع', 'lead_en' => 'Less than a week'] as $k => $v) if ((string)$g($k) === '') $s($k, $v);
+    foreach (['faq' => ['فيه تقسيط؟ | لأ، البيع كاش.', "فيه تقسيط؟ | أيوه، عن طريق تطبيق valU.\nالضمان قد إيه؟ | 5 سنين.\nهستلم إمتى؟ | في أقل من أسبوع."],
+        'faq_en' => ['Do you offer instalments? | No, we sell for cash only.', "Do you offer instalments? | Yes, through the valU app.\nHow long is the warranty? | 5 years.\nWhen will I receive my order? | In less than a week."]] as $k => $w) if (($o = $g($k)) && str_contains($o, $w[0])) $s($k, str_replace($w[0], $w[1], $o));
+    $s('schema', '5');
 }
 /** المنتجات الجاهزة بصورها وألوانها (seed/ready.json): بتتضاف مرة واحدة، والمنتج التجريبي اللي محدش عدّله بيتشال مكانها */
 function add_ready(PDO $d): void {

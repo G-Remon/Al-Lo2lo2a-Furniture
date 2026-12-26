@@ -1,0 +1,5 @@
+<?php /* التقسيط والضمان والاستلام: من الداشبورد، والفاضي مش بيظهر */
+$pk = [['pay', t('تقسيط', 'Instalments'), '<rect x="2.5" y="5.5" width="19" height="13.5" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>'],
+    ['warranty', t('ضمان', 'Warranty'), '<path d="M12 2.8 4.5 5.6v5.6c0 4.9 3.1 8.2 7.5 10 4.4-1.8 7.5-5.1 7.5-10V5.6Z"/><path d="m8.7 11.9 2.4 2.4 4.3-4.6"/>'],
+    ['lead', t('الاستلام', 'Ready in'), '<path d="M2.5 6h11.5v10.5H2.5zM14 9.5h4l3.5 3.6v3.4H14z"/><circle cx="7" cy="17.6" r="2"/><circle cx="17.3" cy="17.6" r="2"/>']];
+if (array_filter($pk, fn($x) => ts($x[0]) !== '')): ?><ul class="perks"><?php foreach ($pk as [$k, $n, $i]): if (ts($k) === '') continue; $lg = $k === 'pay' ? setting('pay_logo') : ''; ?><li><?php if ($lg): ?><img src="<?= e(webp($lg)) ?>" alt="valU"><?php else: ?><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?= $i ?></svg><?php endif ?><span><?= $n ?></span><b><?= e(ts($k)) ?></b></li><?php endforeach ?></ul><?php endif ?>

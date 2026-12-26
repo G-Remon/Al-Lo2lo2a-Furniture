@@ -5,6 +5,7 @@
     <div class="acts"><a class="btn" href="<?= u('/products') ?>"><?= t('شوف المنتجات', 'See products') ?></a><a class="ghost" href="<?= u('/offers') ?>"><?= $o ? t('عرض الشقة ', 'Apartment offer ') . egp($o['price']) : t('العروض', 'Offers') ?></a></div></div>
 </section>
 <section id="why"><div class="wrap"><p><b><?= t('40 سنة', '40 years') ?></b><?= t('خبرة في الأثاث', 'of furniture experience') ?></p><p><b><?= t('على مقاسك', 'Your size') ?></b><?= t('ابعت التصميم وإحنا ننفّذه', 'Send the design and we build it') ?></p><p><b><?= t('يانسن', 'Janssen') ?></b><?= t('إحنا الوكيل الحصري للمراتب', 'We are the exclusive mattress dealer') ?></p></div></section>
+<section id="terms"><div class="wrap"><?php require __DIR__ . '/_perks.php' ?></div></section>
 <section id="rooms"><div class="wrap"><h2><?= t('اختار الأوضة', 'Choose a room') ?></h2>
   <div class="rooms"><?php foreach ($cats as $c): ?><a href="<?= u('/c/' . e($c['slug'])) ?>"><?php if ($c['image']): ?><img src="<?= e(tile($c['image'])) ?>" alt="<?= e(tr($c, 'name')) ?>" loading="lazy" width="620" height="620"><?php endif ?><span><b><?= e(tr($c, 'name')) ?></b><?= e(cat_note($c)) ?></span></a><?php endforeach ?></div>
 </div></section>

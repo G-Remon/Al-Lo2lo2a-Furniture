@@ -148,9 +148,10 @@ if ($at === 'settings') {
             go('/admin/settings');
         }
         set_setting('offer_on', isset($_POST['offer_on']) ? '1' : '0');
-        foreach (['offer_title' => 120, 'offer_items' => 800, 'whatsapp' => 20, 'phone' => 20, 'address' => 200, 'hours' => 120, 'hero_title' => 80, 'hero_text' => 200, 'faq' => 3000, 'hero_title_en' => 80, 'hero_text_en' => 250, 'offer_title_en' => 120, 'offer_items_en' => 800, 'faq_en' => 3000, 'address_en' => 200, 'hours_en' => 120, 'lead' => 120, 'ship' => 160, 'warranty' => 160, 'lead_en' => 120, 'ship_en' => 160, 'warranty_en' => 160] as $k => $n) set_setting($k, txt($k, $n));
+        foreach (['offer_title' => 120, 'offer_items' => 800, 'whatsapp' => 20, 'phone' => 20, 'address' => 200, 'hours' => 120, 'hero_title' => 80, 'hero_text' => 200, 'faq' => 3000, 'hero_title_en' => 80, 'hero_text_en' => 250, 'offer_title_en' => 120, 'offer_items_en' => 800, 'faq_en' => 3000, 'address_en' => 200, 'hours_en' => 120, 'pay' => 80, 'pay_en' => 80, 'lead' => 120, 'ship' => 160, 'warranty' => 160, 'lead_en' => 120, 'ship_en' => 160, 'warranty_en' => 160] as $k => $n) set_setting($k, txt($k, $n));
         foreach (['offer_price', 'offer_old'] as $k) set_setting($k, (string)(num($k) ?? 0));
         set_setting('offer_end', preg_match('/^\d{4}-\d\d-\d\d$/', txt('offer_end')) ? txt('offer_end') : ''); $fb = txt('facebook', 200); set_setting('facebook', str_starts_with($fb, 'https://') ? $fb : '');
+        if (($t = files('pay_logo')) && ($f = save_image($t[0]))) set_setting('pay_logo', "/uploads/$f.jpg");
         if (($t = files('offer_image')) && ($f = save_image($t[0]))) set_setting('offer_image', "/uploads/$f.jpg");
         flash('اتحفظ وظهر في الموقع.'); go('/admin/settings');
     }
