@@ -123,3 +123,4 @@ footer{background:radial-gradient(90% 60% at 80% 0,#3b2415,transparent 70%),var(
 @view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 #zoom p{direction:ltr}.res img{flex:none}.big-hint{bottom:auto;top:12px}@media(max-width:759px){.home:has(.top:not(.stuck)) .wa-float{transform:translateY(140px)}}
 .foot{padding-bottom:76px}
+#zoom p{inset-inline:auto;left:22px}[dir=rtl] #zoom p{left:auto;right:22px}
