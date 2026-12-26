@@ -6,5 +6,7 @@
     "build": "esbuild src/site.js src/tour.js --bundle --splitting --minify --format=esm --target=es2020 --outdir=public/assets",
     "dev": "php -S localhost:8000 -t public public/index.php"
   },
-  "devDependencies": { "esbuild": "0.28.2", "three": "0.188.0" }
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
 }

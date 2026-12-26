@@ -18,7 +18,7 @@ $('#find').addEventListener('click', () => { setMenu(false); dlg.showModal(); bo
 $('[value=close]', dlg).addEventListener('click', () => dlg.close()); dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.res a')) dlg.close(); });
 box.addEventListener('input', () => { clearTimeout(sid); const q = box.value.trim(), me = ++turn; if (!q) { res.textContent = ''; return; }
   sid = setTimeout(async () => { let l = []; try { l = await (window.localSearch ? localSearch(q) : fetch((EN ? '/en' : '') + '/search.json?q=' + encodeURIComponent(q)).then(r => r.json())); } catch { return; } if (me !== turn) return; res.textContent = '';
-    for (const p of l) { const a = document.createElement('a'), t = document.createElement('span'), b = document.createElement('b'); a.href = p.href || '/p/' + p.code; if (p.img) { const i = new Image(); i.src = p.img; i.alt = ''; a.append(i); } b.textContent = p.name; t.append(b, p.price + tx('، ', ', ') + p.code); a.append(t); res.append(a); }
+    for (const p of l) res.append(row(p));
     if (!l.length) { const t = document.createElement('p'); t.textContent = tx('مفيش نتيجة. جرّب كلمة تانية، أو اسألنا على واتساب.', 'No results. Try another word, or ask us on WhatsApp.'); res.append(t); } }, 180); });
 
 /* عدّاد مجمّع للداشبورد */
@@ -26,56 +26,59 @@ const pid = document.body.dataset.pid || 0, hit = (k, p = pid) => { if (!window.
 if (pid) hit('view'); try { if (!sessionStorage.v) { sessionStorage.v = 1; hit('visit'); } } catch {}
 document.addEventListener('click', e => { const a = e.target.closest('[data-hit]'); if (a) hit(a.dataset.hit, a.dataset.pid || pid); });
 
-/* باب الرئيسية */
-const hero = $('#hero');
-if (hero) {
-  const b = $$('.pick button', hero), d = $$('.door a', hero), door = $('.door', hero); let at = 0, timer, x0 = null, moved = false;
-  const load = i => { const m = $('img', d[i]); if (m.dataset.src) { if (m.dataset.srcset) m.srcset = m.dataset.srcset; m.src = m.dataset.src; delete m.dataset.src; } return m.decode().catch(() => {}); };
-  const go = async i => { i = (i + d.length) % d.length; if (i === at) return; const from = at; at = i; await load(i); if (at !== i) return;
-    d.forEach((a, j) => { a.classList.toggle('on', j === i); a.style.zIndex = j === i ? 3 : j === from ? 1 : 0; a.tabIndex = j === i ? 0 : -1; a.ariaHidden = j === i ? null : 'true'; b[j].setAttribute('aria-pressed', j === i); });
-    d[from].style.clipPath = 'inset(0)'; setTimeout(() => { d[from].style.clipPath = ''; }, 900);
-    hero.style.setProperty('--bg', b[i].dataset.bg); hero.style.setProperty('--fg', b[i].dataset.fg);
-    const row = b[0].parentElement; row.scrollTo({ left: b[i].offsetLeft + b[i].offsetWidth / 2 - row.clientWidth / 2, behavior: 'smooth' }); load((i + 1) % d.length); };
-  const halt = () => { clearInterval(timer); timer = 0; };
-  b.forEach((x, i) => x.addEventListener('click', () => { halt(); go(i); }));
-  door.addEventListener('pointerdown', e => { x0 = e.clientX; moved = false; }); addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { moved = true; halt(); go(at + ((dx > 0) !== EN ? 1 : -1)); } });
-  door.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }); door.addEventListener('dragstart', e => e.preventDefault());
-  for (const k of ['pointerenter', 'focusin']) hero.addEventListener(k, e => { if (e.pointerType !== 'touch') halt(); });
-  if (d.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) addEventListener('load', () => { load(1); timer = setInterval(() => { if (scrollY < innerHeight * .6 && !document.hidden) go(at + 1); }, 5000); });
-}
+/* اختياراتي: الأكواد بس بتتحفظ على جهاز الزائر، والاسم والسعر بييجوا من الموقع */
+const picked = $('#picked'), likes = $('#likes'), list = $('.res', picked), send = $('.wa', picked);
+let mine = []; try { mine = JSON.parse(localStorage.likes || '[]').filter(c => /^[A-Z]{1,4}-\d+$/.test(c)).slice(0, 40); } catch {}
+const mark = () => { $$('[data-like]').forEach(b => b.setAttribute('aria-pressed', mine.includes(b.dataset.like))); const n = $('b', likes); n.hidden = !mine.length; n.textContent = mine.length; };
+const keep = c => { mine = mine.includes(c) ? mine.filter(x => x !== c) : [...mine, c].slice(-40); try { localStorage.likes = JSON.stringify(mine); } catch {} mark(); };
+const row = p => { const a = document.createElement('a'), t = document.createElement('span'), b = document.createElement('b'); a.href = p.href || '/p/' + p.code; if (p.img) { const i = new Image(); i.src = p.img; i.alt = ''; a.append(i); } b.textContent = p.name; t.append(b, p.price + tx('، ', ', ') + p.code); a.append(t); return a; };
+const showMine = async () => { let l = []; if (mine.length) try { l = window.localPick ? localPick(mine) : await fetch((EN ? '/en' : '') + '/search.json?codes=' + mine.join()).then(r => r.json()); } catch { list.textContent = tx('النت وقف. جرّب تاني.', 'Connection lost. Try again.'); return; }
+  list.textContent = ''; $('.none2', picked).hidden = !!l.length; send.hidden = !l.length;
+  l.forEach(p => { const d = document.createElement('div'), x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', tx('شيل ', 'Remove ') + p.name); x.addEventListener('click', () => { keep(p.code); showMine(); }); d.append(row(p), x); list.append(d); });
+  send.href = `https://wa.me/${picked.dataset.wa}?text=${encodeURIComponent([tx('أهلاً، عاجبني الموديلات دي وعايز تفاصيلها:', 'Hello, I like these models and would like details:'), ...l.map(p => `- ${p.name} (${p.code})`)].join('\n'))}`; };
+likes.addEventListener('click', () => { setMenu(false); picked.showModal(); showMine(); });
+picked.addEventListener('click', e => { if (e.target === picked || e.target.closest('[value=close], .res a')) picked.close(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-like]'); if (b) { e.preventDefault(); keep(b.dataset.like); } });
+addEventListener('pageshow', e => { if (e.persisted) { try { mine = JSON.parse(localStorage.likes || '[]'); } catch {} mark(); } }); mark();
 
-/* الجولة */
+/* صور المنتج: أسهم، وعدّاد، وتكبير ملو الشاشة */
+const step = (g, d) => g.scrollBy({ left: d * g.clientWidth * (EN ? 1 : -1), behavior: 'smooth' });
+let zoom;
+const openZoom = (ims, at) => {
+  if (!zoom) { zoom = document.createElement('dialog'); zoom.id = 'zoom'; zoom.setAttribute('aria-label', tx('الصورة مكبّرة', 'Enlarged photo')); zoom.innerHTML = `<button type="button" aria-label="${tx('اقفل', 'Close')}">×</button><p></p><div class="rail" tabindex="0"></div>`; document.body.append(zoom);
+    const rail = $('.rail', zoom), n = $('p', zoom); $('button', zoom).addEventListener('click', () => zoom.close());
+    rail.addEventListener('click', e => { const im = e.target.closest('img'); if (!im) return; const d = im.parentElement, r = im.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height; if (d.classList.toggle('in')) { const w = d.scrollWidth - d.clientWidth; d.scrollTop = fy * d.scrollHeight - d.clientHeight / 2; d.scrollLeft = EN ? fx * d.scrollWidth - d.clientWidth / 2 : fx * d.scrollWidth - d.clientWidth / 2 - w; } });
+    rail.addEventListener('scroll', () => { n.textContent = Math.round(Math.abs(rail.scrollLeft) / rail.clientWidth) + 1 + ' / ' + rail.children.length; }, { passive: true });
+    zoom.addEventListener('keydown', e => { if (e.key.startsWith('Arrow')) { e.preventDefault(); step(rail, (e.key === 'ArrowLeft') === EN ? -1 : 1); } }); }
+  const rail = $('.rail', zoom); rail.textContent = ''; ims.forEach(m => { const d = document.createElement('div'), i = new Image(); i.src = m.src; i.alt = m.alt; d.append(i); rail.append(d); });
+  zoom.showModal(); rail.scrollLeft = at * rail.clientWidth * (EN ? 1 : -1); $('p', zoom).textContent = at + 1 + ' / ' + ims.length; rail.focus({ preventScroll: true });
+};
+document.addEventListener('click', e => { const b = e.target.closest('.galbox .go'); if (b) return step($('.gal', b.parentElement), b.classList.contains('fw') ? 1 : -1); const m = e.target.closest('.gal img'); if (m) { const l = [...m.parentElement.children].filter(x => !x.hidden); openZoom(l, l.indexOf(m)); } });
+
+/* الجولة: باب الشقة بيتفتح، والكاميرا بتمشي جوه صور حقيقية ليها عمق */
 const tour = $('#tour');
 if (tour) {
-  const canvas = $('canvas', tour), veil = $('.veil', tour), caps = $$('.cap', tour), dots = $$('.steps a', tour);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let t = null;
-  const flat = () => { tour.classList.replace('live', 'flat'); caps.forEach(c => c.classList.add('on')); head.classList.remove('over'); };
-  tour.classList.add('live');
-  // الـ3D ملف منفصل بينزل بعد ما الصفحة تظهر، وصورة الكرسي مكانه لحد ما يجهز
-  const start = async () => { try { const { createTour } = await import('./tour.js'); t = createTour(canvas, { onFrame: paint }); run(); } catch { flat(); } };
-  const weak = navigator.connection?.saveData || navigator.deviceMemory <= 1;
-  if (reduce || weak) flat();
-  else { // أول لمسة، أو بعد ثانية من ظهور الصفحة
-    let gone = false; const once = () => { if (gone) return; gone = true; start(); };
-    for (const k of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll']) addEventListener(k, once, { once: true, passive: true });
-    const soon = () => setTimeout(once, 1000); document.readyState === 'complete' ? soon() : addEventListener('load', soon);
-  }
+  const canvas = $('canvas', tour), caps = $$('.cap', tour), dots = $$('.steps a', tour), look = $('.look', tour); let t = null;
+  // موبايل ضعيف أو حركة مقفولة: نفس الأوض صور ثابتة
+  const flat = () => { if (tour.classList.contains('flat')) return; tour.classList.remove('live', 'ready'); tour.classList.add('flat'); t?.stop(); t = null; caps.forEach(c => { c.classList.add('on'); c.style.opacity = ''; if (c.dataset.img && !$('.fp', c)) { const i = new Image(); i.className = 'fp'; i.loading = 'lazy'; i.alt = $('h2,h1', c).textContent; i.src = c.dataset.img; c.prepend(i); } }); head.classList.remove('over'); };
+  const start = async () => { try { const { createTour } = await import('./tour.js'); t = createTour(canvas, { onFrame: paint }); t.dead.catch(flat); await t.ready; run(); } catch { flat(); } };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData || navigator.deviceMemory <= 1) flat();
+  else { tour.classList.add('live'); caps.forEach((c, i) => { if (i) c.style.opacity = 0; }); document.readyState === 'complete' ? start() : addEventListener('load', start); }
+  const prog = () => { const r = tour.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
   function run() {
-    const prog = () => { const r = tour.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
-    const on = () => { t.set(prog()); const inside = tour.getBoundingClientRect().bottom > innerHeight * .86; head.classList.toggle('over', inside); };
+    const on = () => { if (!t || !tour.offsetHeight) return; t.set(prog()); head.classList.toggle('over', tour.getBoundingClientRect().bottom > innerHeight * .86); };
     addEventListener('scroll', on, { passive: true }); addEventListener('resize', on);
     t.jump(prog()); paint(prog()); on(); requestAnimationFrame(() => requestAnimationFrame(() => tour.classList.add('ready')));
-    new IntersectionObserver(([e]) => { t.show(e.isIntersecting); }).observe(tour);
+    new IntersectionObserver(([e]) => { t?.show(e.isIntersecting); }).observe(tour);
     dots.forEach(d => d.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: tour.offsetTop + d.dataset.p * (tour.offsetHeight - innerHeight), behavior: 'smooth' }); }));
-    $$('[data-fabric]').forEach(b => b.addEventListener('click', () => { t.fabric(b.dataset.fabric); $$('[data-fabric]').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
-    addEventListener('pagehide', e => { if (!e.persisted) t.stop(); });
+    $$('[data-fabric]').forEach(b => b.addEventListener('click', () => { t?.fabric(b.dataset.fabric, 'plain' in b.dataset); $$('[data-fabric]').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+    addEventListener('pagehide', e => { if (!e.persisted) t?.stop(); });
   }
   function paint(p) {
-    const k = p < .125 ? (p - .075) / .05 : 1 - (p - .125) / .035;
-    veil.style.opacity = Math.max(0, Math.min(1, k));
-    caps.forEach(c => { const a = +c.dataset.a, b = +c.dataset.b, inn = a <= 0 ? 1 : (p - a) / .025, out = b >= 1 ? 1 : (b - p) / .025, o = Math.max(0, Math.min(1, inn, out)); c.style.opacity = o; c.style.setProperty('--y', `${(1 - Math.min(1, Math.max(0, inn))) * 28 - (1 - Math.min(1, Math.max(0, out))) * 28}px`); c.classList.toggle('on', o > .5); });
-    let i = 0; dots.forEach((d, j) => { if (p >= d.dataset.p - .09) i = j; }); dots.forEach((d, j) => d.toggleAttribute('aria-current', j === i));
+    caps.forEach(c => { const a = +c.dataset.a, b = +c.dataset.b, inn = a <= 0 ? 1 : (p - a) / .02, out = b >= 1 ? 1 : (b - p) / .02, o = Math.max(0, Math.min(1, inn, out)); c.style.opacity = o; c.style.setProperty('--y', `${(1 - Math.min(1, Math.max(0, inn))) * 24 - (1 - Math.min(1, Math.max(0, out))) * 24}px`); c.classList.toggle('on', o > .5); });
+    tour.classList.toggle('talk', caps.some(c => c.classList.contains('on')));
+    look.classList.toggle('on', p > .215 && p < .3);
+    let i = 0; dots.forEach((d, j) => { if (p >= d.dataset.p - .07) i = j; }); dots.forEach((d, j) => d.toggleAttribute('aria-current', j === i));
   }
 }
 

@@ -1,0 +1,1 @@
+<svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3C5.2 15.4 3 12.2 3 8.9A4.9 4.9 0 0 1 12 6.3 4.9 4.9 0 0 1 21 8.9c0 3.3-2.2 6.5-9 11.4Z"/></svg>

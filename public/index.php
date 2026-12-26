@@ -18,8 +18,13 @@ if ($path === '/hit' && $_SERVER['REQUEST_METHOD'] === 'POST') { // عدّاد �
     http_response_code(204); exit;
 }
 if ($path === '/search.json') {
-    header('Content-Type: application/json; charset=utf-8'); $s = is_string($_GET['q'] ?? null) ? trim(mb_substr($_GET['q'], 0, 60)) : ''; $k = '%' . strtr($s, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
-    echo json_encode($s === '' ? [] : array_map(fn($p) => ['code' => $p['code'], 'name' => tr($p, 'name'), 'href' => u('/p/' . $p['code']), 'price' => price_text($p), 'img' => $p['cover'] ? '/uploads/s-' . $p['cover'] . '.webp' : ''], rows(P_SELECT . "WHERE p.visible = 1 AND c.visible = 1 AND (p.name LIKE ? ESCAPE '!' OR p.name_en LIKE ? ESCAPE '!' OR p.code LIKE ? ESCAPE '!' OR c.name LIKE ? ESCAPE '!' OR c.name_en LIKE ? ESCAPE '!' OR p.description LIKE ? ESCAPE '!') ORDER BY p.id DESC LIMIT 8", [$k, $k, $k, $k, $k, $k])), JSON_UNESCAPED_UNICODE); exit;
+    header('Content-Type: application/json; charset=utf-8'); $item = fn($p) => ['code' => $p['code'], 'name' => tr($p, 'name'), 'href' => u('/p/' . $p['code']), 'price' => price_text($p), 'img' => $p['cover'] ? '/uploads/s-' . $p['cover'] . '.webp' : ''];
+    if (is_string($_GET['codes'] ?? null)) { // اختياراتي: الاسم والسعر دايمًا من الداتا الحالية
+        $c = array_slice(array_values(array_filter(explode(',', strtoupper($_GET['codes'])), fn($x) => preg_match('/^[A-Z]{1,4}-\d+$/', $x))), 0, 40);
+        echo json_encode($c ? array_map($item, rows(P_SELECT . 'WHERE p.visible = 1 AND c.visible = 1 AND p.code IN (' . implode(',', array_fill(0, count($c), '?')) . ')', $c)) : [], JSON_UNESCAPED_UNICODE); exit;
+    }
+    $s = is_string($_GET['q'] ?? null) ? trim(mb_substr($_GET['q'], 0, 60)) : ''; $k = '%' . strtr($s, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
+    echo json_encode($s === '' ? [] : array_map($item, rows(P_SELECT . "WHERE p.visible = 1 AND c.visible = 1 AND (p.name LIKE ? ESCAPE '!' OR p.name_en LIKE ? ESCAPE '!' OR p.code LIKE ? ESCAPE '!' OR c.name LIKE ? ESCAPE '!' OR c.name_en LIKE ? ESCAPE '!' OR p.description LIKE ? ESCAPE '!') ORDER BY p.id DESC LIMIT 8", [$k, $k, $k, $k, $k, $k])), JSON_UNESCAPED_UNICODE); exit;
 }
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && empty($_SERVER['QUERY_STRING'])) { $f = cache_file($full); if (is_file($f)) { readfile($f); exit; } $cache_to = $f; }
 
