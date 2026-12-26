@@ -63,7 +63,7 @@ if (tour) {
   const flat = () => { if (tour.classList.contains('flat')) return; tour.classList.remove('live', 'ready'); tour.classList.add('flat'); t?.stop(); t = null; caps.forEach(c => { c.classList.add('on'); c.style.opacity = ''; if (c.dataset.img && !$('.fp', c)) { const i = new Image(); i.className = 'fp'; i.loading = 'lazy'; i.alt = $('h2,h1', c).textContent; i.src = c.dataset.img; c.prepend(i); } }); head.classList.remove('over'); };
   const start = async () => { try { const { createTour } = await import('./tour.js'); t = createTour(canvas, { onFrame: paint }); t.dead.catch(flat); await t.ready; run(); } catch { flat(); } };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData || navigator.deviceMemory <= 1) flat();
-  else { tour.classList.add('live'); caps.forEach((c, i) => { if (i) c.style.opacity = 0; }); document.readyState === 'complete' ? start() : addEventListener('load', start); }
+  else { tour.classList.add('live'); caps.forEach((c, i) => { if (i) c.style.opacity = 0; }); const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); start(); } }), watch = () => seen.observe(tour); document.readyState === 'complete' ? watch() : addEventListener('load', watch); }
   const prog = () => { const r = tour.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
   function run() {
     const on = () => { if (!t || !tour.offsetHeight) return; t.set(prog()); head.classList.toggle('over', tour.getBoundingClientRect().bottom > innerHeight * .86); };

@@ -42,7 +42,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:3
 /* العرض */
 #offer{background:var(--sand);padding:clamp(48px,8vw,96px) 0}#offer .wrap{display:grid;gap:30px}#offer img{border-radius:26px;width:100%;height:auto}
 .words{display:grid;gap:22px;align-content:center}.words>div{display:grid;gap:14px;justify-items:start}#offer ul{padding-inline-start:1.2em}#offer li::marker{color:var(--gold)}
-.big{color:var(--red);font-size:clamp(3.4rem,15vw,5.6rem);font-weight:700;line-height:1.1}.big span{font-size:1.4rem}.left{background:var(--cocoa);color:var(--cream);padding:3px 18px;border-radius:99px;font-weight:600}s{opacity:.8}
+.big{color:var(--cocoa);font-size:clamp(3.4rem,15vw,5.6rem);font-weight:700;line-height:1.1}.big span{font-size:1.4rem}.left{background:var(--cocoa);color:var(--cream);padding:3px 18px;border-radius:99px;font-weight:600}s{opacity:.8}
 @media(min-width:900px){#offer .wrap{grid-template-columns:1.15fr 1fr;gap:64px}}
 /* الأقسام: مربعات واضحة، الأوضة كلها باينة */
 #rooms,#picks{padding:clamp(48px,8vw,100px) 0 0}.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;margin-top:20px}.rooms a{text-decoration:none;display:grid;gap:10px;align-content:start}.rooms img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;transition:filter .3s}.rooms a:hover img{filter:brightness(1.06)}.rooms a:active img{filter:brightness(.9)}
@@ -124,3 +124,23 @@ footer{background:radial-gradient(90% 60% at 80% 0,#3b2415,transparent 70%),var(
 #zoom p{direction:ltr}.res img{flex:none}.big-hint{bottom:auto;top:12px}@media(max-width:759px){.home:has(.top:not(.stuck)) .wa-float{transform:translateY(140px)}}
 .foot{padding-bottom:76px}
 #zoom p{inset-inline:auto;left:22px}[dir=rtl] #zoom p{left:auto;right:22px}
+/* صفحة العرض: صورة الشقة مالية الشاشة والسعر فوقها، والـ3D بالزرار بس */
+#deal{position:relative;background:#23140b;color:#fbf7f0;min-height:min(100svh,900px);display:grid;align-items:end;overflow:hidden}
+#deal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+#deal::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(35,20,11,.28),transparent 22%,transparent 42%,rgba(35,20,11,.86) 61%,#23140b 82%)}
+#deal .wrap{position:relative;z-index:2;display:grid;gap:12px;justify-items:start;padding-block:140px 44px}
+#deal h1{font-size:clamp(1.9rem,8vw,3.4rem);text-shadow:0 2px 30px rgba(28,15,8,.5)}#deal h1+p:not(.amount){max-width:30em}
+.amount{font-size:1.15rem;line-height:1.1}.amount b{font-size:clamp(3.7rem,17vw,7rem);line-height:1;letter-spacing:-.02em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}.amount s{margin-inline-start:12px;font-size:1.3rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:4px 16px;border-radius:99px;background:rgba(251,247,240,.16);backdrop-filter:blur(8px);font-weight:600}.chips span+span{background:#fbf7f0;color:var(--deep)}
+#deal .acts{margin-top:6px}#deal .ghost svg{width:22px}@media(max-width:480px){#deal .acts{display:grid;width:100%}}
+@media(min-width:900px){#deal{align-items:center}#deal .wrap{gap:18px;padding-block:140px 70px}#deal::after{background:linear-gradient(to left,rgba(28,15,8,.88) 8%,rgba(28,15,8,.55) 36%,transparent 62%)}[dir=ltr] #deal::after{background:linear-gradient(to right,rgba(28,15,8,.88) 8%,rgba(28,15,8,.55) 36%,transparent 62%)}[dir=ltr] #deal img{transform:scaleX(1)}#deal h1{max-width:9em}#deal .btn{min-height:60px;padding-inline:34px;font-size:1.1rem}#deal .ghost{min-height:60px}}
+/* كل أوضة: صورتها كبيرة، وفوقها لقطة قريبة */
+#gets{padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,80px)}#gets .wrap{display:grid;gap:clamp(48px,8vw,120px)}
+.get{display:grid;gap:20px}.get>div:last-child{display:grid;gap:12px;justify-items:start;align-content:center}.get h3{margin:0;font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.35}.get p{max-width:28em;font-size:1.05rem}.get a{font-weight:600;text-underline-offset:7px;text-decoration-color:var(--gold);padding-block:8px}
+.duo{position:relative;padding-bottom:15%}.duo img{height:auto}.duo img:first-child{width:100%;border-radius:20px;box-shadow:0 30px 56px -36px rgba(58,35,22,.7)}.duo img+img{position:absolute;bottom:0;inset-inline-start:16px;width:36%;border-radius:16px;box-shadow:0 0 0 6px var(--cream),0 24px 44px -20px rgba(35,20,11,.6)}
+@media(min-width:900px){.get{grid-template-columns:1.75fr 1fr;gap:72px;align-items:center}.get:nth-of-type(even){grid-template-columns:1fr 1.75fr}.get:nth-of-type(even) .duo{order:2}.duo{padding-bottom:9%}.duo img+img{width:31%;inset-inline:auto -28px}.get:nth-of-type(even) .duo img+img{inset-inline:-28px auto}.get h3{font-size:2.6rem}.get p{font-size:1.15rem}}
+/* باب الجولة */
+#enter{background:var(--deep);color:var(--cream)}#enter .wrap{display:grid;gap:18px;padding:36px 0 56px;text-decoration:none}#enter img{width:100%;height:auto;border-radius:20px}#enter .wrap>div{display:grid;gap:14px;justify-items:start;align-content:center}@media(min-width:900px){#enter .wrap{grid-template-columns:1.6fr 1fr;gap:64px;padding:80px 0}}
+.quit{position:absolute;z-index:4;bottom:auto;top:16px;inset-inline-end:16px;padding:9px 20px;border-radius:99px;background:rgba(251,247,240,.94);color:var(--deep);font-weight:600;font-size:.95rem;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .3s}.top.away~#tour .quit{opacity:1;visibility:visible}
+#offer .btn svg{width:24px}
+#gets h2{margin-bottom:calc(-.35*clamp(48px,8vw,120px))}@media(max-width:899px){body:has(#deal):has(.top:not(.stuck)) .wa-float{transform:translateY(140px)}}

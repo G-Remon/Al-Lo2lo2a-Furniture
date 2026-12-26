@@ -31,8 +31,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && empty($_SERVER['QUERY_STRING'])) { $
 if ($path === '/') view('home', ['title' => t('اللؤلؤة للأثاث', 'Alloloa Furniture'), 'home' => true, 'products' => rows(P_SELECT . 'WHERE p.visible = 1 AND c.visible = 1 AND p.featured = 1 ORDER BY p.id DESC LIMIT 8')]);
 if ($path === '/offers') {
     $o = offer(); $n = $o ? $o['title'] . t(' بـ ', ' for ') . egp($o['price']) : t('عروض الأثاث', 'Furniture offers');
-    view('offers', ['title' => $n, 'tour' => true, 'img' => setting('offer_image') ?: '/assets/img/share.jpg', 'desc' => $o ? $n . t(' بدل ', ' instead of ') . egp($o['old']) . ': ' . implode(t('، ', ', '), $o['items']) . '.' : t('عروض اللؤلؤة للأثاث، وجولة 3D في شقة مفروشة.', 'Alloloa Furniture offers, and a 3D walk through a furnished apartment.')]);
+    view('offers', ['title' => $n, 'home' => false, 'img' => setting('offer_image') ?: '/assets/img/share.jpg', 'desc' => $o ? $n . t(' بدل ', ' instead of ') . egp($o['old']) . ': ' . implode(t('، ', ', '), $o['items']) . '.' : t('عروض اللؤلؤة للأثاث، ومعاها جولة 3D في شقة مفروشة.', 'Alloloa Furniture offers, and a 3D walk through a furnished apartment.')]);
 }
+if ($path === '/offers/3d') view('tour', ['title' => t('جولة 3D في شقة العرض', '3D tour of the offer apartment'), 'tour' => true, 'desc' => t('اتمشّى في شقة العرض من موبايلك: الركنة والسفرة وغرفة النوم.', 'Walk through the offer apartment from your phone: the sofa, dining room and bedroom.')]);
 if ($path === '/custom') view('custom', ['title' => t('نفّذ تصميمك', 'Build your own design')]);
 if (preg_match('~^/p/([A-Za-z]{1,4}-\d+)$~', $path, $m)) {
     $p = row(P_SELECT . 'WHERE p.code = ? AND p.visible = 1 AND c.visible = 1', [strtoupper($m[1])]) ?? not_found();
