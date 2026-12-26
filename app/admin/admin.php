@@ -67,12 +67,13 @@ if ($at === '') {
 if ($at === 'prices') { // الاسم والسعر والوصف والمقاس والخامة لكل منتجات القسم من صفحة واحدة
     $cats = categories(true); foreach ($cats as &$x) $x['left'] = (int)row('SELECT COUNT(*) n FROM products WHERE category_id = ? AND (price IS NULL OR price_draft = 1)', [$x['id']])['n']; unset($x);
     $c = (int)($_GET['c'] ?? 0); if (!in_array($c, array_map('intval', array_column($cats, 'id')), true)) $c = (int)($cats[0]['id'] ?? 0);
+    if ($post && ($_POST['do'] ?? '') === 'sale') { $n = min(90, max(0, num('sale_pct') ?? 0)); set_setting('sale_pct', (string)$n); flash($n ? "الخصم بقى {$n}٪ على كل الموقع." : 'الخصم اتقفل.'); go('/admin/prices?c=' . $c); }
     if ($post) {
         $n = 0; foreach ((array)($_POST['price'] ?? []) as $id => $v) {
             $p = row('SELECT * FROM products WHERE id = ?', [(int)$id]); if (!$p || !is_string($v)) continue; $hit = 0;
             $_POST['_a'] = $v; $_POST['_b'] = $_POST['old'][$id] ?? ''; $a = num('_a') ?: null; $b = num('_b') ?: null; $ok = !empty($_POST['ok'][$id]);
             if ((int)$a !== (int)$p['price'] || (int)$b !== (int)$p['old_price'] || ($ok && $p['price_draft'])) { q('UPDATE products SET price = ?, old_price = ?, price_draft = 0 WHERE id = ?', [$a, $b, $p['id']]); $hit = 1; }
-            foreach (['name' => 160, 'description' => 1500, 'dims' => 160, 'material' => 160] as $k => $max) {
+            foreach (['name' => 160, 'description' => 1500, 'dims' => 160, 'material' => 160, 'name_en' => 160, 'desc_en' => 1500] as $k => $max) {
                 $t = $_POST['f'][$id][$k] ?? null; if (!is_string($t)) continue; $t = trim(mb_substr(str_replace("\r\n", "\n", $t), 0, $max)); // المتصفح بيبعت السطر الجديد بشكل مختلف
                 if ($t === trim(str_replace("\r\n", "\n", (string)$p[$k])) || ($k === 'name' && $t === '')) continue; q("UPDATE products SET $k = ? WHERE id = ?", [$t, $p['id']]); $hit = 1;
             }

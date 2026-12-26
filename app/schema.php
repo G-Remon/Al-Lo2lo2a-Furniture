@@ -4,6 +4,7 @@ function install(PDO $d): void {
     try { $v = $d->query("SELECT v FROM settings WHERE k = 'schema'")->fetchColumn(); } catch (PDOException) { create_all($d); $v = false; }
     if ((int)$v < 2) migrate2($d);
     if ((int)$v < 3) migrate3($d);
+    if ((int)$v < 4) migrate4($d);
     add_ready($d);
 }
 /** 2: نسخة إنجليزي. بيضيف خانات ومبيلمسش أي حاجة مكتوبة */
@@ -32,6 +33,24 @@ function migrate3(PDO $d): void {
     try { $d->exec('ALTER TABLE images ADD COLUMN color_id INT NOT NULL DEFAULT 0'); } catch (PDOException) {}
     $d->exec("UPDATE settings SET v = '3' WHERE k = 'schema'");
 }
+/** 4: قسم ترابيزات الأنتريه، وخصم الموقع. نصوص الأقسام بتتجدد لو محدش عدّلها */
+function migrate4(PDO $d): void {
+    $n = (int)$d->query("SELECT COUNT(*) FROM categories WHERE slug = 'tables' OR prefix = 'CT'")->fetchColumn();
+    if (!$n) {
+        $at = (int)$d->query("SELECT COALESCE(MAX(sort), 0) FROM categories WHERE slug = 'salons'")->fetchColumn();
+        $d->exec('UPDATE categories SET sort = sort + 1 WHERE sort > ' . $at);
+        $d->prepare('INSERT INTO categories (slug, name, prefix, seq, note, about, image, sort, name_en, note_en, about_en) VALUES (?,?,?,100,?,?,?,?,?,?,?)')->execute(['tables', 'ترابيزات الأنتريه', 'CT', "تبدأ من 6,000\u{a0}ج", 'القطعة اللي بتكمّل القعدة. ترابيزات وأطقم بارتفاعين، خشب بعروق ظاهرة وإزاز ورخام، بأشكال منحنية وهندسية تليق على الأنتريه والركنة. بننفّذها بالمقاس واللون اللي يناسبوا الريسبشن عندك.', '/assets/img/tables.jpg', $at + 1,
+            'Coffee tables', 'From EGP 6,000', 'The piece that completes the seating. Single tables and two-height sets in visible wood grain, glass and marble, with curved and geometric shapes that suit your living set or corner sofa. Made in the size and finish that fit your room.']);
+    }
+    $u = fn(string $slug, string $k, string $was, string $now) => $d->prepare("UPDATE categories SET $k = ? WHERE slug = ? AND $k = ?")->execute([$now, $slug, $was]);
+    $u('kids', 'note', "السرير الفرداني 120 بـ 5,000\u{a0}ج", 'غرف كاملة بسريرين'); $u('kids', 'note_en', 'Single bed 120 cm, EGP 5,000', 'Complete rooms with two beds');
+    $u('kids', 'about', 'غرف أطفال وشباب بسرير أو سريرين أو دورين، بتصميمات بتستغل المساحة. دولاب ومكتب أو تسريحة بنفس الألوان.', 'غرف كاملة بسريرين منفصلين، بتصميمات فيها روح الشباب وخامات تعيش معاهم. دولاب وكومودينو ومراية من نفس الخشب والقماش، والمقاسات بتتظبط على أوضتهم.');
+    $u('kids', 'about_en', 'Kids and youth bedrooms with a single bed, twin beds or a bunk, designed to make the most of the space. Wardrobe, desk and dresser in matching colours.', 'Complete rooms with two separate beds, in designs with a youthful spirit and materials made to last. Wardrobe, nightstand and mirror in the same wood and fabric, sized to fit their room.');
+    // السعر المكتوب في النص ممكن يختلف عن الخصم، فبيتحسب من المنتجات
+    foreach (['dining' => ["السفرة الكاملة 47,000\u{a0}ج", 'Complete dining set EGP 47,000'], 'corners' => ["ركنة سرير وسحارة 27,000\u{a0}ج", 'Sofa bed with storage EGP 27,000']] as $c => $w) { $u($c, 'note', $w[0], 'تبدأ من'); $u($c, 'note_en', $w[1], 'From'); }
+    if (!$d->query("SELECT 1 FROM settings WHERE k = 'sale_pct'")->fetchColumn()) $d->exec("INSERT INTO settings (k, v) VALUES ('sale_pct', '15')");
+    $d->exec("UPDATE settings SET v = '4' WHERE k = 'schema'");
+}
 /** المنتجات الجاهزة بصورها وألوانها (seed/ready.json): بتتضاف مرة واحدة، والمنتج التجريبي اللي محدش عدّله بيتشال مكانها */
 function add_ready(PDO $d): void {
     $dir = dirname(__DIR__) . '/seed/'; if (!is_file($dir . 'ready.json')) return;
@@ -54,6 +73,16 @@ function add_ready(PDO $d): void {
             foreach (["$f.webp", "s-$f.webp", "$f.jpg"] as $z) if (is_file($dir . 'ready/' . $z) && !is_file(PUB . '/uploads/' . $z)) (@link($dir . 'ready/' . $z, PUB . '/uploads/' . $z) || @copy($dir . 'ready/' . $z, PUB . '/uploads/' . $z));
             foreach (["$o.webp", "s-$o.webp", "$o.jpg"] as $z) @unlink(PUB . '/uploads/' . $z);
         }
+    }
+    // نص اتكتب أحسن: بيتبدّل بس لو اللي في الداشبورد هو النص القديم زي ما هو
+    $tn = $d->prepare('UPDATE products SET name = ?, name_en = ? WHERE code = ? AND name = ?'); $td = $d->prepare('UPDATE products SET description = ?, desc_en = ? WHERE code = ? AND description = ?');
+    $tc = $d->prepare('UPDATE colors SET name = ?, name_en = ? WHERE name = ? AND sort = 0 AND product_id = (SELECT id FROM products WHERE code = ?)');
+    foreach ($r['products'] as $x) if (!empty($x['was']) && in_array($x['code'], $have, true)) { $w = $x['was']; $tn->execute([$x['name'], $x['name_en'], $x['code'], $w[0]]); $td->execute([$x['desc'], $x['desc_en'], $x['code'], $w[1]]); if (isset($w[2])) $tc->execute([$x['colors'][0]['name'], $x['colors'][0]['name_en'], $w[2], $x['code']]); }
+    // منتج نزل بصورة واحدة وبعدين صوره كملت: بتتضاف لو لسه زي ما نزل
+    foreach ($r['products'] as $x) if (in_array($x['code'], $have, true) && count($x['colors']) === 1 && count($x['colors'][0]['files']) > 1) {
+        $z = $d->prepare('SELECT i.* FROM images i JOIN products p ON p.id = i.product_id WHERE p.code = ?'); $z->execute([$x['code']]); $z = $z->fetchAll(PDO::FETCH_ASSOC);
+        if (count($z) !== 1 || $z[0]['file'] !== $x['colors'][0]['files'][0]) continue;
+        foreach (array_slice($x['colors'][0]['files'], 1) as $j => $f) { $d->prepare('INSERT INTO images (product_id, color_id, file, sort) VALUES (?,?,?,?)')->execute([$z[0]['product_id'], $z[0]['color_id'], $f, $j + 1]); foreach (["$f.webp", "s-$f.webp", "$f.jpg"] as $w) if (is_file($dir . 'ready/' . $w) && !is_file(PUB . '/uploads/' . $w)) (@link($dir . 'ready/' . $w, PUB . '/uploads/' . $w) || @copy($dir . 'ready/' . $w, PUB . '/uploads/' . $w)); }
     }
     $has = $d->prepare('SELECT 1 FROM products WHERE code = ?');
     $p = $d->prepare('INSERT INTO products (code, category_id, name, name_en, description, desc_en, featured, created_at, price, price_draft) VALUES (?,?,?,?,?,?,?,?,?,1)');

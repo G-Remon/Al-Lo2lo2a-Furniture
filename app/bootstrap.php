@@ -48,6 +48,13 @@ function go(string $to): never { header('Location: ' . $to, true, 303); exit; }
 
 // السعر التجريبي بيظهر قبل الافتتاح بس. بعد الافتتاح بيبقى "اسأل عن السعر" لحد ما السعر الحقيقي يتكتب
 function launched(): bool { return setting('launched') === '1'; }
+/* خصم الموقع كله: السعر المكتوب في الداشبورد هو "قبل"، والموقع بيعرض السعر بعد الخصم. المنتج اللي ليه خصم خاص بيه (خانة قبل الخصم) بيفضل زي ما هو */
+function sale(): int { return max(0, min(90, (int)setting('sale_pct'))); }
+function sale_price(int $price): int { return (int)(round($price * (100 - sale()) / 5000) * 50); }
+function on_sale(array $p): array { if (sale() && $p['price'] && (int)$p['old_price'] <= (int)$p['price']) { $p['old_price'] = (int)$p['price']; $p['price'] = sale_price((int)$p['price']); } return $p; }
+/** منتجات للموقع: بالخصم */
+function shop(string $where, array $a = []): array { return array_map('on_sale', rows(P_SELECT . $where, $a)); }
+function off(array $p): int { return priced($p) && $p['old_price'] > $p['price'] ? (int)round((1 - $p['price'] / $p['old_price']) * 100) : 0; }
 function priced(array $p): bool { return $p['price'] && !($p['price_draft'] && launched()); }
 /* اللغة: /en قبل أي صفحة بيفتحها إنجليزي. لو الترجمة ناقصة بيظهر العربي */
 function en(): bool { return !empty($GLOBALS['EN']); }
@@ -74,11 +81,12 @@ function offer(): ?array {
     return ['title' => ts('offer_title'), 'items' => array_values(array_filter(array_map('trim', explode("\n", ts('offer_items'))))), 'price' => (int)setting('offer_price'), 'old' => (int)setting('offer_old'), 'end' => $end, 'image' => setting('offer_image'),
         'days' => $end ? (int)(new DateTime('today'))->diff(new DateTime($end))->days + 1 : null];
 }
-function categories(bool $all = false): array { return rows('SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.visible = 1) n, (SELECT MIN(p.price) FROM products p WHERE p.category_id = c.id AND p.visible = 1 AND p.price > 0' . (launched() ? ' AND p.price_draft = 0' : '') . ') low FROM categories c ' . ($all ? '' : 'WHERE c.visible = 1 ') . 'ORDER BY c.sort, c.id'); }
+function low_sql(string $t = 'p.'): string { return sale() ? "CASE WHEN {$t}old_price > {$t}price THEN {$t}price ELSE ROUND({$t}price * " . (100 - sale()) . " / 5000.0) * 50 END" : $t . 'price'; }
+function categories(bool $all = false): array { return rows('SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.visible = 1) n, (SELECT MIN(' . low_sql() . ') FROM products p WHERE p.category_id = c.id AND p.visible = 1 AND p.price > 0' . (launched() ? ' AND p.price_draft = 0' : '') . ') low FROM categories c ' . ($all ? '' : 'WHERE c.visible = 1 ') . 'ORDER BY c.sort, c.id'); }
 /** "تبدأ من" بتتحسب من أرخص منتج ظاهر، عشان متختلفش عن الأسعار اللي تحتها */
 function cat_note(array $c): string {
     if (!preg_match('/^(تبدأ|يبدأ|بيبدأ|from|starts)/iu', tr($c, 'note'))) return tr($c, 'note');
-    $low = $c['low'] ?? row('SELECT MIN(price) m FROM products WHERE category_id = ? AND visible = 1 AND price > 0' . (launched() ? ' AND price_draft = 0' : ''), [$c['id']])['m'];
+    $low = $c['low'] ?? row('SELECT MIN(' . low_sql('') . ') m FROM products WHERE category_id = ? AND visible = 1 AND price > 0' . (launched() ? ' AND price_draft = 0' : ''), [$c['id']])['m'];
     return $low ? t('تبدأ من ', 'From ') . egp($low) : '';
 }
 /** الغلاف: أول صورة في أول لون */

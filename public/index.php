@@ -21,14 +21,14 @@ if ($path === '/search.json') {
     header('Content-Type: application/json; charset=utf-8'); $item = fn($p) => ['code' => $p['code'], 'name' => tr($p, 'name'), 'href' => u('/p/' . $p['code']), 'price' => price_text($p), 'img' => $p['cover'] ? '/uploads/s-' . $p['cover'] . '.webp' : ''];
     if (is_string($_GET['codes'] ?? null)) { // اختياراتي: الاسم والسعر دايمًا من الداتا الحالية
         $c = array_slice(array_values(array_filter(explode(',', strtoupper($_GET['codes'])), fn($x) => preg_match('/^[A-Z]{1,4}-\d+$/', $x))), 0, 40);
-        echo json_encode($c ? array_map($item, rows(P_SELECT . 'WHERE p.visible = 1 AND c.visible = 1 AND p.code IN (' . implode(',', array_fill(0, count($c), '?')) . ')', $c)) : [], JSON_UNESCAPED_UNICODE); exit;
+        echo json_encode($c ? array_map($item, shop('WHERE p.visible = 1 AND c.visible = 1 AND p.code IN (' . implode(',', array_fill(0, count($c), '?')) . ')', $c)) : [], JSON_UNESCAPED_UNICODE); exit;
     }
     $s = is_string($_GET['q'] ?? null) ? trim(mb_substr($_GET['q'], 0, 60)) : ''; $k = '%' . strtr($s, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
-    echo json_encode($s === '' ? [] : array_map($item, rows(P_SELECT . "WHERE p.visible = 1 AND c.visible = 1 AND (p.name LIKE ? ESCAPE '!' OR p.name_en LIKE ? ESCAPE '!' OR p.code LIKE ? ESCAPE '!' OR c.name LIKE ? ESCAPE '!' OR c.name_en LIKE ? ESCAPE '!' OR p.description LIKE ? ESCAPE '!') ORDER BY p.id DESC LIMIT 8", [$k, $k, $k, $k, $k, $k])), JSON_UNESCAPED_UNICODE); exit;
+    echo json_encode($s === '' ? [] : array_map($item, shop("WHERE p.visible = 1 AND c.visible = 1 AND (p.name LIKE ? ESCAPE '!' OR p.name_en LIKE ? ESCAPE '!' OR p.code LIKE ? ESCAPE '!' OR c.name LIKE ? ESCAPE '!' OR c.name_en LIKE ? ESCAPE '!' OR p.description LIKE ? ESCAPE '!') ORDER BY p.id DESC LIMIT 8", [$k, $k, $k, $k, $k, $k])), JSON_UNESCAPED_UNICODE); exit;
 }
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && empty($_SERVER['QUERY_STRING'])) { $f = cache_file($full); if (is_file($f)) { readfile($f); exit; } $cache_to = $f; }
 
-if ($path === '/') view('home', ['title' => t('اللؤلؤة للأثاث', 'Alloloa Furniture'), 'home' => true, 'products' => rows(P_SELECT . 'WHERE p.visible = 1 AND c.visible = 1 AND p.featured = 1 ORDER BY p.id DESC LIMIT 8')]);
+if ($path === '/') view('home', ['title' => t('اللؤلؤة للأثاث', 'Alloloa Furniture'), 'home' => true, 'products' => shop('WHERE p.visible = 1 AND c.visible = 1 AND p.featured = 1 ORDER BY p.id DESC LIMIT 8')]);
 if ($path === '/offers') {
     $o = offer(); $n = $o ? $o['title'] . t(' بـ ', ' for ') . egp($o['price']) : t('عروض الأثاث', 'Furniture offers');
     view('offers', ['title' => $n, 'home' => false, 'img' => setting('offer_image') ?: '/assets/img/share.jpg', 'desc' => $o ? $n . t(' بدل ', ' instead of ') . egp($o['old']) . ': ' . implode(t('، ', ', '), $o['items']) . '.' : t('عروض اللؤلؤة للأثاث، ومعاها جولة 3D في شقة مفروشة.', 'Alloloa Furniture offers, and a 3D walk through a furnished apartment.')]);
@@ -36,12 +36,12 @@ if ($path === '/offers') {
 if ($path === '/offers/3d') view('tour', ['title' => t('جولة 3D في شقة العرض', '3D tour of the offer apartment'), 'tour' => true, 'desc' => t('اتمشّى في شقة العرض من موبايلك: الركنة والسفرة وغرفة النوم.', 'Walk through the offer apartment from your phone: the sofa, dining room and bedroom.')]);
 if ($path === '/custom') view('custom', ['title' => t('نفّذ تصميمك', 'Build your own design')]);
 if (preg_match('~^/p/([A-Za-z]{1,4}-\d+)$~', $path, $m)) {
-    $p = row(P_SELECT . 'WHERE p.code = ? AND p.visible = 1 AND c.visible = 1', [strtoupper($m[1])]) ?? not_found();
+    $p = shop('WHERE p.code = ? AND p.visible = 1 AND c.visible = 1', [strtoupper($m[1])])[0] ?? not_found();
     $colors = rows('SELECT * FROM colors WHERE product_id = ? ORDER BY sort, id', [$p['id']]); $all = rows('SELECT * FROM images WHERE product_id = ? ORDER BY sort, id', [$p['id']]);
     $by = []; foreach ($all as $i) $by[$i['color_id']][] = $i; $colors = array_values(array_filter($colors, fn($k) => !empty($by[$k['id']])));
     $on = $colors ? (array_values(array_filter($colors, fn($k) => $k['id'] == ($_GET['c'] ?? 0)))[0] ?? $colors[0]) : null; $images = $on ? $by[$on['id']] : $all; if ($images) $p['cover'] = $images[0]['file'];
     view('product', ['title' => tr($p, 'name') . ' ' . $p['code'], 'p' => $p, 'img' => $p['cover'] ? '/uploads/' . $p['cover'] . '.jpg' : ($p['cimage'] ?: '/assets/img/share.jpg'), 'desc' => trim(price_text($p) . '. ' . mb_substr(tr($p, 'description'), 0, 140)), 'images' => $images, 'colors' => $colors, 'on' => $on, 'by' => $by,
-        'more' => rows(P_SELECT . 'WHERE p.visible = 1 AND p.category_id = ? AND p.id <> ? ORDER BY p.id DESC LIMIT 4', [$p['category_id'], $p['id']])]);
+        'more' => shop('WHERE p.visible = 1 AND p.category_id = ? AND p.id <> ? ORDER BY p.id DESC LIMIT 4', [$p['category_id'], $p['id']])]);
 }
 if ($path === '/products' || preg_match('~^/c/([a-z0-9-]+)$~', $path, $m)) {
     $cat = null; $w = 'WHERE p.visible = 1 AND c.visible = 1'; $a = [];
@@ -49,12 +49,12 @@ if ($path === '/products' || preg_match('~^/c/([a-z0-9-]+)$~', $path, $m)) {
     $s = trim(mb_substr(is_string($_GET['q'] ?? '') ? ($_GET['q'] ?? '') : '', 0, 60));
     if ($s !== '') { $w .= " AND (p.name LIKE ? ESCAPE '!' OR p.name_en LIKE ? ESCAPE '!' OR p.code LIKE ? ESCAPE '!' OR p.material LIKE ? ESCAPE '!')"; $k = '%' . strtr($s, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%'; array_push($a, $k, $k, $k, $k); }
     $sort = $_GET['sort'] ?? ''; $real = launched() ? 'CASE WHEN p.price_draft = 1 THEN NULL ELSE p.price END' : 'p.price'; $o = ['low' => "$real IS NULL, $real", 'high' => "$real DESC"][is_string($sort) ? $sort : ''] ?? 'p.id DESC';
-    view('list', ['title' => $cat ? tr($cat, 'name') : t('كل المنتجات', 'All products'), 'cat' => $cat, 'desc' => $cat ? trim(tr($cat, 'name') . ': ' . cat_note($cat) . '. ' . tr($cat, 'about')) : t('كل منتجات اللؤلؤة للأثاث بالصور والأكواد: غرف نوم، سفرة، ركن، أنتريهات، غرف أطفال وشباب، ومراتب يانسن.', 'All Alloloa Furniture products with photos and codes: bedrooms, dining, corner sofas, living rooms, kids and youth rooms, and Janssen mattresses.'), 'img' => $cat['image'] ?? '/assets/img/share.jpg', 's' => $s, 'sort' => $sort, 'products' => rows(P_SELECT . "$w ORDER BY $o LIMIT 300", $a)]);
+    view('list', ['title' => $cat ? tr($cat, 'name') : t('كل المنتجات', 'All products'), 'cat' => $cat, 'desc' => $cat ? trim(tr($cat, 'name') . ': ' . cat_note($cat) . '. ' . tr($cat, 'about')) : t('كل منتجات اللؤلؤة للأثاث بالصور والأكواد: غرف نوم، سفرة، ركن، أنتريهات، غرف أطفال وشباب، ومراتب يانسن.', 'All Alloloa Furniture products with photos and codes: bedrooms, dining, corner sofas, living rooms, kids and youth rooms, and Janssen mattresses.'), 'img' => $cat['image'] ?? '/assets/img/share.jpg', 's' => $s, 'sort' => $sort, 'products' => shop("$w ORDER BY $o LIMIT 300", $a)]);
 }
 if ($path === '/sitemap.xml') {
     header('Content-Type: application/xml; charset=utf-8'); $u = [['/'], ['/offers', setting('offer_image')], ['/products'], ['/custom']];
     foreach (categories() as $c) $u[] = ['/c/' . $c['slug'], $c['image']];
-    foreach (rows(P_SELECT . 'WHERE p.visible = 1 AND c.visible = 1') as $p) $u[] = ['/p/' . $p['code'], $p['cover'] ? '/uploads/' . $p['cover'] . '.jpg' : ''];
+    foreach (shop('WHERE p.visible = 1 AND c.visible = 1') as $p) $u[] = ['/p/' . $p['code'], $p['cover'] ? '/uploads/' . $p['cover'] . '.jpg' : ''];
     echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">'; foreach ($u as $x) foreach (['', '/en'] as $l) { $loc = fn($g) => e(url($g . ($g && $x[0] === '/' ? '' : $x[0]))); echo '<url><loc>' . $loc($l) . '</loc><xhtml:link rel="alternate" hreflang="ar" href="' . $loc('') . '"/><xhtml:link rel="alternate" hreflang="en" href="' . $loc('/en') . '"/>' . (!empty($x[1]) ? '<image:image><image:loc>' . e(url($x[1])) . '</image:loc></image:image>' : '') . '</url>'; } echo '</urlset>'; exit;
 }
 if ($path === '/robots.txt') { header('Content-Type: text/plain'); echo "User-agent: *\nDisallow: /admin\nSitemap: " . url('/sitemap.xml') . "\n"; exit; }

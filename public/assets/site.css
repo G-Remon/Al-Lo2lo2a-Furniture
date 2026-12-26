@@ -144,3 +144,7 @@ footer{background:radial-gradient(90% 60% at 80% 0,#3b2415,transparent 70%),var(
 .quit{position:absolute;z-index:4;bottom:auto;top:16px;inset-inline-end:16px;padding:9px 20px;border-radius:99px;background:rgba(251,247,240,.94);color:var(--deep);font-weight:600;font-size:.95rem;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .3s}body:has(.top.away) .quit{opacity:1;visibility:visible}
 #offer .btn svg{width:24px}
 #gets h2{margin-bottom:calc(-.35*clamp(48px,8vw,120px))}@media(max-width:899px){body:has(#deal):has(.top:not(.stuck)) .wa-float{transform:translateY(140px)}}
+/* الخصم بالأحمر */
+.price.cut{color:#c8141d}.price s{color:#7d6a5c;font-weight:400}.price em{font-style:normal;font-size:.9rem;padding:4px 12px;border-radius:99px;background:#c8141d;color:#fff;vertical-align:middle}.pic em{background:#c8141d;color:#fff}.chips span:first-child:not(:last-child){background:#c8141d}
+@media(min-width:760px){.rooms:has(a:nth-child(7):last-child) a:nth-child(-n+3){grid-column:span 4}.rooms:has(a:nth-child(7):last-child) a:nth-child(-n+3) img{aspect-ratio:1.2}.rooms:has(a:nth-child(7):last-child) a:nth-child(3) b{font-size:1.55rem}}
+.deal .big{color:#b8121b}

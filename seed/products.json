@@ -11,12 +11,12 @@
  },
  {
   "cat": "bedrooms",
-  "name": "غرفة نوم جوزي بخط أبيض",
+  "name": "غرفة نوم خشبي بخط أبيض",
   "desc": "دولاب بضلفة إزاز غامق في النص، وتسريحة، و2 كومودينو.",
   "file": "demo02",
   "featured": 0,
   "trial_price": 45000,
-  "name_en": "Walnut bedroom with ivory line",
+  "name_en": "Wood bedroom with ivory line",
   "desc_en": "Wardrobe with a dark glass centre door, dresser and 2 nightstands."
  },
  {
@@ -41,12 +41,12 @@
  },
  {
   "cat": "bedrooms",
-  "name": "غرفة نوم جوزي بضهر كريمي",
+  "name": "غرفة نوم خشبي بضهر كريمي",
   "desc": "دولاب جرار بمراية، وتسريحة، و2 كومودينو.",
   "file": "demo05",
   "featured": 0,
   "trial_price": 46000,
-  "name_en": "Walnut bedroom with cream headboard",
+  "name_en": "Wood bedroom with cream headboard",
   "desc_en": "Sliding mirrored wardrobe, dresser and 2 nightstands."
  },
  {
@@ -91,12 +91,12 @@
  },
  {
   "cat": "dining",
-  "name": "سفرة جوزي 6 كراسي",
+  "name": "سفرة خشبي 6 كراسي",
   "desc": "كراسي بضهر منجّد، وبوفيه مضلّع.",
   "file": "demo10",
   "featured": 0,
   "trial_price": 44000,
-  "name_en": "Walnut dining set, 6 chairs",
+  "name_en": "Wood dining set, 6 chairs",
   "desc_en": "Upholstered-back chairs and a fluted buffet."
  },
  {

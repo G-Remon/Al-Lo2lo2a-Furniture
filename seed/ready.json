@@ -1,13 +1,13 @@
 {
- "version": "corners-salons-bedrooms-dining",
+ "version": "all-6",
  "products": [
   {
    "code": "CR-101",
    "cat": "corners",
-   "name": "ركنة سوفت بمساند دراع",
-   "name_en": "Soft corner sofa with pillow arms",
-   "desc": "ركنة واطية وعميقة بقعدة سوفت مدوّرة، ومساند دراع زي المخدة، ومخدات ضهر كبيرة سايبة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A low, deep corner sofa with soft rounded seats, pillow arms and large loose back cushions. The colour and size can be made to suit you.",
+   "name": "ركنة «سحاب»",
+   "name_en": "Sahab corner sofa",
+   "desc": "قعدة واطية وعميقة بخطوط مدوّرة، ومساند دراع ناعمة زي المخدة. اتعملت للقعدة الطويلة والفيلم اللي مش عايز يخلص. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "Low, deep and softly rounded, with armrests as gentle as pillows. Made for long evenings and films you do not want to end. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 1,
    "colors": [
@@ -131,15 +131,19 @@
       "prcr101c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة سوفت بمساند دراع",
+    "ركنة واطية وعميقة بقعدة سوفت مدوّرة، ومساند دراع زي المخدة، ومخدات ضهر كبيرة سايبة. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-102",
    "cat": "corners",
-   "name": "ركنة سرير بجنب خشب",
-   "name_en": "Sofa bed corner with wood side",
-   "desc": "ركنة بتتفتح سرير من درج أمامي، بضهر مقسوم رولات ودراع منحني وشه الخارجي خشب. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A corner sofa with a pull-out bed, rolled back cushions and a curved arm with a wood outer panel. The colour and size can be made to suit you.",
+   "name": "ركنة «ضي»",
+   "name_en": "Dai sofa bed corner",
+   "desc": "رولات ناعمة في الضهر، ودراع منحني وشه خشب دافي. وفي ثانية الدرج الأمامي يتفتح سرير لضيوفك. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "Soft rolled backs and a curved arm faced in warm wood. The front drawer opens into a bed when guests stay over. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 1,
    "colors": [
@@ -263,15 +267,19 @@
       "prcr102c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة سرير بجنب خشب",
+    "ركنة بتتفتح سرير من درج أمامي، بضهر مقسوم رولات ودراع منحني وشه الخارجي خشب. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-103",
    "cat": "corners",
-   "name": "ركنة سرير وسحارة تويد",
-   "name_en": "Tweed sofa bed corner with storage",
-   "desc": "شيزلونج طويل تحته سحارة، ودرج بيتفتح سرير، وقماش تويد منسوج بمخدات ضهر كبيرة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A long chaise with storage, a pull-out bed, and woven tweed with large back cushions. The colour and size can be made to suit you.",
+   "name": "ركنة «مشربية»",
+   "name_en": "Mashrabeya corner sofa",
+   "desc": "قماش تويد منسوج بملمس غني، وشيزلونج طويل تحته سحارة، ودرج بيتفتح سرير. شياكة ومساحة في قطعة واحدة. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "Richly woven tweed, a long chaise with storage beneath, and a pull-out bed. Elegance and space in one piece. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 0,
    "colors": [
@@ -395,15 +403,19 @@
       "prcr103c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة سرير وسحارة تويد",
+    "شيزلونج طويل تحته سحارة، ودرج بيتفتح سرير، وقماش تويد منسوج بمخدات ضهر كبيرة. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-104",
    "cat": "corners",
-   "name": "ركنة مكعبات مودرن",
-   "name_en": "Modern block corner sofa",
-   "desc": "ركنة مودرن بمكعبات سوفت كبيرة وخياطة بارزة، ودراع عريض فيه وش أسود. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A modern corner sofa in large soft blocks with defined seams and a wide arm with a black inset. The colour and size can be made to suit you.",
+   "name": "ركنة «مكعبات»",
+   "name_en": "Cubo corner sofa",
+   "desc": "كتل سوفت كبيرة بخياطة بارزة، ودراع عريض بلمسة سودا واضحة. ركنة ليها شخصية من أول نظرة. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "Large soft blocks with bold stitching and a wide arm finished in black. A corner with character at first glance. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 1,
    "colors": [
@@ -527,15 +539,19 @@
       "prcr104c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة مكعبات مودرن",
+    "ركنة مودرن بمكعبات سوفت كبيرة وخياطة بارزة، ودراع عريض فيه وش أسود. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-105",
    "cat": "corners",
-   "name": "ركنة سرير بكنار",
-   "name_en": "Flanged sofa bed corner",
-   "desc": "ركنة سرير وسحارة، بقعدة ومخدات ليها كنار داير، ودراع رفيع منحني. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A sofa bed corner with storage, flanged seats and cushions, and a slim curved arm. The colour and size can be made to suit you.",
+   "name": "ركنة «كنار»",
+   "name_en": "Kanar corner sofa",
+   "desc": "كنار رفيع بيرسم كل مخدة، ودراع منحني خفيف على العين. جواها سرير وسحارة، وبرّاها كلها نظام. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "Fine piping outlines every cushion above a slim curved arm. A bed and storage inside, perfect order outside. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 0,
    "colors": [
@@ -659,15 +675,19 @@
       "prcr105c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة سرير بكنار",
+    "ركنة سرير وسحارة، بقعدة ومخدات ليها كنار داير، ودراع رفيع منحني. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-106",
    "cat": "corners",
-   "name": "ركنة سرير بشيزلونج كبير",
-   "name_en": "Large chaise sofa bed corner",
-   "desc": "شيزلونج عريض تحته سحارة، ودرج بيتفتح سرير، وقماش ناعم زي القطيفة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A wide chaise with storage, a pull-out bed and smooth velvet-feel fabric. The colour and size can be made to suit you.",
+   "name": "ركنة «قطيفة»",
+   "name_en": "Velvet corner sofa",
+   "desc": "ملمس ناعم زي القطيفة، وشيزلونج عريض ياخدك بالطول. تحته سحارة، ومعاه درج بيتفتح سرير. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "Velvet-soft to the touch, with a wide chaise to stretch out on, storage below and a pull-out bed. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 0,
    "colors": [
@@ -791,15 +811,19 @@
       "prcr106c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة سرير بشيزلونج كبير",
+    "شيزلونج عريض تحته سحارة، ودرج بيتفتح سرير، وقماش ناعم زي القطيفة. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-107",
    "cat": "corners",
-   "name": "ركنة بكونسول وحامل أكواب",
-   "name_en": "Corner sofa with console and cup holders",
-   "desc": "ركنة بقعدة مربعات، وكونسول خشب في النص بحامل أكواب ورف، ومساند راس. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A square-tufted corner sofa with a wood centre console, cup holders, shelf and headrests. The colour and size can be made to suit you.",
+   "name": "ركنة «سينما»",
+   "name_en": "Cinema corner sofa",
+   "desc": "مساند راس، وكونسول خشب في النص بحامل أكواب ورف. مكانك المفضل للماتش والفيلم من غير ما تقوم. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "Headrests and a central wood console with cup holders and a shelf. The best seat for the match, no need to get up. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 1,
    "colors": [
@@ -923,15 +947,19 @@
       "prcr107c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة بكونسول وحامل أكواب",
+    "ركنة بقعدة مربعات، وكونسول خشب في النص بحامل أكواب ورف، ومساند راس. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-108",
    "cat": "corners",
-   "name": "ركنة وحدات بترابيزات جانبية",
-   "name_en": "Modular corner with side tables",
-   "desc": "ركنة من وحدات منفصلة، بترابيزة جانبية خشب في كل طرف ووحدة بني غامق في النص. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A modular corner sofa with a wood-topped side table at each end and a dark brown centre unit. The colour and size can be made to suit you.",
+   "name": "ركنة «موديول»",
+   "name_en": "Module corner sofa",
+   "desc": "وحدات منفصلة ترتّبها على مزاجك، وترابيزة خشب في كل طرف لقهوتك وموبايلك. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "Separate units you arrange your own way, with a wood side table at each end for your coffee and phone. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 0,
    "colors": [
@@ -1055,15 +1083,19 @@
       "prcr108c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة وحدات بترابيزات جانبية",
+    "ركنة من وحدات منفصلة، بترابيزة جانبية خشب في كل طرف ووحدة بني غامق في النص. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-109",
    "cat": "corners",
-   "name": "ركنة كيرف بلونين",
-   "name_en": "Two-tone curved corner sofa",
-   "desc": "ركنة بخطوط مدوّرة، وقاعدة وجنب كحلي، وترابيزات صغيرة مدوّرة جوه القعدة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A curved corner sofa with a navy base and side, and small round tables built into the seating. The colour and size can be made to suit you.",
+   "name": "ركنة «موج»",
+   "name_en": "Moug corner sofa",
+   "desc": "انحناءات هادية بلونين، أوف وايت وكحلي، وترابيزات صغيرة مدوّرة داخلة في القعدة نفسها. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "Calm curves in off-white and navy, with small round tables built into the seat itself. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 1,
    "colors": [
@@ -1187,15 +1219,19 @@
       "prcr109c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة كيرف بلونين",
+    "ركنة بخطوط مدوّرة، وقاعدة وجنب كحلي، وترابيزات صغيرة مدوّرة جوه القعدة. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-110",
    "cat": "corners",
-   "name": "ركنة سوفت بشيزلونج يمين",
-   "name_en": "Soft corner sofa, right chaise",
-   "desc": "ركنة بسيطة بقعدة سميكة ومخدات ضهر كبيرة، وشيزلونج مفتوح على اليمين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A simple corner sofa with thick seats, large back cushions and an open chaise on the right. The colour and size can be made to suit you.",
+   "name": "ركنة «نسمة»",
+   "name_en": "Nesma corner sofa",
+   "desc": "خطوط بسيطة وقعدة سميكة ومخدات ضهر كبيرة. والشيزلونج المفتوح بيدّي المكان براح. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "Simple lines, a thick seat and generous back cushions. The open chaise keeps the room feeling light. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 1,
    "colors": [
@@ -1319,15 +1355,19 @@
       "prcr110c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة سوفت بشيزلونج يمين",
+    "ركنة بسيطة بقعدة سميكة ومخدات ضهر كبيرة، وشيزلونج مفتوح على اليمين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-111",
    "cat": "corners",
-   "name": "ركنة حرف L كبيرة",
-   "name_en": "Large L-shaped corner sofa",
-   "desc": "ركنة كبيرة بقعدة عريضة على الناحيتين، ومخدات ضهر سايبة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A large corner sofa with wide seating on both sides and loose back cushions. The colour and size can be made to suit you.",
+   "name": "ركنة «لمّة»",
+   "name_en": "Lamma corner sofa",
+   "desc": "قعدة عريضة على الناحيتين بتساع العيلة كلها. ومخدات ضهر سايبة، كل واحد يظبطها على راحته. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "Wide seating on both sides with room for the whole family, and loose back cushions everyone can settle their way. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 0,
    "colors": [
@@ -1451,15 +1491,19 @@
       "prcr111c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة حرف L كبيرة",
+    "ركنة كبيرة بقعدة عريضة على الناحيتين، ومخدات ضهر سايبة. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-112",
    "cat": "corners",
-   "name": "ركنة كابيتونيه مع بف",
-   "name_en": "Quilted corner sofa with pouf",
-   "desc": "ركنة سرير بمخدات ضهر كابيتونيه، ودراع مقسوم، ومعاها بف. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A sofa bed corner with quilted back cushions, a channelled arm and a matching pouf. The colour and size can be made to suit you.",
+   "name": "ركنة «جملي»",
+   "name_en": "Camel corner sofa",
+   "desc": "ضهر كابيتونيه بروح كلاسيك على خطوط مودرن، ومعاها بف وسرير جواها وقت اللزوم. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "A buttoned back brings classic spirit to modern lines. Comes with a pouf, and a bed inside when you need one. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 1,
    "colors": [
@@ -1583,15 +1627,19 @@
       "prcr112c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة كابيتونيه مع بف",
+    "ركنة سرير بمخدات ضهر كابيتونيه، ودراع مقسوم، ومعاها بف. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-113",
    "cat": "corners",
-   "name": "كنبة سرير 3 مقاعد",
-   "name_en": "3-seat sofa bed",
-   "desc": "كنبة بتتفتح سرير، بدراع منحني ومخدات ضهر بخياطة متقاطعة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A three-seat sofa bed with curved arms and cross-stitched back cushions. The colour and size can be made to suit you.",
+   "name": "كنبة سرير «رفيق»",
+   "name_en": "Rafik sofa bed",
+   "desc": "كنبة 3 مقاعد بدراع منحني وخياطة متقاطعة أنيقة. بالنهار قعدة، وبالليل سرير. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "A three-seater with a curved arm and neat cross stitching. A sofa by day, a bed by night. Made in the colour and size that suit your home.",
    "trial_price": 14000,
    "featured": 0,
    "colors": [
@@ -1715,15 +1763,19 @@
       "prcr113c7s8"
      ]
     }
+   ],
+   "was": [
+    "كنبة سرير 3 مقاعد",
+    "كنبة بتتفتح سرير، بدراع منحني ومخدات ضهر بخياطة متقاطعة. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-114",
    "cat": "corners",
-   "name": "ركنة سرير بضهر مضلّع",
-   "name_en": "Channel-back sofa bed corner",
-   "desc": "ركنة بضهر مضلّع، وشيزلونج عريض، وكونسول، وسرير بيتسحب، وبف. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A channel-back corner sofa with a wide chaise, console, pull-out bed and pouf. The colour and size can be made to suit you.",
+   "name": "ركنة «أضلاع»",
+   "name_en": "Adlaa corner sofa",
+   "desc": "ضهر مضلّع بيدّي عمق للمكان، وشيزلونج عريض وكونسول وبف، وسرير بيتسحب بسهولة. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "A channelled back adds depth to the room, with a wide chaise, console, pouf and an easy pull-out bed. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 1,
    "colors": [
@@ -1847,15 +1899,19 @@
       "prcr114c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة سرير بضهر مضلّع",
+    "ركنة بضهر مضلّع، وشيزلونج عريض، وكونسول، وسرير بيتسحب، وبف. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-115",
    "cat": "corners",
-   "name": "ركنة رول برجل معدن",
-   "name_en": "Roll corner sofa with metal legs",
-   "desc": "ركنة بضهر ودراع رول مدوّر، وحلقة دهبي على الدراع، ورجل معدن. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A corner sofa with rounded roll backs and arms, a gold ring on the arm and metal legs. The colour and size can be made to suit you.",
+   "name": "ركنة «حلقة»",
+   "name_en": "Halqa corner sofa",
+   "desc": "ضهر ودراع رول مدوّر بحلقة دهبي، على رجل معدن رفيعة. تفصيلة صغيرة بتغيّر المكان كله. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "Rounded rolls caught in a golden ring, on slim metal legs. A small detail that changes the whole room. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 0,
    "colors": [
@@ -1979,15 +2035,19 @@
       "prcr115c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة رول برجل معدن",
+    "ركنة بضهر ودراع رول مدوّر، وحلقة دهبي على الدراع، ورجل معدن. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "CR-116",
    "cat": "corners",
-   "name": "ركنة مودرن برجل دهبي",
-   "name_en": "Modern corner sofa with gold legs",
-   "desc": "ركنة بخط مستقيم ودراع مربع بخياطة ظاهرة، وشيزلونج طويل، ومخدات ضهر كبيرة، ورجل معدن دهبي رفيعة. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "A straight-lined corner sofa with stitched box arms, a long chaise, large back cushions and slim gold metal legs. The colour and size can be made to suit you.",
+   "name": "ركنة «بودرة»",
+   "name_en": "Boudra corner sofa",
+   "desc": "خط مستقيم ناعم ورجل دهبي رفيعة، وشيزلونج طويل. لون هادي يفتح المكان ويدفّيه. ننفّذها باللون والمقاس اللي يناسب بيتك.",
+   "desc_en": "Clean straight lines on slim golden legs with a long chaise, in a quiet tone that warms and opens the room. Made in the colour and size that suit your home.",
    "trial_price": 27000,
    "featured": 1,
    "colors": [
@@ -2111,15 +2171,19 @@
       "prcr116c7s8"
      ]
     }
+   ],
+   "was": [
+    "ركنة مودرن برجل دهبي",
+    "ركنة بخط مستقيم ودراع مربع بخياطة ظاهرة، وشيزلونج طويل، ومخدات ضهر كبيرة، ورجل معدن دهبي رفيعة. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-101",
    "cat": "salons",
-   "name": "أنتريه مودرن بكراسي مدوّرة",
-   "name_en": "Modern set with rounded chairs",
-   "desc": "كنب بخط مستقيم ودراع عريض وخياطة طولية، ومعاه كرسيين ضهرهم ملفوف حواليك. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Straight-lined sofas with wide arms and vertical stitching, and two chairs with a wrap-around back. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «حضن»",
+   "name_en": "Hodn living set",
+   "desc": "كنب بخطوط مستقيمة ودراع عريض، وكرسيين ضهرهم ملفوف حواليك زي الحضن. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Straight-lined sofas with wide arms, and two chairs whose backs wrap around you like an embrace. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -2211,15 +2275,19 @@
       "pr2lr101c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه مودرن بكراسي مدوّرة",
+    "كنب بخط مستقيم ودراع عريض وخياطة طولية، ومعاه كرسيين ضهرهم ملفوف حواليك. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-102",
    "cat": "salons",
-   "name": "أنتريه بضهر عالي مبطن",
-   "name_en": "High-back quilted set",
-   "desc": "كنب بقعدة قطعة واحدة ودراع عريض مبطن، ومعاه كرسيين ضهرهم عالي ومبطن. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Sofas with a one-piece seat and wide padded arms, and two tall quilted armchairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «قصر»",
+   "name_en": "Qasr living set",
+   "desc": "ضهر عالي مبطن وحضور فخم، وقعدة قطعة واحدة بتشيلك صح. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "High padded backs with a stately presence, and a single deep seat that holds you just right. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -2311,15 +2379,19 @@
       "pr2lr102c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه بضهر عالي مبطن",
+    "كنب بقعدة قطعة واحدة ودراع عريض مبطن، ومعاه كرسيين ضهرهم عالي ومبطن. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-103",
    "cat": "salons",
-   "name": "أنتريه كوكون بخط خشب",
-   "name_en": "Cocoon set with wood detail",
-   "desc": "كنب ضهره ملفوف على الدراع بخط خشب رفيع، ومعاه كرسيين مدوّرين بلون غامق. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Sofas with a back that wraps into the arms and a slim wood strip, and two round chairs in a dark colour. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «شرنقة»",
+   "name_en": "Cocoon living set",
+   "desc": "خط خشب رفيع بيلف مع الضهر لحد الدراع، وكرسيين مدوّرين بلون غامق يعمل توازن. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "A slim line of wood follows the back around to the arm, balanced by two rounded chairs in a darker tone. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -2411,15 +2483,19 @@
       "pr2lr103c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه كوكون بخط خشب",
+    "كنب ضهره ملفوف على الدراع بخط خشب رفيع، ومعاه كرسيين مدوّرين بلون غامق. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-104",
    "cat": "salons",
-   "name": "أنتريه كابتونيه كلاسيك",
-   "name_en": "Classic tufted set",
-   "desc": "كنب بضهر كابتونيه ودراع ملفوف وقاعدة خشب، ومعاه كرسيين برجير كلاسيك بلون فاتح. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Button-tufted sofas with rolled arms and a wood base, and two classic wing chairs in a light colour. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «باشا»",
+   "name_en": "Pasha living set",
+   "desc": "كابتونيه أصيل ودراع ملفوف على قاعدة خشب، ومعاه كرسيين برجير بلون فاتح. كلاسيك مايقدمش. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "True button tufting and rolled arms on a wood base, with two light wing chairs. Classic that never dates. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -2511,15 +2587,19 @@
       "pr2lr104c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه كابتونيه كلاسيك",
+    "كنب بضهر كابتونيه ودراع ملفوف وقاعدة خشب، ومعاه كرسيين برجير كلاسيك بلون فاتح. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-105",
    "cat": "salons",
-   "name": "أنتريه مودرن بلونين",
-   "name_en": "Two-colour modern set",
-   "desc": "كنب بدراع عالي وتفصيلة أزرار على وش الدراع، ومعاه كرسيين بترولي. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "High-arm sofas with a button detail on the arm fronts, and two petrol armchairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «بترول»",
+   "name_en": "Petrol living set",
+   "desc": "أوف وايت هادي مع كرسيين بترولي جريئين، وتفصيلة أزرار على وش الدراع. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Calm off-white beside two bold petrol chairs, with a line of buttons on the front of each arm. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -2611,15 +2691,19 @@
       "pr2lr105c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه مودرن بلونين",
+    "كنب بدراع عالي وتفصيلة أزرار على وش الدراع، ومعاه كرسيين بترولي. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-106",
    "cat": "salons",
-   "name": "أنتريه مودرن بكراسي خشب",
-   "name_en": "Modern set with wood-frame chairs",
-   "desc": "كنب واطي مقسوم قطع وضهر سوفت، ومعاه كرسيين بفريم خشب ظاهر. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Low sectioned sofas with soft backs, and two armchairs with an exposed wood frame. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «جذوع»",
+   "name_en": "Gozoua living set",
+   "desc": "كنب واطي بضهر سوفت، وكرسيين بفريم خشب ظاهر. دفا الخشب وراحة القماش مع بعض. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Low sofas with soft backs beside two chairs in exposed wood frames. The warmth of wood, the comfort of fabric. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -2711,15 +2795,19 @@
       "pr2lr106c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه مودرن بكراسي خشب",
+    "كنب واطي مقسوم قطع وضهر سوفت، ومعاه كرسيين بفريم خشب ظاهر. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-107",
    "cat": "salons",
-   "name": "أنتريه منحني مبطن",
-   "name_en": "Curved quilted set",
-   "desc": "كنب منحني بقعدة مبطنة نقشة موج، ومعاه كرسيين مدوّرين بني. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Curved sofas with a wave-quilted seat, and two round brown chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «شط»",
+   "name_en": "Shatt living set",
+   "desc": "كنب منحني بقعدة مبطنة على شكل موج، وكرسيين بني مدوّرين. قعدة بتقرّب الناس من بعض. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Curved sofas quilted in a wave pattern with two rounded brown chairs. Seating that brings people closer. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -2811,15 +2899,19 @@
       "pr2lr107c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه منحني مبطن",
+    "كنب منحني بقعدة مبطنة نقشة موج، ومعاه كرسيين مدوّرين بني. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-108",
    "cat": "salons",
-   "name": "أنتريه منحني بكراسي بوف",
-   "name_en": "Curved set with pouf chairs",
-   "desc": "كنب منحني بقعدة سميكة وضهر رول، ومعاه كرسيين مدوّرين على شكل بوف. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Curved sofas with a thick seat and rolled back, and two round pouf-style chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «قمر»",
+   "name_en": "Qamar living set",
+   "desc": "خط منحني كامل وضهر رول، وكرسيين مدوّرين زي البوف. نعومة من كل زاوية. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "One full curve, a rolled back and two round pouf-like chairs. Soft from every angle. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -2911,15 +3003,19 @@
       "pr2lr108c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه منحني بكراسي بوف",
+    "كنب منحني بقعدة سميكة وضهر رول، ومعاه كرسيين مدوّرين على شكل بوف. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-109",
    "cat": "salons",
-   "name": "أنتريه بفّي بجنب خشب",
-   "name_en": "Puffy set with wood side",
-   "desc": "كنب بقعدة منفوخة ومساند راس رول وجنب خشب، ومعاه كرسيين مدوّرين بنفس الشكل. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Sofas with puffy seats, rolled headrests and a wood side panel, and two matching rounded chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «ياقوت»",
+   "name_en": "Yaqout living set",
+   "desc": "نبيتي غني وقعدة منفوخة ومساند راس رول، وجنب خشب بيكمّل الدفا. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Rich burgundy, plump seats and rolled headrests, finished with a warm wood side. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 1,
    "colors": [
@@ -3011,15 +3107,19 @@
       "pr2lr109c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه بفّي بجنب خشب",
+    "كنب بقعدة منفوخة ومساند راس رول وجنب خشب، ومعاه كرسيين مدوّرين بنفس الشكل. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-110",
    "cat": "salons",
-   "name": "أنتريه مودرن بكراسي منقوشة",
-   "name_en": "Modern set with patterned chairs",
-   "desc": "كنب بقعدة عريضة ودراع قصير مدوّر، ومعاه كرسيين بقماش منقوش ودراع خشب منحني. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Wide-seat sofas with short rounded arms, and two patterned chairs with curved wood arms. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «نقش»",
+   "name_en": "Naqsh living set",
+   "desc": "كنب هادي بقعدة عريضة، وكرسيين بقماش منقوش ودراع خشب منحني هما نجوم القعدة. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Quiet, wide-seated sofas let two patterned chairs with curved wood arms steal the scene. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -3111,15 +3211,19 @@
       "pr2lr110c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه مودرن بكراسي منقوشة",
+    "كنب بقعدة عريضة ودراع قصير مدوّر، ومعاه كرسيين بقماش منقوش ودراع خشب منحني. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-111",
    "cat": "salons",
-   "name": "أنتريه بدراع خشب بيضاوي",
-   "name_en": "Set with oval wood arms",
-   "desc": "كنب بقعدة مقسومة ووش دراع خشب بيضاوي لامع، ومعاه كرسيين مدوّرين بيلفوا. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Channelled sofas with a glossy oval wood arm front, and two round swivel chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «بيضاوي»",
+   "name_en": "Ellipse living set",
+   "desc": "وش دراع خشب بيضاوي لامع زي قطعة مجوهرات، وكرسيين مدوّرين بيلفوا معاك. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "A glossy oval of wood set into each arm like jewellery, and two round chairs that swivel with you. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -3211,15 +3315,19 @@
       "pr2lr111c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه بدراع خشب بيضاوي",
+    "كنب بقعدة مقسومة ووش دراع خشب بيضاوي لامع، ومعاه كرسيين مدوّرين بيلفوا. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-112",
    "cat": "salons",
-   "name": "أنتريه بوكليه منحني",
-   "name_en": "Curved boucle set",
-   "desc": "كنب بوكليه منحني بضهر رول ملفوف، ومعاه كرسيين مدوّرين بنفس القماش. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Curved boucle sofas with a wrap-around rolled back, and two round chairs in the same fabric. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «بوكليه»",
+   "name_en": "Boucle living set",
+   "desc": "بوكليه أوف وايت على خطوط منحنية وضهر رول. ملمسه لوحده حكاية. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Off-white boucle over soft curves and a rolled back. The texture alone tells a story. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -3311,15 +3419,19 @@
       "pr2lr112c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه بوكليه منحني",
+    "كنب بوكليه منحني بضهر رول ملفوف، ومعاه كرسيين مدوّرين بنفس القماش. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-113",
    "cat": "salons",
-   "name": "أنتريه بوكليه برجل خشب",
-   "name_en": "Boucle set with wood fins",
-   "desc": "كنب بوكليه مدوّر برجل خشب ظاهرة على الجنب، ومعاه كرسيين منقوشين من غير دراع. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Rounded boucle sofas with wood legs on the sides, and two patterned armless chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «بندق»",
+   "name_en": "Bondok living set",
+   "desc": "بوكليه بني دافي ورجل خشب ظاهرة، وكرسيين منقوشين من غير دراع خفاف على العين. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Warm brown boucle on visible wood legs, with two light, armless patterned chairs. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 1,
    "colors": [
@@ -3411,15 +3523,19 @@
       "pr2lr113c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه بوكليه برجل خشب",
+    "كنب بوكليه مدوّر برجل خشب ظاهرة على الجنب، ومعاه كرسيين منقوشين من غير دراع. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-114",
    "cat": "salons",
-   "name": "أنتريه بفّي بشرايح خشب",
-   "name_en": "Puffy set with wood slats",
-   "desc": "كنب بقعدة منفوخة وجنب شرايح خشب، ومعاه كرسيين ضهرهم مدوّر ودراعهم خشب. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Puffy-seat sofas with wood-slat sides, and two round-back chairs with wood arms. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «شرايح»",
+   "name_en": "Sharayeh living set",
+   "desc": "جنب شرايح خشب بيدّي الكنب عمق، وقعدة منفوخة، وكرسيين بدراع خشب. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Slatted wood sides give the sofas depth, with plump seats and two wood-armed chairs. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -3511,15 +3627,19 @@
       "pr2lr114c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه بفّي بشرايح خشب",
+    "كنب بقعدة منفوخة وجنب شرايح خشب، ومعاه كرسيين ضهرهم مدوّر ودراعهم خشب. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-115",
    "cat": "salons",
-   "name": "أنتريه سكاندينافي بخشب ظاهر",
-   "name_en": "Scandinavian set with exposed wood",
-   "desc": "كنب بخطوط بسيطة وقاعدة خشب، ومعاه كرسيين بدراع خشب منحني. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Simple-lined sofas on a wood base, and two chairs with curved wood arms. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «نورديك»",
+   "name_en": "Nordic living set",
+   "desc": "بساطة اسكندنافي: خشب ظاهر وخطوط نضيفة، وكرسيين بدراع منحني. هادي وبيليق على أي بيت. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Scandinavian simplicity: exposed wood, clean lines and curved-arm chairs. Calm, and at home anywhere. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -3611,15 +3731,19 @@
       "pr2lr115c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه سكاندينافي بخشب ظاهر",
+    "كنب بخطوط بسيطة وقاعدة خشب، ومعاه كرسيين بدراع خشب منحني. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-116",
    "cat": "salons",
-   "name": "أنتريه سوفت بمساند راس",
-   "name_en": "Soft set with headrests",
-   "desc": "كنب بقعدة عريضة ومساند راس ودراع سوفت مدوّر، ومعاه كرسيين بدراع نص دايرة. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Wide-seat sofas with headrests and soft rounded arms, and two chairs with half-moon arms. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «راحة»",
+   "name_en": "Raha living set",
+   "desc": "قعدة عريضة ومساند راس ودراع سوفت. اسمه على مسمّى. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Wide seats, headrests and soft arms. It lives up to its name, which means comfort. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -3711,15 +3835,19 @@
       "pr2lr116c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه سوفت بمساند راس",
+    "كنب بقعدة عريضة ومساند راس ودراع سوفت مدوّر، ومعاه كرسيين بدراع نص دايرة. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-117",
    "cat": "salons",
-   "name": "أنتريه مدوّر بلونين",
-   "name_en": "Two-colour rounded set",
-   "desc": "كنب بضهر ملفوف على الدراع وقعدة قطعة واحدة، ومعاه كرسيين مدوّرين بلون بني. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Sofas with a back that wraps into the arms and a one-piece seat, and two round brown chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «لفّة»",
+   "name_en": "Laffa living set",
+   "desc": "ضهر بيلف مع الدراع في خط واحد من غير زوايا، وكرسيين بني بيكسروا هدوء البيج. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "The back flows into the arm in one line without corners, with two brown chairs to break the calm beige. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -3811,15 +3939,19 @@
       "pr2lr117c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه مدوّر بلونين",
+    "كنب بضهر ملفوف على الدراع وقعدة قطعة واحدة، ومعاه كرسيين مدوّرين بلون بني. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-118",
    "cat": "salons",
-   "name": "أنتريه بإطار جلد وخشب",
-   "name_en": "Set with leather and wood frame",
-   "desc": "كنب سوفت جوه إطار جلد ودراع خشب لامع، ومعاه كرسيين مدوّرين أخضر هادي. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Soft sofas inside a leather frame with glossy wood arms, and two round sage green chairs. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «إطار»",
+   "name_en": "Etar living set",
+   "desc": "كنب سوفت جوه إطار جلد أنيق ودراع خشب لامع، وكرسيين أخضر هادي. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Soft sofas framed in leather with polished wood arms, and two chairs in a quiet green. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -3911,15 +4043,19 @@
       "pr2lr118c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه بإطار جلد وخشب",
+    "كنب سوفت جوه إطار جلد ودراع خشب لامع، ومعاه كرسيين مدوّرين أخضر هادي. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-119",
    "cat": "salons",
-   "name": "أنتريه بقاعدة جلد",
-   "name_en": "Set on a leather base",
-   "desc": "كنب بقعدة سوفت ومساند راس على قاعدة جلد، ومعاه كرسيين مدوّرين ضهرهم جلد من بره. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Soft sofas with headrests on a leather base, and two round chairs with a leather outer shell. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «لاونج»",
+   "name_en": "Lounge living set",
+   "desc": "قعدة سوفت على قاعدة جلد، ومساند راس، وكرسيين ضهرهم جلد من بره. إحساس لاونج فندق في بيتك. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Soft seating on a leather base with headrests, and leather-backed chairs. A hotel lounge feeling at home. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 1,
    "colors": [
@@ -4011,15 +4147,19 @@
       "pr2lr119c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه بقاعدة جلد",
+    "كنب بقعدة سوفت ومساند راس على قاعدة جلد، ومعاه كرسيين مدوّرين ضهرهم جلد من بره. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-120",
    "cat": "salons",
-   "name": "أنتريه بفّي برجل خشب منحنية",
-   "name_en": "Puffy set with curved wood feet",
-   "desc": "كنب بقعدة منفوخة ودراع سوفت ورجل خشب منحنية، ومعاه كرسيين ضهرهم بيضاوي عالي. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "Puffy-seat sofas with soft arms and curved wood feet, and two chairs with a tall oval back. The set: a large sofa, a small sofa and two armchairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «قوس»",
+   "name_en": "Qaws living set",
+   "desc": "رجل خشب منحنية شايلة قعدة منفوخة، وكرسيين بضهر بيضاوي عالي. الطقم: كنبة كبيرة، وكنبة صغيرة، وكرسيين. وتقدر تختار القماش واللون.",
+   "desc_en": "Bowed wooden legs carry plump seating, beside two chairs with tall oval backs. The set: a large sofa, a small sofa and two armchairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -4111,15 +4251,19 @@
       "pr2lr120c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه بفّي برجل خشب منحنية",
+    "كنب بقعدة منفوخة ودراع سوفت ورجل خشب منحنية، ومعاه كرسيين ضهرهم بيضاوي عالي. الطقم: كنبة كبيرة وكنبة صغيرة وكرسيين. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "LR-121",
    "cat": "salons",
-   "name": "أنتريه بيضاوي بكراسي منقوشة",
-   "name_en": "Oval set with patterned chairs",
-   "desc": "كنبة بيضاوي بضهر ملفوف مقسوم، ومعاها كرسيين واسعين بقماش منقوش. تقدر تغيّر اللون والمقاس زي ما يناسبك.",
-   "desc_en": "An oval sofa with a channelled wrap-around back, and two wide patterned chairs. The colour and size can be made to suit you.",
+   "name": "أنتريه «لؤلؤ»",
+   "name_en": "Loulou living set",
+   "desc": "كنبة بيضاوي بضهر ملفوف زي الصدفة، ومعاها كرسيين واسعين بقماش منقوش. وتقدر تختار القماش واللون.",
+   "desc_en": "An oval sofa with a back that wraps like a shell, with two roomy patterned chairs, in the fabric and colour you choose.",
    "trial_price": 42000,
    "featured": 0,
    "colors": [
@@ -4211,21 +4355,25 @@
       "pr2lr121c7s4"
      ]
     }
+   ],
+   "was": [
+    "أنتريه بيضاوي بكراسي منقوشة",
+    "كنبة بيضاوي بضهر ملفوف مقسوم، ومعاها كرسيين واسعين بقماش منقوش. تقدر تغيّر اللون والمقاس زي ما يناسبك."
    ]
   },
   {
    "code": "BR-101",
    "cat": "bedrooms",
-   "name": "غرفة نوم جوزي بضهر عريض",
-   "name_en": "Walnut bedroom with wide headboard",
-   "desc": "ضهر سرير خشب عريض ملفوف من الجنبين ومعاه مخدتين منجدين أوف وايت، ودولاب 6 ضلف قشرته متشكلة سبعات ومرايتين في النص. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك.",
-   "desc_en": "A wide walnut headboard that curves at both ends with two off-white upholstered panels, and a six-door wardrobe in chevron veneer with two centre mirrors. The room: bed, 2 nightstands, dressing table with mirror, pouf and wardrobe. Sizes can be adjusted to your room.",
+   "name": "غرفة نوم «ليالي»",
+   "name_en": "Layali bedroom",
+   "desc": "ضهر سرير خشب عريض بيلف حواليك بهدوء، ومخدتين منجدين أوف وايت. والدولاب 6 ضلف بقشرة متشكّلة ومرايتين في النص. الغرفة كاملة: سرير، و2 كومودينو، وتسريحة بمراية وبوف، ودولاب. والمقاسات بتتظبط على أوضتك.",
+   "desc_en": "A wide wooden headboard that curves gently around you, with two off-white upholstered panels, and a six-door wardrobe in patterned veneer with two centre mirrors. The full room: bed, two nightstands, dressing table with mirror and pouf, and wardrobe, sized to fit your space.",
    "trial_price": 48000,
    "featured": 1,
    "colors": [
     {
-     "name": "جوزي وأوف وايت",
-     "name_en": "Walnut and off-white",
+     "name": "بني خشبي وأوف وايت",
+     "name_en": "Warm wood and off-white",
      "hex": "#5c3d2e",
      "files": [
       "prbr101c0s1",
@@ -4236,21 +4384,26 @@
       "prbr101c0s6"
      ]
     }
+   ],
+   "was": [
+    "غرفة نوم جوزي بضهر عريض",
+    "ضهر سرير خشب عريض ملفوف من الجنبين ومعاه مخدتين منجدين أوف وايت، ودولاب 6 ضلف قشرته متشكلة سبعات ومرايتين في النص. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك.",
+    "جوزي وأوف وايت"
    ]
   },
   {
    "code": "BR-102",
    "cat": "bedrooms",
-   "name": "غرفة نوم أبيض وخشبي",
-   "name_en": "White and walnut bedroom",
-   "desc": "ضهر سرير منجد أوف وايت من 3 أجزاء بجوانب مدوّرة، وكومودينو نصه أبيض لامع، ودولاب بمقبض محفور بخط منحني ومرايتين في النص. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك.",
-   "desc_en": "A three-part off-white upholstered headboard with rounded sides, nightstands half in gloss white, and a wardrobe with a sculpted curved handle line and two centre mirrors. The room: bed, 2 nightstands, dressing table with mirror, pouf and wardrobe. Sizes can be adjusted to your room.",
+   "name": "غرفة نوم «ندى»",
+   "name_en": "Nada bedroom",
+   "desc": "أبيض لامع مع خشب دافي وجوانب مدوّرة. وخط منحني محفور في الدولاب هو المقبض نفسه. الغرفة كاملة: سرير، و2 كومودينو، وتسريحة بمراية وبوف، ودولاب. والمقاسات بتتظبط على أوضتك.",
+   "desc_en": "Gloss white meets warm wood and rounded sides. A curved line carved into the wardrobe becomes its handle. The full room: bed, two nightstands, dressing table with mirror and pouf, and wardrobe, sized to fit your space.",
    "trial_price": 52000,
    "featured": 1,
    "colors": [
     {
      "name": "أبيض وخشبي",
-     "name_en": "White and walnut",
+     "name_en": "White and wood",
      "hex": "#ece7df",
      "files": [
       "prbr102c0s1",
@@ -4261,15 +4414,20 @@
       "prbr102c0s6"
      ]
     }
+   ],
+   "was": [
+    "غرفة نوم أبيض وخشبي",
+    "ضهر سرير منجد أوف وايت من 3 أجزاء بجوانب مدوّرة، وكومودينو نصه أبيض لامع، ودولاب بمقبض محفور بخط منحني ومرايتين في النص. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك.",
+    "أبيض وخشبي"
    ]
   },
   {
    "code": "BR-103",
    "cat": "bedrooms",
-   "name": "غرفة نوم رمادي بدولاب زجاج",
-   "name_en": "Grey bedroom with glass wardrobe",
-   "desc": "ضهر سرير قطيفة رمادي، ودولاب 6 ضلف زجاج بإضاءة من جوّه وبراويز سودا، وتسريحة معاها فاترينة منوّرة. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك.",
-   "desc_en": "A grey velvet headboard, a six-door glass wardrobe in black frames lit from inside, and a dressing table with a lit display cabinet beside it. The room: bed, 2 nightstands, dressing table with mirror, pouf and wardrobe. Sizes can be adjusted to your room.",
+   "name": "غرفة نوم «ضباب»",
+   "name_en": "Dabab bedroom",
+   "desc": "قطيفة رمادي هادية، ودولاب إزاز منوّر من جوّه بيخلي هدومك زي العرض. وفاترينة صغيرة جنب التسريحة. الغرفة كاملة: سرير، و2 كومودينو، وتسريحة بمراية وبوف، ودولاب. والمقاسات بتتظبط على أوضتك.",
+   "desc_en": "Quiet grey velvet and a glass wardrobe lit from within, so your clothes look on display. A small lit cabinet stands by the dresser. The full room: bed, two nightstands, dressing table with mirror and pouf, and wardrobe, sized to fit your space.",
    "trial_price": 55000,
    "featured": 1,
    "colors": [
@@ -4286,15 +4444,19 @@
       "prbr103c0s6"
      ]
     }
+   ],
+   "was": [
+    "غرفة نوم رمادي بدولاب زجاج",
+    "ضهر سرير قطيفة رمادي، ودولاب 6 ضلف زجاج بإضاءة من جوّه وبراويز سودا، وتسريحة معاها فاترينة منوّرة. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك."
    ]
   },
   {
    "code": "BR-104",
    "cat": "bedrooms",
-   "name": "غرفة نوم بيضا بضهر مشجّر",
-   "name_en": "White bedroom with printed headboard",
-   "desc": "ضهر سرير أوف وايت وراه جزء عالي مشجّر أبيض في أسود، ودولاب أبيض لامع في نصه 4 ضلف مرايا. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك.",
-   "desc_en": "An off-white headboard with a tall black-and-white branch print rising behind it, and a gloss white wardrobe with four mirror doors in the centre. The room: bed, 2 nightstands, dressing table with mirror, pouf and wardrobe. Sizes can be adjusted to your room.",
+   "name": "غرفة نوم «غصون»",
+   "name_en": "Ghosoun bedroom",
+   "desc": "ضهر عالي بنقشة أغصان أبيض في أسود، زي لوحة ورا سريرك. ودولاب أبيض لامع في نصه 4 مرايا. الغرفة كاملة: سرير، و2 كومودينو، وتسريحة بمراية وبوف، ودولاب. والمقاسات بتتظبط على أوضتك.",
+   "desc_en": "A tall branch print in black and white, like artwork behind your bed, and a gloss white wardrobe with four mirrors at its centre. The full room: bed, two nightstands, dressing table with mirror and pouf, and wardrobe, sized to fit your space.",
    "trial_price": 50000,
    "featured": 0,
    "colors": [
@@ -4311,21 +4473,25 @@
       "prbr104c0s6"
      ]
     }
+   ],
+   "was": [
+    "غرفة نوم بيضا بضهر مشجّر",
+    "ضهر سرير أوف وايت وراه جزء عالي مشجّر أبيض في أسود، ودولاب أبيض لامع في نصه 4 ضلف مرايا. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك."
    ]
   },
   {
    "code": "BR-105",
    "cat": "bedrooms",
-   "name": "غرفة نوم جوزي بتسريحة مرايتها قوس",
-   "name_en": "Walnut bedroom with arched mirror",
-   "desc": "ضهر سرير خشب مضلّع بمخدتين أوف وايت، وتسريحة بمراية قوس وبرج مراية بطول الأرض، ودولاب مرايا وخشب مضلّع. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك.",
-   "desc_en": "A walnut headboard with ribbed bands and off-white panels, a dressing unit with an arched mirror and a full-length mirror cabinet, and a wardrobe in ribbed walnut and mirror. The room: bed, 2 nightstands, dressing table with mirror, pouf and wardrobe. Sizes can be adjusted to your room.",
+   "name": "غرفة نوم «أمواج»",
+   "name_en": "Amwag bedroom",
+   "desc": "خشب مضلّع دافي ومخدات أوف وايت، وتسريحة بمراية قوس ومراية تانية بطول الأرض. الغرفة كاملة: سرير، و2 كومودينو، وتسريحة بمراية وبوف، ودولاب. والمقاسات بتتظبط على أوضتك.",
+   "desc_en": "Warm ribbed wood and off-white panels, with an arched dresser mirror and a second full-length one. The full room: bed, two nightstands, dressing table with mirror and pouf, and wardrobe, sized to fit your space.",
    "trial_price": 50000,
    "featured": 0,
    "colors": [
     {
-     "name": "جوزي مضلّع",
-     "name_en": "Ribbed walnut",
+     "name": "بني خشبي مضلّع",
+     "name_en": "Ribbed warm wood",
      "hex": "#6b4630",
      "files": [
       "prbr105c0s1",
@@ -4336,15 +4502,20 @@
       "prbr105c0s6"
      ]
     }
+   ],
+   "was": [
+    "غرفة نوم جوزي بتسريحة مرايتها قوس",
+    "ضهر سرير خشب مضلّع بمخدتين أوف وايت، وتسريحة بمراية قوس وبرج مراية بطول الأرض، ودولاب مرايا وخشب مضلّع. الغرفة: سرير و2 كومودينو وتسريحة بمراية وبوف ودولاب. المقاس بيتعدل على مساحة أوضتك.",
+    "جوزي مضلّع"
    ]
   },
   {
    "code": "DN-101",
    "cat": "dining",
-   "name": "سفرة نبيتي كلاسيك 6 كراسي",
-   "name_en": "Classic burgundy dining set, 6 chairs",
-   "desc": "ترابيزة خشب نبيتي بأطراف منحنية وإزاز على السطح كله، و6 كراسي بضهر شرايح خشب وقعدة قماش بيج. المقاس بيتعدل على مساحتك.",
-   "desc_en": "A burgundy wood table with curved ends and a full glass top, and 6 slatted-back chairs with beige fabric seats. The size can be adjusted to your space.",
+   "name": "سفرة «عنّابي»",
+   "name_en": "Ennabi dining set",
+   "desc": "خشب نبيتي غني بأطراف منحنية وإزاز على السطح كله، و6 كراسي بضهر شرايح خشب. دفا الكلاسيك في عزومتك. والمقاس بيتظبط على مساحتك.",
+   "desc_en": "Rich burgundy wood with curved edges under full glass, and six slatted-back chairs. Classic warmth for your table. Sized to fit your space.",
    "trial_price": 44000,
    "featured": 0,
    "colors": [
@@ -4358,15 +4529,19 @@
       "prdn101c0s3"
      ]
     }
+   ],
+   "was": [
+    "سفرة نبيتي كلاسيك 6 كراسي",
+    "ترابيزة خشب نبيتي بأطراف منحنية وإزاز على السطح كله، و6 كراسي بضهر شرايح خشب وقعدة قماش بيج. المقاس بيتعدل على مساحتك."
    ]
   },
   {
    "code": "DN-102",
    "cat": "dining",
-   "name": "سفرة خشبي ببوفيه ونيشين",
-   "name_en": "Oak dining set with buffet and two display cabinets",
-   "desc": "ترابيزة بلون خشب طبيعي، و6 كراسي بدراع خشب ملفوف وقماش بيج، وبوفيه ضلفتين و3 أدراج بمراية مدوّرة، ونيشين بإزاز غامق. المقاس بيتعدل على مساحتك.",
-   "desc_en": "A natural wood table, 6 chairs with wrap-around wood arms and beige fabric, a buffet with two doors, three drawers and a round mirror, and two smoked-glass display cabinets. The size can be adjusted to your space.",
+   "name": "سفرة «بيت العيلة»",
+   "name_en": "Beit El Eila dining set",
+   "desc": "خشب بلون طبيعي و6 كراسي دراعهم ملفوف. ومعاها بوفيه بمراية مدوّرة ونيشين بإزاز غامق، طقم كامل للعزومات الكبيرة. والمقاس بيتظبط على مساحتك.",
+   "desc_en": "Natural-toned wood and six chairs with wrap-around arms, plus a buffet with a round mirror and two smoked-glass cabinets. Everything for a big gathering. Sized to fit your space.",
    "trial_price": 62000,
    "featured": 1,
    "colors": [
@@ -4382,15 +4557,19 @@
       "prdn102c0s5"
      ]
     }
+   ],
+   "was": [
+    "سفرة خشبي ببوفيه ونيشين",
+    "ترابيزة بلون خشب طبيعي، و6 كراسي بدراع خشب ملفوف وقماش بيج، وبوفيه ضلفتين و3 أدراج بمراية مدوّرة، ونيشين بإزاز غامق. المقاس بيتعدل على مساحتك."
    ]
   },
   {
    "code": "DN-103",
    "cat": "dining",
-   "name": "سفرة كريمي ببوفيه كحلي ودهبي",
-   "name_en": "Cream dining set with navy and gold buffet",
-   "desc": "ترابيزة كريمي لامعة بإزاز بيج ورجل خشب، و6 كراسي قطيفة بيج ورمادي، وبوفيه كحلي مضلّع بخلفية دهبي ومراية بيضاوي. المقاس بيتعدل على مساحتك.",
-   "desc_en": "A glossy cream table with a beige glass top and wood legs, 6 velvet chairs in beige and grey, and a fluted navy buffet with gold backing and an oval mirror. The size can be adjusted to your space.",
+   "name": "سفرة «ملكي»",
+   "name_en": "Malaki dining set",
+   "desc": "كريمي لامع مع بوفيه كحلي مضلّع بيلمع من وراه الدهبي، و6 كراسي قطيفة. سفرة بتتصوّر قبل الأكل. والمقاس بيتظبط على مساحتك.",
+   "desc_en": "Gloss cream beside a fluted navy buffet with gold glowing behind it, and six velvet chairs. A table photographed before the meal. Sized to fit your space.",
    "trial_price": 47000,
    "featured": 1,
    "colors": [
@@ -4405,15 +4584,19 @@
       "prdn103c0s4"
      ]
     }
+   ],
+   "was": [
+    "سفرة كريمي ببوفيه كحلي ودهبي",
+    "ترابيزة كريمي لامعة بإزاز بيج ورجل خشب، و6 كراسي قطيفة بيج ورمادي، وبوفيه كحلي مضلّع بخلفية دهبي ومراية بيضاوي. المقاس بيتعدل على مساحتك."
    ]
   },
   {
    "code": "DN-104",
    "cat": "dining",
-   "name": "سفرة بيضاوي شكل رخام بنيش",
-   "name_en": "Oval marble-look dining set with display unit",
-   "desc": "ترابيزة بيضاوي بسطح شكل رخام أبيض بعروق دهبي، و6 كراسي قماش منقوش أبيض في أسود بدراع خشب، ونيش إزاز غامق جنبه ضلفة كريمي. المقاس بيتعدل على مساحتك.",
-   "desc_en": "An oval table with a white marble-look top and golden veins, 6 chairs in black-and-white patterned fabric with wood arms, and a smoked-glass display unit with a cream door. The size can be adjusted to your space.",
+   "name": "سفرة «كرارا»",
+   "name_en": "Carrara dining set",
+   "desc": "سطح بيضاوي شكل الرخام بعروق دهبي، و6 كراسي منقوشة بدراع خشب، ونيش إزاز غامق. والمقاس بيتظبط على مساحتك.",
+   "desc_en": "An oval marble-look top with golden veins, six patterned chairs with wood arms and a smoked-glass cabinet. Sized to fit your space.",
    "trial_price": 56000,
    "featured": 1,
    "colors": [
@@ -4428,15 +4611,19 @@
       "prdn104c0s4"
      ]
     }
+   ],
+   "was": [
+    "سفرة بيضاوي شكل رخام بنيش",
+    "ترابيزة بيضاوي بسطح شكل رخام أبيض بعروق دهبي، و6 كراسي قماش منقوش أبيض في أسود بدراع خشب، ونيش إزاز غامق جنبه ضلفة كريمي. المقاس بيتعدل على مساحتك."
    ]
   },
   {
    "code": "DN-105",
    "cat": "dining",
-   "name": "سفرة بيضا كلاسيك بنيشين",
-   "name_en": "Classic white dining set with two display cabinets",
-   "desc": "ترابيزة بيضا لامعة برجل مخروطة وإزاز على السطح، و6 كراسي قطيفة روز بيج، ونيشين بإزاز ودرجين خشب. المقاس بيتعدل على مساحتك.",
-   "desc_en": "A glossy white table with turned legs and a glass top, 6 dusty-rose velvet chairs, and two glass display cabinets with wood drawers. The size can be adjusted to your space.",
+   "name": "سفرة «هانم»",
+   "name_en": "Hanem dining set",
+   "desc": "أبيض لامع برجل مخروطة، وكراسي قطيفة روز بيج، ونيشين بإزاز. رقة الكلاسيك زي ما هي. والمقاس بيتظبط على مساحتك.",
+   "desc_en": "Gloss white on turned legs, rose-beige velvet chairs and two glass cabinets. Classic grace, untouched. Sized to fit your space.",
    "trial_price": 52000,
    "featured": 0,
    "colors": [
@@ -4451,21 +4638,25 @@
       "prdn105c0s4"
      ]
     }
+   ],
+   "was": [
+    "سفرة بيضا كلاسيك بنيشين",
+    "ترابيزة بيضا لامعة برجل مخروطة وإزاز على السطح، و6 كراسي قطيفة روز بيج، ونيشين بإزاز ودرجين خشب. المقاس بيتعدل على مساحتك."
    ]
   },
   {
    "code": "DN-106",
    "cat": "dining",
-   "name": "سفرة جوزي بكراسي بوكليه",
-   "name_en": "Walnut dining set with boucle chairs",
-   "desc": "ترابيزة جوزي غامق بأطراف ناعمة، و6 كراسي بوكليه بيج ضهرهم ملفوف على سنادة خشب. المقاس بيتعدل على مساحتك.",
-   "desc_en": "A dark walnut table with soft corners, and 6 beige boucle chairs with a wrap-around back on a wood rail. The size can be adjusted to your space.",
+   "name": "سفرة «كاراميل»",
+   "name_en": "Caramel dining set",
+   "desc": "خشب بني غامق بأطراف ناعمة، و6 كراسي بوكليه ضهرهم ملفوف على سنادة خشب. القعدة عليها بتطوّل. والمقاس بيتظبط على مساحتك.",
+   "desc_en": "Deep brown wood with soft edges and six boucle chairs wrapped around a wooden rest. People stay seated for longer. Sized to fit your space.",
    "trial_price": 40000,
    "featured": 0,
    "colors": [
     {
-     "name": "جوزي وبيج",
-     "name_en": "Walnut and beige",
+     "name": "بني غامق وبيج",
+     "name_en": "Deep brown and beige",
      "hex": "#4d3527",
      "files": [
       "prdn106c0s1",
@@ -4473,26 +4664,778 @@
       "prdn106c0s3"
      ]
     }
+   ],
+   "was": [
+    "سفرة جوزي بكراسي بوكليه",
+    "ترابيزة جوزي غامق بأطراف ناعمة، و6 كراسي بوكليه بيج ضهرهم ملفوف على سنادة خشب. المقاس بيتعدل على مساحتك.",
+    "جوزي وبيج"
    ]
   },
   {
    "code": "DN-107",
    "cat": "dining",
-   "name": "سفرة جوزي بسطح منحوت",
-   "name_en": "Walnut dining set with sculpted top",
-   "desc": "ترابيزة جوزي بأطراف منحوتة بخط متموّج وإزاز على السطح، وقاعدتين خشب كبار، و6 كراسي قماش بيج رمادي. المقاس بيتعدل على مساحتك.",
-   "desc_en": "A walnut table with wave-cut ends and a glass top on two solid wood bases, and 6 grey-beige fabric chairs. The size can be adjusted to your space.",
+   "name": "سفرة «نحت»",
+   "name_en": "Naht dining set",
+   "desc": "حرف منحوت بخط متموّج حوالين السطح، وقاعدتين خشب كبار، و6 كراسي بيج رمادي. شغل إيد باين. والمقاس بيتظبط على مساحتك.",
+   "desc_en": "A carved, rippling edge around the top, two strong wooden bases and six grey-beige chairs. Craft you can see. Sized to fit your space.",
    "trial_price": 49000,
    "featured": 0,
    "colors": [
     {
-     "name": "جوزي",
-     "name_en": "Walnut",
+     "name": "بني خشبي",
+     "name_en": "Warm wood",
      "hex": "#6a4632",
      "files": [
       "prdn107c0s1",
       "prdn107c0s2",
       "prdn107c0s3"
+     ]
+    }
+   ],
+   "was": [
+    "سفرة جوزي بسطح منحوت",
+    "ترابيزة جوزي بأطراف منحوتة بخط متموّج وإزاز على السطح، وقاعدتين خشب كبار، و6 كراسي قماش بيج رمادي. المقاس بيتعدل على مساحتك.",
+    "جوزي"
+   ]
+  },
+  {
+   "code": "KD-101",
+   "cat": "kids",
+   "name": "غرفة شباب «هدوء»",
+   "name_en": "Hodou twin room",
+   "desc": "سريرين بضهر خشب ناعم ورولين بوكليه، ودولاب جرار بمرايتين، وكومودينو خفيف كأنه طاير. ومعاهم مراية طويلة لوحدها. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "Two beds with soft wooden headboards and twin boucle rolls, a sliding wardrobe with two mirrors, a floating nightstand and a free-standing mirror. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بني خشبي وبيج",
+     "name_en": "Warm wood and beige",
+     "hex": "#7a6250",
+     "files": [
+      "prkd101c0s1",
+      "prkd101c0s2",
+      "prkd101c0s3",
+      "prkd101c0s4",
+      "prkd101c0s5"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-102",
+   "cat": "kids",
+   "name": "غرفة شباب «ورق شجر»",
+   "name_en": "Waraq twin room",
+   "desc": "سريرين بحرف مدوّر وقماش بنقشة ورق شجر هادية. ودولاب بيجمع ضلفة ومراية جرار ودرجين. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "Two round-cornered beds in a quiet leaf-pattern fabric, and a wardrobe that combines a door, a sliding mirror and two drawers. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بني خشبي وفضي",
+     "name_en": "Warm wood and silver",
+     "hex": "#7d6550",
+     "files": [
+      "prkd102c0s1",
+      "prkd102c0s2",
+      "prkd102c0s3",
+      "prkd102c0s4",
+      "prkd102c0s5"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-103",
+   "cat": "kids",
+   "name": "غرفة شباب «كثبان»",
+   "name_en": "Kothban twin room",
+   "desc": "طبقات ناعمة من القماش والخشب فوق بعض زي الرمل، ودولاب جرار بنص دايرة كبيرة، ومراية بيضاوي طويلة. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "Soft layers of fabric and wood stacked like dunes, a sliding wardrobe with one great half-circle and a tall pill-shaped mirror. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بيج رمادي وكريمي",
+     "name_en": "Grey-beige and cream",
+     "hex": "#b3a796",
+     "files": [
+      "prkd103c0s1",
+      "prkd103c0s2",
+      "prkd103c0s3",
+      "prkd103c0s4",
+      "prkd103c0s5"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-104",
+   "cat": "kids",
+   "name": "غرفة شباب «عسل»",
+   "name_en": "Asal twin room",
+   "desc": "خشب بلون العسل بعروق واضحة وخطوط بسيطة. ودولاب 3 ضلف بمراية غامقة ودرجين تحت. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "Honey-coloured wood with a clear grain and simple lines, with a three-door wardrobe, smoked mirror and two drawers below. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "خشبي عسلي",
+     "name_en": "Honey wood",
+     "hex": "#a4682f",
+     "files": [
+      "prkd104c0s1",
+      "prkd104c0s2",
+      "prkd104c0s3",
+      "prkd104c0s4",
+      "prkd104c0s5"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-105",
+   "cat": "kids",
+   "name": "غرفة شباب «كاروه»",
+   "name_en": "Karohat twin room",
+   "desc": "ضهر منجد كاروهات فيه طاقة وشقاوة، ولمسة خشب متموّجة فوقه. ودولاب جرار ومراية بيضاوي كبيرة. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "A plaid upholstered headboard full of energy under a wavy touch of wood, with a sliding wardrobe and a large oval mirror. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "تاوب وكاروهات",
+     "name_en": "Taupe and plaid",
+     "hex": "#7a6a5d",
+     "files": [
+      "prkd105c0s1",
+      "prkd105c0s2",
+      "prkd105c0s3",
+      "prkd105c0s4"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-106",
+   "cat": "kids",
+   "name": "غرفة شباب «برونز»",
+   "name_en": "Bronze twin room",
+   "desc": "بني برونزي غامق وقماش رمادي فاتح. ودولاب بضلفة مراية كاملة، ومراية طويلة على قاعدة. شخصية ناضجة وهادية. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "Deep bronze brown with light grey fabric, a wardrobe with a full mirror door and a tall standing mirror. Calm and grown-up. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بني برونزي",
+     "name_en": "Bronze brown",
+     "hex": "#51443b",
+     "files": [
+      "prkd106c0s1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-107",
+   "cat": "kids",
+   "name": "غرفة شباب «بحر»",
+   "name_en": "Bahr twin room",
+   "desc": "أبيض وأزرق جينز بشرايح مضلّعة، زي نسمة بحر في الأوضة. ودولاب جرار واسع ووحدة أدراج بمرايتين. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "White and denim blue in fine fluted slats, like a sea breeze in the room, with a roomy sliding wardrobe and a double-mirror drawer unit. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "أبيض وأزرق جينز",
+     "name_en": "White and denim blue",
+     "hex": "#4f7595",
+     "files": [
+      "prkd107c0s1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-108",
+   "cat": "kids",
+   "name": "غرفة شباب «تل»",
+   "name_en": "Tall twin room",
+   "desc": "خط منحني حر بيقسم الضهر بين الخشب والقماش. ودولاب جرار أبيض وخشبي بدرجين. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "A free curve divides the headboard between wood and fabric, with a white and wood sliding wardrobe and two drawers. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "خشبي وأبيض",
+     "name_en": "Wood and white",
+     "hex": "#74543b",
+     "files": [
+      "prkd108c0s1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-109",
+   "cat": "kids",
+   "name": "غرفة شباب «ثلج»",
+   "name_en": "Thalg twin room",
+   "desc": "أبيض لامع وقماش منسوج ولمسة خشب واحدة في مكانها. ودولاب جرار نصه إزاز أسود ونصه خشب. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "Gloss white, woven fabric and one well-placed touch of wood, with a sliding wardrobe half black glass, half timber. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "أبيض وخشبي",
+     "name_en": "White and wood",
+     "hex": "#e4dfd6",
+     "files": [
+      "prkd109c0s1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-110",
+   "cat": "kids",
+   "name": "غرفة شباب «زوايا»",
+   "name_en": "Zawaya twin room",
+   "desc": "خطوط مايلة ومثلثات على خشب دافي وإزاز أسود. أوضة ليها رأي. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "Slanting lines and triangles across warm wood and black glass. A room with an opinion. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "خشبي وأسود",
+     "name_en": "Wood and black",
+     "hex": "#80654a",
+     "files": [
+      "prkd110c0s1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-111",
+   "cat": "kids",
+   "name": "غرفة شباب «سنابل»",
+   "name_en": "Sanabel twin room",
+   "desc": "خشب فاتح و4 مخدات منجدة، ولمسة كريمي مضلّعة بتتكرر في السرير والدولاب. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "Light wood, four upholstered panels, and a fluted cream detail repeated from bed to wardrobe. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "خشبي فاتح وكريمي",
+     "name_en": "Light wood and cream",
+     "hex": "#a08a72",
+     "files": [
+      "prkd111c0s1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-112",
+   "cat": "kids",
+   "name": "غرفة شباب «موكا»",
+   "name_en": "Mocha twin room",
+   "desc": "لون موكا واحد هادي، وبرواز عريض حوالين قماش منسوج. ودولاب جرار سادة، ومراية طويلة على قاعدة. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "One calm mocha tone and a wide frame around woven fabric, with a plain sliding wardrobe and a tall standing mirror. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "موكا وكريمي",
+     "name_en": "Mocha and cream",
+     "hex": "#7b6757",
+     "files": [
+      "prkd112c0s1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-113",
+   "cat": "kids",
+   "name": "غرفة شباب «نجوم»",
+   "name_en": "Nogoum twin room",
+   "desc": "قطيفة كحلي بطيات ناعمة وخط دهبي بيقطعها، قدام أبيض لامع. فخامة على مقاسهم. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "Softly pleated navy velvet crossed by a line of gold against gloss white. Luxury, their size. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "كحلي وأبيض ودهبي",
+     "name_en": "Navy, white and gold",
+     "hex": "#1f2f63",
+     "files": [
+      "prkd113c0s1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-114",
+   "cat": "kids",
+   "name": "غرفة شباب «هرم»",
+   "name_en": "Haram twin room",
+   "desc": "مثلث كبير بقماش مميز جوه برواز خشب، ودولاب كريمي مضلّع بوحدة ضلف ودرج في النص. الغرفة: سريرين ودولاب. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "A large triangle in textured fabric inside a wooden frame, and a fluted cream wardrobe with doors and a centre drawer. The room: two beds and a wardrobe. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "خشبي وبيج",
+     "name_en": "Wood and beige",
+     "hex": "#8a6a48",
+     "files": [
+      "prkd114c0s1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-115",
+   "cat": "kids",
+   "name": "غرفة شباب «مدار»",
+   "name_en": "Madar twin room",
+   "desc": "قوس أبيض كبير بيلف على ضلفتين الدولاب، وضهر سرير أبيض وخشب بخط دهبي رفيع. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "A great white arc sweeps across both wardrobe doors, with headboards in white and wood edged in fine gold. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "خشبي وأبيض ودهبي",
+     "name_en": "Wood, white and gold",
+     "hex": "#9a6c42",
+     "files": [
+      "prkd115c0s1",
+      "prkd115c0s2",
+      "prkd115c0s3",
+      "prkd115c0s4",
+      "prkd115c0s5"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "KD-116",
+   "cat": "kids",
+   "name": "غرفة شباب «كاكاو»",
+   "name_en": "Cacao twin room",
+   "desc": "ضهر منجد 4 مربعات جوه برواز خشب، ودولاب 3 ضلف بخشب مايل ومراية كاملة ببرواز أسود. والمقاسات بتتظبط على أوضتهم.",
+   "desc_en": "Four upholstered squares in a wooden frame, and a three-door wardrobe in diagonal veneer with a full black-framed mirror. Sized to fit their room.",
+   "trial_price": 38000,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "بني خشبي وبيج",
+     "name_en": "Warm wood and beige",
+     "hex": "#765c46",
+     "files": [
+      "prkd116c0s1",
+      "prkd116c0s2",
+      "prkd116c0s3",
+      "prkd116c0s4",
+      "prkd116c0s5"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-101",
+   "cat": "tables",
+   "name": "طقم ترابيزات «حصى»",
+   "name_en": "Hasa coffee tables",
+   "desc": "ترابيزة واسعة بأطراف مدوّرة وإزاز غامق، ومعاها واحدة أعلى للقهوة. والمقاس واللون حسب ما تحب.",
+   "desc_en": "A wide soft-cornered table under dark glass, with a higher companion for your coffee. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#4a372b",
+     "files": [
+      "prct101c0s1",
+      "prct101c0s2",
+      "prct101c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-102",
+   "cat": "tables",
+   "name": "طقم ترابيزات «أعمدة»",
+   "name_en": "Aamda coffee tables",
+   "desc": "دايرتين خشب على أعمدة تخينة، واحدة بتدخل تحت التانية. بساطة تقيلة. والمقاس واللون حسب ما تحب.",
+   "desc_en": "Two wooden circles on thick columns, one sliding over the other. Simplicity with weight. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#8a5a32",
+     "files": [
+      "prct102c0s1",
+      "prct102c0s2",
+      "prct102c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-103",
+   "cat": "tables",
+   "name": "طقم ترابيزات «مرسى»",
+   "name_en": "Marsa coffee tables",
+   "desc": "ترابيزة على رجلين متقاطعين، وترابيزة جنب بدراع خشب منحني تقرّب من الكنبة وتحط عليها اللاب. والمقاس واللون حسب ما تحب.",
+   "desc_en": "A table on crossing panels, and a side table on a curved wooden arm that slides up to the sofa for your laptop. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#4b3327",
+     "files": [
+      "prct103c0s1",
+      "prct103c0s2",
+      "prct103c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-104",
+   "cat": "tables",
+   "name": "طقم ترابيزات «ستارة»",
+   "name_en": "Setara coffee tables",
+   "desc": "جوانب خشب متموّجة زي ستارة واقفة، وإزاز ماشي مع كل موجة. والمقاس واللون حسب ما تحب.",
+   "desc_en": "Wooden sides that ripple like a standing curtain, with glass that follows every wave. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#3f2f28",
+     "files": [
+      "prct104c0s1",
+      "prct104c0s2",
+      "prct104c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-105",
+   "cat": "tables",
+   "name": "طقم ترابيزات «جسر»",
+   "name_en": "Gesr coffee tables",
+   "desc": "اتنين متداخلين بارتفاعين، واحدة بتعدّي فوق التانية. وإزاز نازل جوه حرف خشب ناعم. والمقاس واللون حسب ما تحب.",
+   "desc_en": "Two tables at two heights, one bridging the other, with glass set inside a smooth wooden rim. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#8a5c30",
+     "files": [
+      "prct105c0s1",
+      "prct105c0s2",
+      "prct105c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-106",
+   "cat": "tables",
+   "name": "طقم ترابيزات «طبلة»",
+   "name_en": "Tabla coffee tables",
+   "desc": "ترابيزة مدوّرة كاملة زي الطبلة، وجنبها واحدة صغيرة على رجل مايلة خفيفة. والمقاس واللون حسب ما تحب.",
+   "desc_en": "One full round drum, and a small slanting-legged table leaning in beside it. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#6b452c",
+     "files": [
+      "prct106c0s1",
+      "prct106c0s2",
+      "prct106c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-107",
+   "cat": "tables",
+   "name": "طقم ترابيزات «غزال»",
+   "name_en": "Ghazal coffee tables",
+   "desc": "رجل رفيعة منحنية وسطح غامق لامع. خفيفة وأنيقة وبتسيب المكان مفتوح. والمقاس واللون حسب ما تحب.",
+   "desc_en": "Slim curved legs under a dark glossy top. Light, elegant, and easy on the space. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#43302a",
+     "files": [
+      "prct107c0s1",
+      "prct107c0s2",
+      "prct107c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-108",
+   "cat": "tables",
+   "name": "ترابيزة «ألماظة»",
+   "name_en": "Almaza coffee table",
+   "desc": "مقصوصة زي حجر ألماظ، بمثلثات خشب فاتحة وغامقة. قطعة تتحط لوحدها وتكفي. والمقاس واللون حسب ما تحب.",
+   "desc_en": "Cut like a diamond in light and dark wooden facets. One piece that needs nothing beside it. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#7a4d2e",
+     "files": [
+      "prct108c0s1",
+      "prct108c0s2",
+      "prct108c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-109",
+   "cat": "tables",
+   "name": "طقم ترابيزات «نسيج»",
+   "name_en": "Naseeg coffee tables",
+   "desc": "قشرة خشب متركّبة هندسي تحت الإزاز، وترابيزة صغيرة طالعة على طرفها. والمقاس واللون حسب ما تحب.",
+   "desc_en": "Geometric wood inlay under glass, with a smaller table rising over its corner. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#5a4132",
+     "files": [
+      "prct109c0s1",
+      "prct109c0s2",
+      "prct109c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-110",
+   "cat": "tables",
+   "name": "طقم ترابيزات «ليل»",
+   "name_en": "Leil coffee tables",
+   "desc": "بني قريب من الأسود ولمعة هادية، بارتفاعين. بتدّي أي قعدة تقل وشياكة. والمقاس واللون حسب ما تحب.",
+   "desc_en": "Almost-black brown with a quiet shine, at two heights. It gives any seating area weight and polish. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#2f2624",
+     "files": [
+      "prct110c0s1",
+      "prct110c0s2",
+      "prct110c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-111",
+   "cat": "tables",
+   "name": "طقم ترابيزات «درجة»",
+   "name_en": "Daraga coffee tables",
+   "desc": "سطحين جنب بعض بفرق درجة، زي سلمة واحدة. تفتحهم أو تلمّهم حسب القعدة. والمقاس واللون حسب ما تحب.",
+   "desc_en": "Two tops side by side with one step between them. Open them out or bring them together. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#6b4c36",
+     "files": [
+      "prct111c0s1",
+      "prct111c0s2",
+      "prct111c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-112",
+   "cat": "tables",
+   "name": "ترابيزة «ضفة»",
+   "name_en": "Daffa coffee table",
+   "desc": "مستطيلة كبيرة فيها انحناءة على جنبها، وعروق خشب واضحة تحت الإزاز. والمقاس واللون حسب ما تحب.",
+   "desc_en": "A large rectangle with one sweeping notch, and strong wood grain showing through the glass. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#5d432f",
+     "files": [
+      "prct112c0s1",
+      "prct112c0s2",
+      "prct112c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-113",
+   "cat": "tables",
+   "name": "طقم ترابيزات «كلوة»",
+   "name_en": "Kelwa coffee tables",
+   "desc": "شكل حر منحني، ودايرة صغيرة بتدخل في الحضن بتاعه بالظبط. والمقاس واللون حسب ما تحب.",
+   "desc_en": "A free curving shape, with a small round table that fits exactly into its embrace. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#382a27",
+     "files": [
+      "prct113c0s1",
+      "prct113c0s2",
+      "prct113c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-114",
+   "cat": "tables",
+   "name": "ترابيزة «عروق»",
+   "name_en": "Orouq coffee table",
+   "desc": "خشب بعروق طبيعية قوية، على لوحين خشب مقوّسين. كل ترابيزة رسمتها غير التانية. والمقاس واللون حسب ما تحب.",
+   "desc_en": "Bold natural grain on two bent wooden supports. No two tables draw the same lines. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#8a5a33",
+     "files": [
+      "prct114c0s1",
+      "prct114c0s2"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-115",
+   "cat": "tables",
+   "name": "طقم ترابيزات «بيضة»",
+   "name_en": "Beida coffee tables",
+   "desc": "سطح بيضاوي ناعم بعروق خشب ظاهرة، وواحدة صغيرة مدوّرة راكبة على طرفه. والمقاس واللون حسب ما تحب.",
+   "desc_en": "A smooth egg-shaped top with visible grain, and a small round one resting over its edge. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#6b4229",
+     "files": [
+      "prct115c0s1",
+      "prct115c0s2",
+      "prct115c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-116",
+   "cat": "tables",
+   "name": "ترابيزة «مخلب»",
+   "name_en": "Makhlab marble-top table",
+   "desc": "سطح رخام أبيض بعروق رمادي، ماسكاه 3 رجلين خشب منحوتة. زي قطعة في متحف. والمقاس واللون حسب ما تحب.",
+   "desc_en": "A white marble top with grey veins, held by three sculpted wooden legs. Like a piece from a gallery. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 1,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#d9d6d2",
+     "files": [
+      "prct116c0s1",
+      "prct116c0s2",
+      "prct116c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-117",
+   "cat": "tables",
+   "name": "طقم ترابيزات «غيوم»",
+   "name_en": "Ghoyoum coffee tables",
+   "desc": "أسطح بيضا بشكل السحاب بارتفاعين، ومعاها قرص خشب صغير. خفّة تفتح الريسبشن. والمقاس واللون حسب ما تحب.",
+   "desc_en": "Cloud-shaped white tops at two heights with a small wooden disc. A lightness that opens up the room. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#e6e0d8",
+     "files": [
+      "prct117c0s1",
+      "prct117c0s2",
+      "prct117c0s3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CT-118",
+   "cat": "tables",
+   "name": "طقم ترابيزات «كسوف»",
+   "name_en": "Kosouf coffee tables",
+   "desc": "دايرة بتعدّي قدام دايرة، بإزاز غامق جوه إطار خشب عريض. والمقاس واللون حسب ما تحب.",
+   "desc_en": "One circle passing in front of another, dark glass set in a wide wooden ring. In the size and finish you prefer.",
+   "trial_price": 7050,
+   "featured": 0,
+   "colors": [
+    {
+     "name": "زي الصورة",
+     "name_en": "As shown",
+     "hex": "#5c4334",
+     "files": [
+      "prct118c0s1",
+      "prct118c0s2",
+      "prct118c0s3"
      ]
     }
    ]

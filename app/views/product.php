@@ -1,6 +1,6 @@
 <?php $name = tr($p, 'name'); $ld = ['@type' => 'Product', 'name' => $name, 'sku' => $p['code'], 'description' => tr($p, 'description'), 'category' => tr($p, 'cname'), 'brand' => ['@type' => 'Brand', 'name' => t('اللؤلؤة للأثاث', 'Alloloa Furniture')]];
 if ($images) $ld['image'] = array_map(fn($i) => url('/uploads/' . $i['file'] . ($on ? '.webp' : '.jpg')), $images);
-$set = fn($i) => str_starts_with($i['file'], 'pr') ? "/uploads/s-{$i['file']}.webp 640w, /uploads/{$i['file']}.webp 1080w" : "/uploads/m-{$i['file']}.webp 900w, /uploads/{$i['file']}.webp 1500w";
+$set = fn($i) => str_starts_with($i['file'], 'pr') ? "/uploads/s-{$i['file']}.webp 800w, /uploads/{$i['file']}.webp 1254w" : "/uploads/m-{$i['file']}.webp 900w, /uploads/{$i['file']}.webp 1500w";
 if (priced($p)) $ld['offers'] = ['@type' => 'Offer', 'price' => $p['price'], 'priceCurrency' => 'EGP', 'url' => url(u('/p/' . $p['code'])), 'seller' => ['@id' => url('/#store')]]; ?>
 <main id="main" class="page prod">
 <div class="wrap">
@@ -13,7 +13,7 @@ if (priced($p)) $ld['offers'] = ['@type' => 'Offer', 'price' => $p['price'], 'pr
     </div>
     <div class="info">
       <div class="row top1"><h1><?= e($name) ?></h1><button class="like" type="button" data-like="<?= e($p['code']) ?>" aria-pressed="false" aria-label="<?= t('ضيف لاختياراتي', 'Add to my picks') ?>"><?php require __DIR__ . '/_heart.php' ?></button></div>
-      <p class="price"><?= e(price_text($p)) ?><?php if ($p['old_price'] && priced($p)): ?> <s><?= money($p['old_price']) ?></s><?php endif ?></p>
+      <p class="price<?= off($p) ? ' cut' : '' ?>"><?= e(price_text($p)) ?><?php if (off($p)): ?> <s><?= money($p['old_price']) ?></s> <em><?= t('خصم ', '') . off($p) . t('٪', '% off') ?></em><?php endif ?></p>
       <?php if (count($colors) > 1): ?><div class="cols" role="group" aria-label="<?= t('اختار اللون', 'Choose a colour') ?>"><p><?= t('اللون: ', 'Colour: ') ?><b id="colname"><?= e(tr($on, 'name')) ?></b></p><div><?php foreach ($colors as $k): ?><button type="button" aria-pressed="<?= $k['id'] == $on['id'] ? 'true' : 'false' ?>" aria-label="<?= e(tr($k, 'name')) ?>" title="<?= e(tr($k, 'name')) ?>" data-id="<?= (int)$k['id'] ?>" data-main="<?= $k['sort'] ? 0 : 1 ?>" data-files="<?= e(implode(',', array_map(fn($i) => $i['file'], $by[$k['id']]))) ?>" data-wa="<?= e(wa_product($p, $k)) ?>" style="--c:<?= e($k['hex']) ?>"></button><?php endforeach ?></div></div><?php endif ?>
       <?php if (tr($p, 'description')): ?><p><?= nl2br(e(tr($p, 'description'))) ?></p><?php endif ?>
       <dl><div><dt><?= t('الكود', 'Code') ?></dt><dd><bdi><?= e($p['code']) ?></bdi></dd></div><?php if ($p['dims']): ?><div><dt><?= t('المقاس', 'Size') ?></dt><dd><?= e(tr($p, 'dims')) ?></dd></div><?php endif ?><?php if ($p['material']): ?><div><dt><?= t('الخامة', 'Material') ?></dt><dd><?= e(tr($p, 'material')) ?></dd></div><?php endif ?><?php if (!$colors): ?><div><dt><?= t('اللون', 'Colour') ?></dt><dd><?= t('بتختاره في المعرض', 'Choose it in the showroom') ?></dd></div><?php endif ?><?php foreach (['lead' => t('مدة التنفيذ', 'Lead time'), 'ship' => t('التوصيل', 'Delivery'), 'warranty' => t('الضمان', 'Warranty')] as $k => $n): if (ts($k)): ?><div><dt><?= $n ?></dt><dd><?= e(ts($k)) ?></dd></div><?php endif; endforeach ?></dl>
